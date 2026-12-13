@@ -1,0 +1,2150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+\usepackage{xurl}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Zhat}{\widehat{\mathbb Z}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\title{Two enumerations cannot avoid monotone\\ three-term arithmetic progressions}
+\author{\href{https://github.com/peilinliu66-dev}{Peilin Liu}}
+\date{Version 1, 13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a negative answer to the two-set permutation question of
+Davis, Entringer, Graham and Simmons. We first obtain a uniform
+positive density condition in all fixed arithmetic progressions.
+An additive limit of the two ordered sets retains ranks, profinite
+residues and oscillating phases. A weighted argument for interval
+doubling forces the two colours to have equal conditional mass.
+We then classify the possible widths and orientations of the
+resulting half-circle patterns. The frequency selected from the
+integer word would have to approach zero while remaining stable
+to within $o(1/N)$ under doubling of the observation scale $N$.
+This contradicts its required separation from zero.
+\end{abstract}
+
+\section{The question}
+A one-sided enumeration of a set of integers lists each element
+once, with positions indexed by the positive integers or a finite
+initial segment. A monotone three-term progression in the enumeration
+has positions $i<j<k$ and entries satisfying $a_i+a_k=2a_j$.
+We allow either sign of the common difference.
+
+\begin{theorem}\label{thm:main}
+In any partition of the positive integers into two sets, with any
+one-sided enumeration of each set, at least one enumeration contains
+a monotone three-term arithmetic progression.
+\end{theorem}
+Translation gives the identical conclusion for the nonnegative
+integers. Davis, Entringer, Graham and Simmons \cite[Concluding
+Remark 3]{DEGS} gave a partition into three sets with avoiding
+enumerations and asked if two suffice. Thus the minimum is three.
+This is \href{https://www.erdosproblems.com/197}{Erd\H{o}s problem 197}.
+Kasel \cite{Kasel} studied the alternating dyadic partition.
+
+\paragraph{Structure of the proof.}
+Sections~\ref{sec:sample}--\ref{sec:density} deal with nearly
+monochromatic intervals. Section~\ref{sec:limit} constructs the
+limit and its two comparison rules. Section~\ref{sec:both} rules
+out simultaneous constancy of ranks at an end of the time axis
+by examining every change of colour in a progression. Sections
+\ref{sec:lines}--\ref{sec:time} establish the sharp packing and
+balance bounds. Sections~\ref{sec:motion}--\ref{sec:profiles}
+identify the possible colour patterns, and Section~\ref{sec:last}
+gives the final spectral contradiction.
+
+We write $\T=\R/\Z$, use normalized Haar measure on compact groups,
+and denote measure or cardinality by $|\cdot|$ according to context.
+All assertions about measurable functions and their comparisons
+are understood almost everywhere unless individual points are
+specified.
+
+\section{Sampling and binary orders}\label{sec:sample}
+
+Suppose that the required partition exists. Denote its colours by
+$S,T$ and the position of $x$ in its own enumeration by $p_C(x)$
+when $x\in C$. For distinct $x,z,y$ of one colour with $x+y=2z$,
+\begin{equation}\label{eq:order}
+ p_C(x)<p_C(z)\quad\Longleftrightarrow\quad p_C(y)<p_C(z).
+\end{equation}
+In particular, if $f$ is a fixed point of colour $C$, then for all
+sufficiently large $x$ of that colour,
+\begin{equation}\label{eq:early}
+ 2x-f\in C\quad\Longrightarrow\quad p_C(2x-f)<p_C(x).
+\end{equation}
+Indeed $f$ precedes all but finitely many points of its colour
+(see also \cite[Lemma 4]{Kasel}). This rules out a monochromatic
+tail by infinite descent. Restricting to an infinite arithmetic
+progression and reindexing from $1$ preserves the assumptions,
+so both colours meet every such progression infinitely often.
+
+We use Sharma's parity theorem \cite[Corollary 2.7.2]{Sharma}
+for a permutation of $[n]=\{1,\ldots,n\}$ satisfying
+\eqref{eq:order}. Its first $\lfloor n/2\rfloor-6$ entries have
+one parity, and by reversal so do its last that many entries.
+In particular, on $2k$ points no prefix and its complement can
+\emph{both} contain more than six points of \emph{each} parity.
+Apply this also to the indices of a complete arithmetic progression.
+
+\begin{lemma}\label{lem:parity}
+Suppose $m\to\infty$ and all but $o(m)$ points of $[m]$ are ordered
+subject to \eqref{eq:order}. The set of the first half in this order
+differs from some parity class of $[m]$ in $o(m)$ points.
+\end{lemma}
+\begin{proof}
+Fix $0<\epsilon<1/10$ and positive integers $P\ge2,k$. Choose
+$X$ uniform on the integers of $[1,\epsilon m]$, and independently
+$D$ uniform on the integers in
+\[
+ [(1-3\epsilon)m/(2k),(1-2\epsilon)m/(2k)]
+ \quad\text{with}\quad (D,P!)=1 .
+\]
+The $2k$ points $X+iD$, $0\le i<2k$, lie in $[m]$ and their
+index parities correspond to the two parities of the points.
+
+For any indicator on $[m]$ we compare the sample means on the
+two parity classes to the respective population means. Reindex
+one parity by consecutive integers and extend its function by
+zero. Each sample is $Y+jD$, $0\le j<k$, where conditional on
+$D$ and the parity of $X$, $Y$ is uniform on an interval of
+length at least $\epsilon m/3$. The average over the $kD$
+consecutive integers starting at $Y$ differs from the population
+mean in that parity by $O(\epsilon+1/k)+o_m(1)$, by comparing
+endpoints and lengths. To compare this interval average with the
+sample average, set $e(u)=\exp(2\pi\mathrm i u)$ and
+$K_j(u)=j^{-1}\sum_{i=0}^{j-1}e(iu)$. We claim
+\begin{equation}\label{eq:mult}
+ \limsup_{k\to\infty}\limsup_{m\to\infty}
+ \sup_{\theta\in\T}
+ \mathbb E_D |K_k(D\theta)-K_{kD}(\theta)|^2\le 1/P.
+\end{equation}
+
+For fixed $k$ take a subsequence and frequencies $\theta_m$
+approaching the inner upper limit. If $m\|s\theta_m\|_\T\to\infty$
+for each positive integer $s$, then $D\theta_m$ becomes uniform
+in distribution by geometric summation in each allowed residue
+modulo $P!$. The second multiplier tends uniformly to zero, and
+the limiting mean square is $1/k$. Otherwise we can pass further
+to $\theta_m=A/B+c/m+o(1/m)$ modulo one, for a reduced fraction
+and a finite real $c$. Then $D\theta_m$ converges in distribution to
+\[
+ AJ/B+cV/(2k)\pmod1 ,
+\]
+where $J$ is a uniform residue modulo $\operatorname{lcm}(B,P!)$
+conditioned to be coprime to $P!$, and $V$ independently uniform
+on $[1-3\epsilon,1-2\epsilon]$. Jointly, the second multiplier
+tends to zero if $B>1$, and for $B=1$ to
+$\int_0^1e(cVt/2)\,dt$.
+
+Now let $k$ increase, allowing $A,B,c$ to vary with it. If
+$B\to\infty$ the rational term becomes uniform in distribution,
+uniformly under translations. Indeed conditional on a residue
+modulo $P!$ it is uniform on a translate of a subgroup of order
+$B/\gcd(B,P!)$. Its shifted $K_k$ has mean square tending to zero
+by first discarding a short arc about zero, then using
+$|K_k(u)|\le\min(1,1/(2k\|u\|_\T))$. For bounded $B$ pass to
+fixed $A/B$. If $|c|/k$ stays bounded below, the continuous term
+modulo one has bounded density, so the first multiplier has
+vanishing mean square, and the limiting second term also vanishes.
+If $c/k\to0$ and $B>1$, the first term can contribute in the limit
+only when $B\mid J$, with probability zero if $(B,P!)>1$ and
+$1/B\le1/P$ otherwise. For $B=1$ and $c/k\to0$ the error is
+$O(|c|/k)$ by Riemann summation. This proves \eqref{eq:mult}.
+
+Bounding the conditional mean square error over $Y$ by the sum
+over all starting integers divided by $\epsilon m/3$, Parseval
+on $\Z$ and \eqref{eq:mult} bound the iterated upper limit of
+this error by $3/(\epsilon P)$, since the squared norm of the
+extended function is at most $m$.
+
+Take the indicator of the first half in the given order, zero at
+missing points. If the assertion failed, along a subsequence its
+proportions in both parity classes would stay bounded away from
+zero and one, since their sum tends to one. Choose $\epsilon$
+sufficiently small, then $P$ and $k$ sufficiently large, to make
+both sample proportions also bounded away from zero and one with
+probability at least $1/2$ and with more than six points on either
+side in each parity. For fixed $k$ the probability of sampling
+a missing point is $o(1)$ by the starting density bound. Thus
+a complete progression exists with these counts. The first half
+restricts to a prefix of the induced order on this progression,
+contrary to Sharma's theorem.
+\end{proof}
+
+\subsection{A pure interval controls individual ranks}
+In a sequence of instances, each possibly obtained by first
+restricting to a different progression and reindexing, take scales
+$N\to\infty$. Call a bounded interval $I=(a,b)$ with $0<a<b$
+\emph{pure} for colour $C$ if only $o(N)$ integers in $NI$ have
+the other colour. Use $I_N=C\cap NI$ to assign a relative rank
+to \emph{every} point $x$ of that colour by
+\[
+ P_N(x)=|I_N|^{-1}\#\{y\in I_N:p_C(y)<p_C(x)\}.
+\]
+Apply Lemma~\ref{lem:parity} inside $I$ and recursively in each
+residue modulo powers of two. For each fixed depth the classes,
+up to $o(N)$ exceptional points, occur in an order obtained by
+choosing which of the two children goes first at each node of
+the binary residue tree. Indeed remove at each of the finitely
+many nodes the symmetric difference of the first half and the
+chosen child. The remaining children are then strictly separated.
+After extraction the choices stabilize at every fixed depth.
+
+Write $\Z_2$ for the $2$-adic integers. The resulting continuous
+map $\phi:\Z_2\to[0,1]$ reads the successive choices along the
+path of a point, outputting a binary digit $0$ for the earlier
+child and $1$ for the later one. This map is onto and pushes
+Haar probability to uniform measure. A residue modulo $q=2^h$
+corresponds to a closed bin of length $1/q$. On $I_N$, the
+ranks $P_N(x)$ have distance $o(1)$ to their bins except at
+$o(N)$ points, since each class has proportion $1/q+o(1)$.
+For $r\ne s$ in $\Z_2$, $2s-r$ has the same digit as $r$ at the
+first bit where $r$ differs from $s$, and the same earlier bits.
+Thus if $\phi(s)$ is not a dyadic rational, $\phi(2s-r)$ and
+$\phi(r)$ lie strictly on the same side of $\phi(s)$. The same
+first-difference property makes any such tree order on a finite
+set, with depth enough to separate its points, obey
+\eqref{eq:order}.
+
+In fact for any $x_N$ of colour $C$ we have
+\begin{equation}\label{eq:transfer}
+ \frac{x_N}N\to t\in(2a-b,2b-a)\cap(0,\infty),\quad
+ x_N\to r\text{ in }\Z_2
+ \quad\Longrightarrow\quad P_N(x_N)\to\phi(r).
+\end{equation}
+Otherwise take a limiting rank $u\ne\phi(r)$ and choose
+$\phi(s)$ strictly between the two and not dyadic rational.
+There is an open range of $z/N$ for which $z,2z-x_N\in NI$.
+Require $z$ to be in a sufficiently deep fixed residue of $s$.
+A positive proportion of candidates remains, whereas only $o(N)$
+fail to give both points of colour $C$ with ranks near their bins.
+Choose the depth to separate the bins at $s,2s-r$ strictly in
+the required direction and separate $\phi(s)$ from $u$.
+This contradicts \eqref{eq:order}. Strict relative rank comparisons
+always imply strict comparisons in the original enumeration.
+
+\section{Uniform density in progressions}\label{sec:density}
+
+\begin{proposition}\label{prop:density}
+For every $0<a<b<\infty$ there is $\delta>0$ such that for
+every fixed integer progression $r+d(n-1)$, $n\ge1$, with
+$r,d\ge1$, and either colour $C$,
+\begin{equation}\label{eq:density}
+ \liminf_{N\to\infty}
+ \frac{\#\{aN<n<bN:r+d(n-1)\in C\}}{(b-a)N}\ \ge\delta .
+\end{equation}
+The limit inferior is taken before varying the progression.
+\end{proposition}
+
+\subsection{Choice of scales}
+Let $L_C(a,b)$ be the infimum over fixed progressions of the
+left side. It depends only on $b/a$ by rescaling and rounding.
+Suppose
+\[
+ R=\sup\big(\{1\}\cup\{b/a:\min_C L_C(a,b)=0\}\big)>1.
+\]
+Choose instances restricted to progressions, with scales $N\to\infty$
+as in Section~\ref{sec:sample}, so that $(1,R)$ is pure for a
+fixed colour (on each compact subinterval if $R=\infty$).
+We may impose the following additional properties.
+\begin{enumerate}
+\item In every fixed binary residue class one can choose finitely
+many \emph{early} points of either colour, of indices $o(N)$ and
+preceding every point of their colour on any fixed compact positive
+range of the scaled index. The choices can be required to follow
+any fixed list of colours and classes, each successive index
+exceeding any prescribed fixed multiple of the preceding indices
+and exceeding any prescribed fixed lower bound.
+\item For each rational interval $(a,b)$ with $b/a>R$ and each
+fixed binary residue class, the limiting lower proportion of
+$C$ in that class on $N(a,b)$ is at least $L_C(a,b)>0$.
+\end{enumerate}
+Indeed select ratios $R_j\to R$ with one fixed colour having
+$L_C(1,R_j)=0$ and choose a fixed progression at stage $j$ with
+that lower proportion below $1/(j(1+R_j))$. Arbitrarily large
+scales then give fewer than $2N/j$ points of that colour in
+$N(1,R_j)$. The first property requires only finitely many
+choices at any stage, possible before increasing the scale by
+infinite occurrence in each progression and finiteness of the
+predecessors of any point. The second property for each fixed
+subprogression follows from the infimum definition after rescaling.
+Use the first $j$ of the countably many requirements with errors
+tending to zero. We continue to call the reindexed colours $S,T$.
+
+We have $R\le2$. Otherwise choose a pure $(1,b)$ with $b>2$,
+and take binary classes $r,s$ modulo $q=2^h$ with the entire
+bin for $r$ strictly below that for $s$. Choose an early point
+$f$ of the prevalent colour with $f\equiv2r-s\bmod q$. Taking
+$x\equiv r\bmod q$ in a fixed compact subinterval of $(1,b/2)$
+in scaled coordinates, we may have both $x,2x-f$ of that colour,
+since there are only $o(N)$ exclusions. By \eqref{eq:transfer}
+the latter is later in the enumeration, contrary to \eqref{eq:early}.
+Here and below, the conclusions with separated bins apply uniformly
+on compact subintervals of a controlled range by taking convergent
+subsequences of the scaled coordinates and the $2$-adic residues.
+
+We can moreover arrange that the limiting densities are identical
+in all fixed binary classes. Pass to a subsequence on which for each
+bounded rational interval $J$ away from zero the limits
+\[
+ m_{C,h,r}(J)=\lim_N\frac{2^h}{N}
+ \#\{x\in C:x/N\in J,\ x\equiv r\bmod 2^h\}
+\]
+exist. For Haar random $r\in\Z_2$ these values form a bounded
+martingale in $h$, with the parent the average of its children.
+Choose $r_0$ a common differentiation point of all limiting
+functions, also for their squares. Thus for each fixed $h$ all
+depth $l+h$ descendants of the depth $l$ cylinder about $r_0$
+have averages tending to the same value as $l\to\infty$. Each
+descendant has relative measure $2^{-h}$ and the conditional
+variance in the parent tends to zero. Restrict to that depth $l$
+cylinder, reindex and replace $N$ by $N/2^l$. First fixing $l$
+and then increasing it diagonally preserves both additional
+properties and purity, since all requirements are on fixed classes
+at each stage. For early points one may prescribe larger lower
+bounds and factors before reindexing.
+
+The new limits independent of the class give two locally finite
+measures on $(0,\infty)$ dominated by length and adding to length.
+Let $K_C$ be their closed supports relative to $(0,\infty)$.
+They cover the axis, and every open interval disjoint from one
+support has endpoint ratio at most $R$, by the second property
+and rational approximation. Every open interval meeting $K_C$
+contains a positive proportion of $C$ in each fixed binary class.
+Every bounded interval disjoint from $K_C$ is pure for the other
+colour.
+
+\subsection{Intervals of maximal ratio}
+Call $a$ a start of colour $C$ if $(a,Ra)$ misses the opposite
+support. Starts include $1$, and the corresponding open intervals
+are disjoint. Opposite colours cannot overlap and overlapping
+intervals of the same colour would unite into a gap of larger
+ratio. Thus starts are locally finite on the positive axis.
+
+Fix a start $a$ of colour $C$ and put $b=Ra$. Use $(a,b)$ as
+reference for $P_N$ and $\phi$. Take simultaneous subsequences
+for the trees at all starts and for the limiting sets of triples
+\[
+ (x/N,x,P_N(x))\in(0,\infty)\times\Z_2\times[0,1],\qquad x\in C .
+\]
+For precision, stabilize whether the triples meet each member of
+a countable open base, by diagonal extraction. Every subsequential
+limit point can then be witnessed by triples converging to it
+along the full extracted sequence. This includes points of zero
+limiting density.
+
+Call $t$ bad for this reference if some such limit $(t,r,u)$ has
+$u\ne\phi(r)$. Define
+\[
+ l=\sup\{t<a:t\text{ bad}\},\qquad v=\inf\{t>b:t\text{ bad}\}
+\]
+with empty values $0,\infty$ respectively. By \eqref{eq:transfer}
+the interval $(l,v)$ is controlled, meaning it has no bad point,
+and $l\le\max(0,2a-b)$, $v\ge 2b-a$. For every bad $t$,
+\begin{equation}\label{eq:reflection}
+ K_C\cap(l,v)\cap(2a-t,2b-t)=\varnothing.
+\end{equation}
+Indeed if $y$ belonged to this intersection, choose witnesses
+$x_N$ of the bad point $(t,r,u)$, and a nondyadic $\phi(s)$
+strictly between $u$ and $\phi(r)$. Choose $y_N$ of colour $C$
+near $Ny$ in residues tending to $2s-r$ in $\Z_2$, with the
+midpoint $(x_N+y_N)/2$ also of colour $C$ and integral. This
+is possible since at each fixed precision a positive proportion
+of candidates occurs in the required residue, and only $o(N)$
+give a missing colour at the midpoint inside the pure interval.
+Increase precision diagonally. The midpoint converges $2$-adically
+to $s$. Both it and $y_N$ are controlled, contradicting
+\eqref{eq:order}. By openness the exclusion \eqref{eq:reflection}
+also holds at limits of bad points. For the same reference one
+may replace $(a,b)$ on the right by any pure interval of the same
+colour inside $(l,v)$, using control of the new midpoint.
+
+If $l>0$, apply \eqref{eq:reflection} at $l$. The gap
+$(2a-l,\min(v,2b-l))$ in $K_C$, if nonempty, has ratio at
+most $R$. Since $2b-l>R(2a-l)$, we obtain $v\le R(2a-l)$.
+Conversely, if $v<2b$, the gap
+$(\max(l,2a-v),2b-v)$ gives $l\ge(2b-v)/R$, since
+$2a-v<(2b-v)/R$. These implications hold also when the indicated
+gap is empty, by the endpoint inequalities. Thus there are two
+types.
+\begin{enumerate}
+\item If $l>0$, then $v=R(2a-l)$. The gaps just found give
+opposite-colour starts $l$ and $2a-l$. There is no further
+start of colour $C$ strictly between them. Indeed its interval
+would lie in $(l,v)$. A start $a'<a$ there would give
+$v\le R(2a'-l)$ by reflection at $l$, and one with $a'>a$
+would give $l\ge 2a'-v/R$ by reflection at $v$, both impossible.
+\item If $l=0$, then $v\ge2b$ and control reaches all the way
+to zero.
+\end{enumerate}
+
+Some start must be of the second type. Otherwise the starts would
+alternate in colour, since for consecutive starts of the same
+colour the right opposite start provided by the first would lie
+beyond the second, violating the exclusion in type one. Under
+alternation the two opposite starts provided by each start must
+be the immediate neighbours, by the same exclusion. Hence each
+start would be the midpoint of its neighbours, giving infinitely
+many equal positive steps to the left on the positive axis.
+
+\subsection{Control near zero}
+Suppose a start of $S$ is of the second type. Fix its controlled
+range $(0,v)$ and its tree. For every $S$ start $c$ with its
+interval in this range, $c/2$ is a $T$ start. Also $2c$ is a
+$T$ start whenever $(2c,2Rc)$ stays in range. To prove the first
+assertion suppose $K_S$ meets $(c/2,Rc/2)$. Choose residues $r,s$
+modulo $q=2^h$ with strictly separated lower and higher bins,
+respectively, and an early $S$ point $f\equiv2r-s\bmod q$.
+There are a positive proportion of $S$ points $x\equiv r\bmod q$
+in a compact subinterval near the support point in scaled
+coordinates, and all but $o(N)$ give $2x-f$ of colour $S$ in
+the pure interval. Control contradicts \eqref{eq:early}.
+For the second assertion suppose $K_S$ meets $(2c,2Rc)$. Take
+instead $S$ points $y$ in a prescribed lift of $s$ modulo $2q$
+and an early $S$ point $f\equiv2r-y\bmod 2q$. The midpoint
+$(y+f)/2$ is then in class $r$ and inside the pure interval,
+and we may require it to be $S$ for the same counting reason.
+This is again impossible.
+
+Suppose all $T$ starts are of the first type. Between any two
+of them there must be an $S$ start by the exclusion for the first
+type. Starting from the chosen $S$ start, halve to obtain a $T$
+start and take its left $S$ start of the first-type construction.
+Iteration gives starts of both colours tending to zero. List all
+$S$ starts below a fixed sufficiently small cutoff in decreasing
+order as $s_0>s_1>\cdots$. For large $i$, both $s_i/2$ and $2s_i$
+are $T$ starts. Put $n_i=\#\{h:s_h>s_i/2\}$. Then $n_i-i$
+is positive and bounded, since consecutive starts have ratio at
+least $R$. Also $n_{i+1}-n_i\ge1$, by the intervening $S$ start.
+Thus eventually $n_i-i=k$ is constant. There is now exactly one
+$S$ start between successive $s_i/2$, and consequently no additional
+$T$ start between them. All starts near zero alternate. Similarly
+$\#\{h:s_h>2s_i\}-i$ is nondecreasing and at most zero, hence
+eventually equals $-j$ for a fixed $j\ge0$.
+
+Each sufficiently small $T$ start is therefore the midpoint of
+its two neighbouring $S$ starts. Hence
+\[
+ \frac{s_i}2=\frac{s_{i+k-1}+s_{i+k}}2,\qquad
+ 2s_i=\frac{s_{i-j-1}+s_{i-j}}2.
+\]
+Writing $m=k+j>0$, we get $s_{i+m}=s_i/4$. Put $r=4^{1/m}$.
+Then $r^i s_i$ is eventually periodic of period $m$. Multiply
+$s_i=s_{i+k-1}+s_{i+k}$ by $r^i$ and sum over a period to obtain
+$r^k=1+r$. This would make $r$ a unit of $\Z[r]$, since
+$r(r^{k-1}-1)=1$. But $r^m=4$ and $r$ is an algebraic integer,
+so $1/4$ cannot belong to $\Z[r]$. Thus both colours have a
+start of the second type.
+
+\subsection{Two common targets}\label{sec:targets}
+Fix a tree for each colour with a common controlled range $(0,w)$.
+There are pure intervals of opposite colours arbitrarily close
+to zero in this range. Indeed take the smaller of the two reference
+starts. Its interval lies in the common range since the control
+for each reference extends to at least twice its right endpoint.
+Now halve repeatedly, switching colours. Choose such intervals,
+left one of colour $S$ and right one of colour $T$ after naming
+the colours, with even four times their right endpoints below $w$.
+
+First suppose $\phi_C(r)<\phi_C(t)$ for both colours for some
+$r,t\in\Z_2$. Choose a fixed $q=2^h$ giving strict bin separation,
+and early points $f_C\equiv2r-t\bmod 2q$ with $f_T>f_S$.
+Then $d=(f_T-f_S)/2$ is a positive multiple of $q$ and $d=o(N)$.
+There are $x$ of colour $S$ with $x\equiv r\bmod q$ and $x+d$
+of colour $T$ between fixed compact subintervals of the two
+pure intervals, including those subintervals in the allowed range.
+Indeed each residue modulo $d$ has $\gg N/d$ points in each
+scaled subinterval. Only $o(d)$ residues can miss the required
+colour in either one, while $d/q$ residues are available. Along
+one hitting both colours take the first change from $S$ to $T$
+in steps of $d$. The common target
+\[
+ 2x-f_S=2(x+d)-f_T
+\]
+has class $t\bmod q$. Whichever its colour, it must be later than
+its corresponding middle point by control, contradicting
+\eqref{eq:early}.
+
+In the absence of a common strict increase, $\phi_T=1-\phi_S$.
+Indeed for any $r$ the points with $\phi_S$ strictly below
+$\phi_S(r)$ have $\phi_T\ge\phi_T(r)$ and those strictly above
+have $\phi_T\le\phi_T(r)$. Both maps push Haar measure to uniform
+measure, giving the assertion. Choose $s,r,t$ in strictly increasing
+order for $\phi_S$ and take a fixed $q=2^h$ separating the bins
+strictly. Choose early points
+\[
+ f_S\equiv2r-t,\quad f_T\equiv2r-s,\quad
+ g_S\equiv2s-r,\quad g_T\equiv2t-r\pmod{4q},
+\]
+taking $g_S$ large enough relative to the others that
+$d=(2f_T-2f_S+g_S-g_T)/4>0$. Again $q\mid d$ and $d=o(N)$,
+so find the same change $x,x+d$. By the higher $S$ bin at $t$
+and higher $T$ bin at $s$, \eqref{eq:early} forces
+$u=2x-f_S$ to be $T$ and $y=2(x+d)-f_T$ to be $S$.
+But
+\[
+ 2u-g_T=2y-g_S\equiv r\pmod q .
+\]
+If this point is $T$ it is later than $u$, and if $S$ it is
+later than $y$, both impossible. All the points compared on the
+macroscopic scale lie in compact subintervals of the common
+controlled range by our choice of the pure intervals. This
+contradiction proves Proposition~\ref{prop:density}.
+
+\section{An additive limit}\label{sec:limit}
+
+Start with any sequence of positive integers $N\to\infty$. In this
+section we pass to a subsequence, retaining information at all fixed
+positive multiples of $N$. Assign each $n$ the mass
+$\omega_N(n)=(1-e^{-1/N})e^{-(n-1)/N}$ and the rank
+\[
+ u_N(n)=\sum_{\substack{m\text{ of the colour of }n\\
+                     p_C(m)<p_C(n)}}\omega_N(m),
+ \qquad C=\text{colour of }n .
+\]
+This preserves strict order within each colour. In each colour the
+mass of the points with ranks in any interval of length $\ell$ is
+at most $\ell+1/N$. In particular limiting ranks within any fixed
+bounded time window $0<n/N\le B$ are atomless, including when one
+uses counting measure divided by $N$.
+
+\subsection{The coordinates}
+Let $\Zhat$ be the profinite completion of $\Z$, with Haar
+probability, and write $\T=\R/\Z$. We will use coordinates
+\[
+ X_N(n)=(n/N,n,k_N(n))\in G=\R\times\Zhat\times K,\qquad
+ k_N(n)(\gamma)=n\alpha_N(\gamma)\pmod1 .
+\]
+Here $K$ is the compact dual of a countable discrete rational vector
+space $\Gamma$, and each $\alpha_N:\Gamma\to\R$ is rational-linear.
+Every $\alpha_N(\gamma)$ converges to a finite limit, giving a
+homomorphism $\eta:\Z\to K$ by
+$\eta(f)=\lim_N k_N(f)$. We require
+\begin{equation}\label{eq:escape}
+ N\|\alpha_N(\gamma)+a\|_{\T}\longrightarrow\infty
+ \quad(\gamma\in\Gamma,\ a\in\Q/\Z,\ (\gamma,a)\ne(0,0)).
+\end{equation}
+The group $K$ is compact metrizable and connected, and multiplication
+by any nonzero integer is an automorphism. These facts follow also
+by writing $\Gamma$ as a union of finitely generated free abelian
+groups and dualizing. We use product measure $dm$ on $G$, Lebesgue
+in time and normalized Haar in the other two coordinates.
+By \eqref{eq:escape} and geometric summation, the empirical measures
+of $X_N(n)$ with weights $1/N$ on positive integers converge vaguely
+to $dm$ on $G_+=\{t>0\}$. One first tests on time intervals times
+characters, then uses uniform approximation. We use the same fact
+on all of $G$ for $n\in\Z$.
+
+Here is the choice of coordinates. Form the countably many tests on
+the integers specifying a bounded positive time interval with rational
+endpoints, a colour, and a rank interval with rational endpoints,
+and write $A_N$ for the resulting indicators, zero outside the
+positive integers. For every test, integer $s\ge1$ and rational
+$\epsilon>0$, list the frequencies $\theta$ on the grid of step
+$1/(sN)$ in $\T$ with
+\[
+ \left|N^{-1}\sum_n A_N(n)e(n\theta)\right|\ge\epsilon.
+\]
+The list lengths are bounded independently of $N$ by discrete
+Parseval, splitting the support into boundedly many blocks of
+length $sN$ if necessary. Pass diagonally to stabilize lengths
+and obtain countably many bounded real sequences of representatives.
+Any frequencies at which one of these normalized transforms stays
+bounded away from zero on a subsequence are, on a further subsequence,
+within $O(1/N)$ of a listed sequence. Indeed the derivative of that
+transform is $O(N)$, so a sufficiently fine fixed grid suffices.
+
+In the rational span of the listed sequences and $1$, extract so
+every sequence converges and so $N$ times each sequence has a limit
+in the extended reals. Quotient by the subspace of rational constants
+plus $O(1/N)$ sequences in the span. This is $\Gamma$. Choose a
+rational-linear section by lifting a basis, giving $\alpha_N$.
+The extraction gives \eqref{eq:escape}, and each listed sequence is
+$\alpha_N(\gamma)+a+O(1/N)$ for a fixed $\gamma$ and rational $a$.
+
+Take a further subsequence so that the empirical measures with
+colour and rank adjoined converge vaguely. Disintegrate over $G_+$,
+and let $a_C(t,p,k)$ be the conditional probability of colour $C$.
+We realize the conditional pair of colour and rank by a measurable
+function of the base point and a uniform mark in $\T$, using
+conditional distribution functions. The rank bound shows that
+all our interval tests converge against continuous functions of
+the coordinates, by the nullity of their boundaries. Write
+\[
+ c_C(t,p)=\int_K a_C(t,p,k)\,dk .
+\]
+By \eqref{eq:density}, for almost every $p$ and every nonempty
+open interval $I\subset(0,\infty)$,
+\begin{equation}\label{eq:fulltime}
+ \int_I c_C(t,p)\,dt>0\qquad(C=S,T).
+\end{equation}
+Indeed on each rational bounded $I$ bounded away from zero, the
+averages of this integral over all profinite cylinders have the same
+positive lower bound. Rescaling a fixed progression changes the time
+endpoints by $o(1)$. Use differentiation along the nested cylinders
+modulo $j!$ and then countability.
+
+\subsection{Counting progressions}
+For three tests, with conditional probabilities $A,B,D$ on $G_+$
+extended by zero, we have
+\begin{equation}\label{eq:count}
+ \lim_N N^{-2}\sum_{x,z\in\Z} A_N(x)B_N(z)D_N(2z-x)
+ =\int A(X)B(Z)D(2Z-X)\,dm(X)\,dm(Z).
+\end{equation}
+To see this, approximate $A$ in $L^1$ by a continuous $[0,1]$-valued
+function $P$ supported in a fixed compact time range in $G_+$. Then
+\[
+ \limsup_N\sup_{\theta\in\T}
+ \left|N^{-1}\sum_n (A_N(n)-P(X_N(n)))e(n\theta)\right|
+ \le \|A-P\|_1.
+\]
+Indeed if a transform on the left has a nonzero limiting size,
+one of the two terms has nonzero size on a subsequence. For $A_N$
+use the listed frequencies. For $P$ approximate uniformly by finite
+sums of time functions times characters and use geometric summation
+after step approximation in time. In either case, passing further,
+$\theta=\alpha_N(\gamma)+a+b/N+o(1/N)$ with fixed $\gamma,a,b$,
+where $a$ is rational. The difference then converges against the
+corresponding character of $G$, proving the bound.
+
+In the normalized triple sum the cost of replacing any one factor
+is at most its normalized Fourier supremum error times a bounded
+constant. This follows by Fourier inversion for $x+y=2z$ and
+Cauchy--Schwarz with Parseval for the other two factors, using
+that $\theta\mapsto2\theta$ preserves circle measure. With all
+three factors continuous the assertion follows from equidistribution
+of the two independent variables and additivity of $X_N$. The
+limiting integral is continuous for these bounded $L^1$ approximations
+by integration in the two variables. This proves \eqref{eq:count}.
+
+In particular for almost every $(X,Z)$ with $X,Z,Y=2Z-X$ in $G_+$,
+and independent marks at the three points, there is no same-colour
+triple with strictly monotone ranks. This follows by taking disjoint
+ordered rational rank intervals in \eqref{eq:count}. The original
+sum vanishes by the permutation hypothesis.
+
+\subsection{A stronger comparison on sections}\label{sec:strong}
+
+We need a version of the comparison that works even on a progression
+in a lower-dimensional section, and also handles ties. A marked point
+means a point in $G_+\times\T$, with the last coordinate its mark.
+\begin{lemma}\label{lem:strong}
+Let a probability law on three marked points have base coordinates
+$X,Z,Y$ satisfying $Y=2Z-X$. Assume only that each individual
+marked marginal is absolutely continuous with respect to product
+measure. Almost surely, on a single-colour triple, either all
+three ranks agree or the middle rank is strictly on one side of
+both other ranks.
+\end{lemma}
+
+\begin{proof}
+We give the perturbation argument since the two base variables may
+be strongly dependent. Work in $G\times\T$ and choose relatively
+compact neighbourhoods $B_i$ of zero shrinking to zero, of positive
+measure. Perturb the first and middle marked points independently
+by $b'-b$ with $b,b'$ independent uniform in $B_i$. Perturb the
+last base point by twice the middle base perturbation minus the
+first, and its mark by an independent mark perturbation with density
+and shrinking support. The new law has absolutely continuous joint
+law in the first two bases and all three marks, conditional even on
+the original triple. Thus the strict prohibition just proved applies.
+The colours are unchanged and the ranks change by $o(1)$ in
+probability as $i\to\infty$. Indeed each single displacement is
+independent of the original triple and uniformly small, so this
+follows from local $L^1$ translation continuity and absolute
+continuity of each marginal, by exhaustion away from time zero.
+In particular a strictly monotone triple of positive probability
+is impossible.
+
+For a tie, the following additional fact is useful. At a marked
+point $x$ of a given colour, let $P_i^-(x)$ be the probability
+that $x+b'-b$ is of that colour with strictly smaller rank.
+Define $P_i^+$ similarly. On every compact subset of positive
+time the measure of points of this colour with $P_i^\pm<\delta$
+tends to zero as $\delta\downarrow0$, uniformly for all sufficiently
+large $i$. In fact condition first on $b$ and put $w=x-b$.
+For fixed $w$ the distribution of ranks of this colour in $w+B_i$
+has no atoms by absolute continuity and the overall atomless
+rank law. Thus the proportion of $b\in B_i$ for which $w+b$ has
+this colour and the conditional smaller-rank probability is
+$<2\delta$ is at most $2\delta$, with the denominator the whole
+neighbourhood. The same holds for larger rank. Integrating in $w$
+over a fixed compact enlargement bounds the measure of such pairs
+$(x,b)$ by $O(\delta)$, where $b$ has probability measure.
+If $P_i^\pm(x)<\delta$, at least half of the $b$'s have conditional
+probability below $2\delta$. This proves the fact. It holds for
+each given absolutely continuous marginal by absolute continuity.
+
+If the first and middle ranks agree and are strictly below the last
+on an event of positive probability with one colour, restrict to a
+positive-probability event with a fixed positive gap and bounded
+time ranges away from zero. Choose $\delta>0$ small. For each sufficiently large $i$, on a subset of this event of
+probability bounded below independently of $i$, the first point has $P_i^-\ge\delta$ and the middle point has $P_i^+\ge\delta$.
+With conditional probability at least $\delta^2$ the two independent
+perturbations therefore give strict order. The original gap to the
+last point and the colours persist except with probability $o(1)$.
+This contradicts the strict prohibition. Reverse the inequalities
+or exchange the two ends to cover the other ties.
+\end{proof}
+
+Taking all three base points identical and independent marks shows
+that at almost every base point each colour of positive probability
+has one rank, denoted $R_C(t,p,k)$. Indeed a nonconstant conditional
+rank gives positive probability either of a strict monotone triple
+or of a tie at the middle with a different end. We use the term
+\emph{support of a colour} for the measurable set $\{a_C>0\}$,
+up to null sets. The lemma applies on that set by using independent
+marks, so for any law of base progressions with absolutely continuous
+individual marginals we have the same strong comparison of these
+ranks wherever all three points are in the support. We can use
+locally finite parameter measures by exhaustion.
+
+Examples used below include a common random $p$ and free time and
+$K$ variables, or a common random $(p,k)$ and points on the line
+$k+\gamma(v)$ with a continuous homomorphism $\gamma:\R\to K$.
+Time may vary independently on the line or be held fixed at a
+common random time. Haar translation in $k$ and ordinary integration
+in time give the required marginal absolute continuity. A slope
+depending measurably on $p$ may also be used.
+
+\subsection{Comparison with an early point}\label{sec:vertical}
+Fix an integer $f$ of colour $C$. At macroscopic scales $f$ precedes
+all points of its colour, so if $x$ and $2x-f$ have colour $C$,
+the latter precedes $x$. In the limit put
+\[
+ X=(t,p,k),\qquad Y=(2t,2p-f,2k-\eta(f)).
+\]
+Then almost everywhere
+\begin{equation}\label{eq:vertical}
+ R_C(Y)>R_C(X)\quad\Longrightarrow\quad
+ a_C(X)+a_C(Y)\le1 ,
+\end{equation}
+where ranks off the support may be filled in arbitrarily. For a
+formal proof, take a joint subsequential limit with the two colours
+and ranks at $x,2x-f$ adjoined to the source coordinates. The target
+base is the stated function of the source. Its marginal, using
+weight $1/N$ per $x$, is the original limit restricted to the
+profinite parity of $f$, with its colour and rank law, by reindexing
+the sum. The base map is bijective onto that parity class, with
+time dilation two and profinite image of measure $1/2$. Thus the
+two conditional laws given the source base have the specified
+marginals. They need not be independent. The event of strict rank
+increase in colour $C$ has probability zero by the finite comparison
+and openness of the strict inequality. This gives
+\eqref{eq:vertical}.
+
+We record precisely how to vary the offset. There is a conull set
+of profinite points such that for \emph{any} $p,p'$ in it and any
+limit
+\[
+ f_i\longrightarrow 2p-p'\ \text{in }\Zhat,\qquad
+ \eta(f_i)\longrightarrow d\ \text{in }K,\qquad f_i\in C ,
+\]
+\eqref{eq:vertical} holds for almost every $(t,k)$ with
+$X=(t,p,k)$ and $Y=(2t,p',2k-d)$. Indeed take differentiation
+points along factorial cylinders of the profiles $a_C,R_C$ in
+local $L^1(dt\,dk)$ for the two colours. This is justified by
+martingale differentiation applied to inverse images of a countable
+base of balls in the separable function spaces. Pass to a subsequence
+with $f_i\equiv2p-p'\bmod i!$. For $z$ uniform in the cylinder of
+$p$ modulo $i!$, $2z-f_i$ is in the corresponding cylinder of $p'$
+with relative density at most two. Consequently in the comparison
+with $f_i$ at $z$ the two profiles converge in probability to the
+desired ones on each compact time range, using translation
+continuity on $K$ also. The condition in \eqref{eq:vertical} is
+closed in the four values, which proves the assertion. At least
+one such $d$ always exists since $C$ meets every residue class.
+
+In particular suppose on a measurable set $P$ of profinite points
+that $C$ has just one rank $r_C(p)$ on $J\times K$ for a fixed
+nonempty open time interval $J$. The label is measurable by
+integration and has atomless distribution on $P$ by
+\eqref{eq:fulltime} and the rank bound. For almost every pair
+$p,p'\in P$, when $r_C(p)<r_C(p')$,
+\begin{equation}\label{eq:vertaverage}
+ c_C(t,p)+c_C(2t,p')\le1\qquad(t,2t\in J\text{ a.e.})
+\end{equation}
+by integration in $k$. The same inequality with $p'=p$ holds
+for almost every $p\in P$. Indeed partition $P$ into countably
+many measurable sets of arbitrarily small diameter for the
+$c_C$ profiles in $L^1$ on a fixed compact range. In each set
+of positive measure almost every point has points of strictly
+higher rank in that set of positive total measure, by atomlessness.
+Approximating in this way and exhausting the time ranges proves
+the diagonal assertion. We will use this simultaneously for the
+countable family of intervals with rational endpoints, allowing
+also $0$ and $\infty$.
+
+\section{Two constant ranks at the same end}\label{sec:both}
+
+We prove that, for almost every $p\in\Zhat$, the two colours cannot
+both have constant rank on a neighbourhood of the same end of the time
+axis. The ranks in this assertion are allowed to depend on $p$ and on
+the colour. A neighbourhood means $(0,B)$ or $(A,\infty)$. By countability
+it suffices to fix one such interval $J$ with rational finite endpoint.
+
+Suppose to the contrary that on a positive-measure set $P$ of $p$'s,
+each colour $C$ has just one rank $r_C(p)$ on $J\times K$. Each of
+these rank functions has atomless distribution on $P$, since $C$ has
+positive mass on every interval of time for almost every $p$, and its
+overall rank distribution is atomless. Write $c_C(t,p)$ for its mass
+in $K$.
+
+\subsection{The time profiles}
+The vertical comparison and its diagonal consequence give
+\begin{align}
+ c_C(t,p)+c_C(2t,p')&\le 1
+       &&\text{if }r_C(p)<r_C(p'), \label{eq:pairP}\\
+ c_C(t,p)+c_C(2t,p)&\le 1. \label{eq:diagP}
+\end{align}
+These hold almost everywhere for $p,p'\in P$ and $t,2t\in J$.
+Summing \eqref{eq:diagP} over the two colours shows equality for each.
+Consequently, if $r_C(p)<r_C(p')$, then $c_C(t,p)\le c_C(t,p')$.
+Apply this also at $2t$ and use equality in \eqref{eq:diagP}. It follows
+that for $t,2t,4t\in J$ the profiles agree for almost every pair $p,p'$.
+Write the common profiles as $c_C(t)$. Take $s_j\to0$ or $s_j\to\infty$
+towards the end in question. Passing to a subsequence we have
+$c_C(s_j t)\to g_C(t)$ weakly star on every compact subinterval of
+$(0,\infty)$, with
+\begin{equation}\label{eq:antiG}
+ g_S+g_T=1,\qquad g_C(2t)=1-g_C(t).
+\end{equation}
+
+\subsection{Shrinking progressions in the profinite coordinate}
+Fix a bounded open time interval $I$ with closure inside $J$. Consider
+the two functions on $\R\times K$ giving the colour probabilities at
+$p$, restricted to $I$ and extended by zero. Denote them by $a_{C,p}$.
+Choose a point $p_0$ of density of $P$ at which these functions are
+differentiation values in $L^1$ along factorial cylinders, with each
+function of positive integral. Such points have full measure in $P$
+by martingale differentiation (or by a countable base of $L^1$ balls).
+For $a=a_{C,p_0}$ we have
+\[
+ \int a(u)a(v)a(2v-u)\,du\,dv>0.
+\]
+Indeed put $u=v-h$ and use continuity of translations at $h=0$ and
+$\int a^3>0$. The integral remains positive with the three factors
+replaced independently by $a_{C,p_i}$ sufficiently close in $L^1$ to
+$a$, by boundedness and the bounded time support. This works for both
+colours simultaneously.
+
+Let $d_j$ be increasing factorials and let $b_j$ represent $p_0$
+modulo $d_j$, with $1-d_j\le b_j\le0$. Write $p=b_j+d_j z$. There are
+measurable sets $P_j\subset\Zhat$ of measure $1-o(1)$ of $z$'s for
+which $p\in P$ and both of these closeness requirements hold.
+On $P_j$ the label functions $R_{C,j}(z)=r_C(b_j+d_jz)$ avoid strictly
+monotone three-term progressions almost everywhere. Indeed the
+progression comparison in the limit, for almost every profinite pair,
+applies on a positive measure of choices of the other coordinates
+by the preceding integral. Here and below restricting independent
+profinite points to an open coset preserves null sets.
+
+Let $F_{C,j}$ be the continuous distribution function of $R_{C,j}$
+under normalized measure on $P_j$. After extraction, there are binary
+tree maps $\phi_C$ such that
+\begin{equation}\label{eq:treeP}
+ F_{C,j}(R_{C,j}(z))-\phi_C(z)\longrightarrow 0
+ \quad\text{in measure on }P_j.
+\end{equation}
+Here $\phi_C$ uses only the $2$-adic projection of $z$.
+For clarity we give the sampling argument in this setting. To test
+the lower half of the ranks take $X$ Haar on $\Zhat$ and $D$ independent
+Haar conditioned to be coprime to $P_*!$, for a fixed large integer
+$P_*\ge2$. For fixed $k$, with probability tending to one all
+$X+iD$, $0\le i<2k$, belong to $P_j$. Almost surely there are no ties
+among those present and no forbidden triple. The joint law of any
+pair is absolutely continuous since the corresponding integral matrix
+has nonzero determinant and hence open image. On a parity class, after
+reindexing by division by two, the sample is a translate of
+$0,D,\ldots,(k-1)D$ with uniform starting point conditional on $D$
+and the initial parity. By Parseval its mean square discrepancy from
+the class mean, for an indicator, is at most
+\[
+ \sup_{0\ne\theta\in\Q/\Z}\mathbb E_D |K_k(\theta D)|^2 .
+\]
+The limit superior as $k\to\infty$ is at most $1/P_*$. For bounded
+orders this follows from the probability that $\theta D=0$. For
+orders tending to infinity the argument becomes uniform on the circle
+in distribution, by conditioning on the finitely many allowed classes
+modulo $P_*!$, and one can discard an arbitrarily short arc at zero
+before bounding the geometric sum. Thus if the lower half were mixed
+in both parities by an amount bounded away from zero, first choosing
+$P_*$, then $k$, then $j$ large would contradict Sharma's theorem.
+Repeating inside each fixed binary cylinder, as in the interval
+argument, proves \eqref{eq:treeP}.
+
+\subsection{Returning to the integers}
+For each $j$ restrict the original integers to $b_j+d_j n$,
+$n=1,2,\ldots$. Every subprogression meets both colours infinitely often. Let $W_j(n)=1$ for $S$ and $-1$ for $T$. Choose an
+original scale $N=N_j$ sufficiently far along the sequence giving
+our limit, and put $M=M_j=s_jN_j/d_j$. Assign to each point of colour
+$C$ the transformed rank $U_j(n)$ obtained by applying $F_{C,j}$ to
+its original normalized rank at scale $N_j$. A strict comparison of
+transformed ranks implies the corresponding strict comparison of
+positions. The scales can be chosen so that $M_j\to\infty$ and
+\begin{align}
+ \frac qM\#\{n\equiv a\bmod q:\ n/M\in I',\ n\text{ has colour } C\}
+       &\longrightarrow \int_{I'} g_C(t)\,dt, \label{eq:wordmass}\\
+ U_j(n)&=\phi_C(n)+o(1) \label{eq:wordrank}
+\end{align}
+for every fixed power of two $q$, residue $a$ and compact interval
+$I'\subset(0,\infty)$, with $o(M)$ exceptions in \eqref{eq:wordrank}
+on each such interval. Errors for counts are uniform over subintervals
+of a fixed compact interval by boundedness of the limiting densities.
+
+Indeed first fix $j$ and pass to the limit in the original scale.
+The time coordinate is $s_j n/M+O(d_j/N)$ and the profinite
+coordinate is $b_j+d_j z$, where in any selected residue class
+$z$ has the corresponding conditional Haar law. For bounded positive
+ranges of $n/M$ the part outside $P_j$ costs at most
+$q(1-|P_j|)$ times the range length in the limit. On $P_j$ the
+rank is $R_{C,j}(z)$ for times in $J$ and the profile is $c_C(s_j t)$
+when $s_jt,2s_jt,4s_jt\in J$. These conditions hold eventually on
+each fixed compact range. For the rank error one can test the bounded
+continuous function $|F_{C,j}(u)-\phi_C(z)|$ on the cylinder, using
+\eqref{eq:treeP}. A diagonal choice on a countable exhaustion gives
+both assertions.
+
+We have the following freedom in this choice. Given any finite
+bounds $H_j$ in advance, we can require $H_j=o(M)$, and all points
+of index at most $H_j$ to precede every point of their colour on
+each fixed compact range of $n/M$ eventually. This is because each
+of finitely many points has only finitely many predecessors.
+We can impose the same requirements on any larger finite bounds
+specified before choosing $N_j$.
+
+\subsection{Small shifts and doubling}
+Call an integer sequence $a_j=O(M)$ with $a_j\ge-o(M)$ a period
+if for every compact interval $I'\subset(0,\infty)$,
+\[
+ W_j(n+a_j)=W_j(n)\qquad(n/M\in I')
+\]
+with $o(M)$ exceptions. This terminology and all the following
+arguments apply also along subsequences. For any prescribed
+$H_j\to\infty$, making the scale choice above with suitably enlarged
+finite bounds, we have
+\begin{equation}\label{eq:wordrules}
+ \text{every }|a_j|\le H_j\text{ is a period},\qquad
+ W_j(2n)=-W_j(n)\quad\text{with }o(M)\text{ exceptions}.
+\end{equation}
+
+Here are details of the choices and the proof. Fix $C=S$ and
+$q=2^h$. Number the rank bins of $\phi_C$ on the classes modulo $q$
+from $0$ to $q-1$ in increasing order. For an early point $f$ of
+colour $C$, if the bin of $2x-f$ is larger than that of $x$ by at
+least two, $x$ and $2x-f$ cannot both have colour $C$ outside the
+exceptions in \eqref{eq:wordrank}. Otherwise the order of the ranks
+contradicts the comparison with $f$. For $x$ in a fixed class
+modulo $q$, the images run through a class modulo $2q$. By
+\eqref{eq:wordmass} and \eqref{eq:antiG}, on any fixed compact range
+the two proportions of $C$ sum to $1+o(1)$. Thus for any such pair
+of bins,
+\begin{equation}\label{eq:pairword}
+ W_j(2x-f)=-W_j(x)
+\end{equation}
+apart from $o(M)$ exceptions. This estimate is uniform over the
+chosen early points, since their indices are uniformly $o(M)$ and
+the global error in \eqref{eq:wordrank} bounds the number lost under
+each injective map.
+
+We explain why arbitrary small shifts can be made using a bounded
+number of such comparisons, even when a desired difference of early
+points does not occur. In every progression indexed by $\mathbb N$,
+the indices $B$ of colour $C$ have upper density at least some
+$\delta>0$ independent of the progression, by the density theorem
+on $(1,2)$. The differences $B-B$ generate $\Z$, since $B$ meets
+every residue class. Every integer is a sum of at most $2/\delta+2$
+such differences. Indeed, along a shortest path from $0$ in the
+Cayley graph for $B-B$, translates of $B$ by every second vertex
+are disjoint. They all have the same counts up to $O(1)$ at a common
+sequence of prefix lengths realizing the upper density.
+
+For a shift $a$ with $|a|\le H_j$, prescribe a target class
+$y\bmod 2q$ so that neither $y$ nor $y+a$ belongs to the bottom
+two bins modulo $q$. Choose a source class $x$ in the bottom bin.
+Early points $f,f'$ of colour $C$ with $f\equiv 2x-y$ and
+$f'\equiv2x-y-a\bmod 2q$ give, by two applications of
+\eqref{eq:pairword}, a comparison of $W_j(y)$ with
+$W_j(y+f-f')$. The remaining displacement $a-(f-f')$ is a
+multiple of $2q$. Use the preceding difference bound in the class
+$2x-y-a\bmod 2q$ to make this displacement with a bounded number
+of pairs of early points. Each comparison stays in the same target
+class modulo $2q$ and thus uses the same separated bins. All choices,
+including all partial sums of shifts, can be bounded in advance
+for the finitely many $q\le j$ and $|a|\le H_j$, so all points used
+are early and all offsets are uniformly $o(M)$. It follows that
+$W_j(y+a)=W_j(y)$ for all but $o(M)$ terms of this target class.
+The excluded classes cost $O(1/q)$ of the full range. Letting $q$
+increase proves the period assertion uniformly in $a$.
+For doubling we first enlarge $H_j$ itself, before the preceding
+construction, to include one point $f$ of colour $C$ in each class
+modulo $2q$ for all $q\le j$. For each source class outside the top
+two bins, aim at the top bin in \eqref{eq:pairword} and translate
+back by $f$ using the period assertion. This proves the second part
+of \eqref{eq:wordrules} on letting $q$ increase.
+
+\subsection{Exceptional points are periods}
+Suppose that along a subsequence $w=w_j$ has colour $C$, $w/M\to t>0$,
+$w\to r$ in $\Z_2$ and $U_j(w)\to u\ne\phi_C(r)$. Choose $s$ with
+$\phi_C(s)$ strictly between $u$ and $\phi_C(r)$, and not a dyadic
+rational. Then $\phi_C(2s-r)$ lies strictly on the same side of
+$\phi_C(s)$ as $\phi_C(r)$. For $z$ in a sufficiently small fixed
+binary cylinder about $s$, $z$ and $2z-w$ cannot both be of colour
+$C$ except at $o(M)$ points on compact ranges of $z/M>t/2$.
+Otherwise \eqref{eq:wordrank} gives a strictly monotone triple
+with $w$. The possible coincidence $z=w$ is harmless. As before
+the images run through one class at twice the modulus, so
+\[
+ g_C(\tau)+g_C(2\tau-t)\le1\quad\text{for a.e. }\tau>t/2 .
+\]
+Thus $g_C(\tau)\le g_C(\tau-t/2)$ by \eqref{eq:antiG}. Applying this
+inequality twice starting at $2\tau$, and using \eqref{eq:antiG}
+again, gives the reverse inequality. Hence $t/2$ is a period of
+$g_C$ on the positive axis. Halving this period repeatedly by
+\eqref{eq:antiG} shows that $g_C$ is constant almost everywhere,
+so both profiles equal $1/2$.
+
+The last displayed inequality is therefore an equality. Counting
+as for \eqref{eq:pairword}, we obtain
+\[
+ W_j(2z-w)=-W_j(z)=W_j(2z)
+\]
+with $o(M)$ exceptions on the same cylinder and compact ranges.
+This gives $W_j(y)=W_j(y+w)$ with $o(M)$ exceptions in one class
+of $y$ modulo a fixed power of two on every compact positive range.
+By bounded translations in \eqref{eq:wordrules} it holds on all
+classes. Thus $w$ is a period. We will also use that if $2w$ is
+a period for $w\ge0$, then so is $w$, by applying
+\eqref{eq:wordrules} at $n$ and $n+w$ and restricting the period
+comparison to even indices.
+
+\subsection{All changes in one progression}
+We now prescribe $H_j$ so that for some fixed $q=2^h$ and residue
+$r$, every sequence $b\equiv r\bmod q$ with $b/M$ in a compact
+positive interval and $W_j(b)\ne W_j(b+q)$ is a period.
+
+Use the two common-target constructions of the density proof.
+If the two tree maps admit a common strict increase from $r$ to
+$t$, choose $q$ sufficiently large for strict bin separation.
+With early points $f_C\equiv2r-t\bmod 2q$ put
+$d=(f_T-f_S)/2$. Whenever $x\equiv r\bmod q$ has colour $S$ and
+$x+d$ has colour $T$, one of
+\[
+ x,\qquad x+d,\qquad 2x-f_S=2(x+d)-f_T
+\]
+must have rank error in \eqref{eq:wordrank} at least a fixed
+positive constant, by comparison with the early point of the
+colour of the last term. Otherwise the two trees are opposite.
+Choose $s,r,t$ in strictly increasing order for $\phi_S$, with
+strict bin separation, and early points
+\[
+ f_S\equiv 2r-t,\quad f_T\equiv2r-s,\quad
+ g_S\equiv2s-r,\quad g_T\equiv2t-r\pmod{4q}.
+\]
+Put $d=(2f_T-2f_S+g_S-g_T)/4$. Under the same colour assumptions
+on $x,x+d$, one of
+\[
+ x,\quad x+d,\quad u=2x-f_S,\quad y=2(x+d)-f_T,\quad
+ 2u-g_T=2y-g_S
+\]
+must have rank error at least a fixed positive constant. Indeed
+otherwise $u$ is forced to be $T$, $y$ to be $S$, and the common
+target can have neither colour.
+
+In either construction choose a finite family of steps, of both
+signs and of gcd $q$. Indeed in the first construction varying
+$f_T$ in its class gives differences of steps of gcd $q$, since
+the corresponding colour meets every subclass. In the second
+vary $g_S$ in the same way. Both signs are available by increasing
+one of the points with the desired coefficient. Hence $q$ and
+$-q$ are nonnegative integer combinations of the chosen steps.
+The sets of steps and paths may depend on $j$. Indeed integer coefficients
+can be made nonnegative by adding positive relations involving
+steps of opposite signs. Fix paths for both displacements.
+All choices are made separately for each $j$, before $N_j$.
+Take $H_j$ large enough to bound the early indices and all offsets
+from $a b$ in the indicated expressions along either path, where
+$a\in\{1,2,4\}$ is the corresponding coefficient of $b$.
+
+For a change at $b$ follow the appropriate path from the endpoint
+of colour $S$ to that of colour $T$. There is a step from $S$ to
+$T$, so one of the points $w=ab+O(H_j)$ above, with offset of
+absolute value at most $H_j$, has a fixed positive rank error.
+On any subsequence we can extract a further subsequence with
+$a$ and the colour fixed and with $w/M$, $w$ in $\Z_2$, and its
+transformed rank converging. The exceptional-point argument applies.
+It gives both $g_C=1/2$ and the period $w$. Removing the small
+offset and undoing doubling shows that $b$ is a period. This
+subsequence argument gives uniformity over all changes on each
+compact positive range.
+
+Reindex $v(n)=W_j(qn+r)$, $L=M/q$, with $r$ a fixed integer
+representative. We have $v(n+1)=v(n)$ and $v(2n)=-v(n)$ with
+$o(L)$ exceptions on each compact positive range of $n/L$.
+Every change $v(b)\ne v(b+1)$ there gives a period $b$ for $v$,
+uniformly, by removing the bounded offset $r$ before restriction.
+There is a change in $[L,4L]$ for all large $j$ by the doubling
+relation. Hence the profiles are $1/2$ and by \eqref{eq:wordmass}
+the sum of $v$ on each fixed rescaled interval is $o(L)$.
+
+\subsection{A Fourier contradiction}
+For integers $a\ge0$ put
+\[
+ D_j(a)=L^{-1}\#\{L\le n\le 2L:v(n+a)\ne v(n)\}.
+\]
+On averaging over $0\le a\le\epsilon L$ we get $1/2+o(1)$
+for every fixed $\epsilon>0$, since sums of $v$ on intervals in a
+fixed compact rescaled range are uniformly $o(L)$ by subdivision.
+Let $h$ be the least positive $a$ with $D_j(a)\ge1/10$. Then
+$h=o(L)$. For at least $L/10$ integers $x\in[L,2L]$ there is a
+change at some $b\in[x,x+h)$. Write $d=b-x$. Comparing $v(n+x)$
+to $v(n-d)$ by the period $b$, then $v(n-d)$ to $v(n)$, gives
+\[
+ D_j(x)\le D_j(d)+O(h/L)+o(1)\le 1/10+o(1).
+\]
+Thus the correlation of $v1_{[L,2L]}$ and $v1_{[L,4L]}$ has
+squared $\ell^2$ norm $\gg L^3$. By Parseval the supremum of the
+Fourier transform of the second sequence is $\gg L$. Choose
+$0\le\theta=\theta_j\le1/2$ with
+\[
+ \left|\sum_{L\le n\le4L} v(n)e(n\theta)\right|\ge c L
+\]
+for a fixed $c>0$. The unit-shift relation gives $\theta\to0$,
+while the interval sum bound gives $L\theta\to\infty$ by partial
+summation.
+
+For any changes $b,b'$ in $[L,4L]$, the two sums with $v(n)$
+replaced by $v(n+b)$ and $v(n+b')$ differ from the original by
+$o(L)$ each. After changing variables their summation intervals
+differ in at most $2|b-b'|$ terms. Consequently
+\[
+ c|e(b\theta)-e(b'\theta)|\le 2|b-b'|/L+o(1)
+\]
+uniformly. Partition $[L,4L]$ into $O(1/\epsilon)$ intervals of
+length at most $\epsilon L$. Within each interval all changes have
+phase in an arc of length $O_c(\epsilon)+o(1)$, or there are no
+changes. Cut the interval into turns of $n\theta$ starting at the
+beginning of that arc, discarding at most two partial turns. In
+each full turn $v$ is constant off that arc. The exponential sum
+of a constant over a full turn is $O(1)$ by the geometric sum
+formula, and the terms in the arc cost
+$O(1)+(O_c(\epsilon)+o(1))/\theta$. The discarded parts have total
+length $O(1/(\epsilon\theta))$. Summing, dividing by $L$, letting
+$j\to\infty$ and then $\epsilon\downarrow0$ contradicts the peak.
+This proves the assertion about the two ends.
+
+\section{Rigidity along lines}\label{sec:lines}
+We first discuss a measurable set $E\subset\R$ with a measurable
+real label on $E$. Suppose the strong comparison of
+Lemma~\ref{lem:strong} holds for almost every pair $x,z$ with
+$x,z,2z-x$ in $E$.
+
+\begin{lemma}\label{lem:local}
+Almost every point of $E$ is in an open interval on which the label
+is essentially constant on $E$. If $E$ has full measure in an open
+interval, the label is essentially constant there.
+\end{lemma}
+\begin{proof}
+We claim that on any interval in which $E$ has sufficiently high
+relative measure, one label occupies at least $0.99$ of the interval.
+Otherwise, after normalization to $(0,1)$ there are examples with
+$|E|\to1$ and a threshold splitting the labels into two parts
+each of measure at least $0.003$. Such a threshold exists by the
+bound on the largest atom.
+
+Choose $X$ uniform in $(0,\epsilon)$ and independently $D$ uniform
+in $((1-3\epsilon)/(2k),(1-2\epsilon)/(2k))$. On $X+iD$,
+$0\le i<2k$, the two parity samples of a bounded indicator on
+$(0,1)$ have means within $O(\epsilon)+o(1)$ of its integral in
+root mean square as $k\to\infty$, uniformly in the indicator for
+fixed $\epsilon$. Indeed compare the averages starting at $X$ or
+$X+D$ of step $2D$ with the continuous average over length $2kD$.
+Extending by zero, the latter has error $O(\epsilon+1/k)$.
+By Plancherel and the starting density bound $1/\epsilon$, the
+mean square difference is bounded by
+\[
+ \epsilon^{-1}\sup_{\xi\in\R}
+ \mathbb E_D\left|K_k(2D\xi)-\int_0^1e(2kD\xi u)\,du\right|^2.
+\]
+This tends to zero. For $|\xi|/k\to0$ use the Riemann sum bound
+$O(|\xi|/k)$, while if $|\xi|/k$ is bounded below, the argument
+$2D\xi$ modulo one has uniformly bounded density, the first
+multiplier has vanishing mean square and the integral tends to zero.
+
+Choose $\epsilon$ small and then $k$ large. With probability
+bounded below both parity samples contain more than six points
+of each part. Taking $|E|$ sufficiently close to one, all $2k$
+points can also be required to belong to $E$. The strong comparison
+holds on every subprogression almost surely, by absolute continuity
+of any pair. Order by label and break ties by a binary tree order
+of the indices. This gives a permutation avoiding monotone triples,
+since a tie involving the middle forces three equal labels.
+The lower part forms a prefix, contradicting Sharma's theorem as
+in the discrete sampling argument.
+
+Almost every point of $E$ is a density point and so is in an interval
+as in the claim. In fact the prevalent label holds almost everywhere
+on $E$ in that whole interval. If the exceptional label set had
+positive measure, for almost any endpoint $x$ in it the set of
+$z$ for which $z$ and $2z-x$ are in the interval has half its
+length. Excluding those for which either misses the prevalent label
+costs at most $0.015$ times its length. This contradicts the strong
+comparison. For a full-measure interval one can apply the same
+argument on any bounded subinterval and exhaust.
+\end{proof}
+
+Fix a continuous homomorphism $\gamma:\R\to K$ with dense image.
+One obtains it by choosing an injective rational-linear map
+$\Gamma\to\R$ and evaluating modulo one after multiplication by the
+parameter. Write $\chi(\gamma(v))=\beta_\chi v\bmod1$ for
+$\chi\in\Gamma$, identified with a character. Thus $\chi\mapsto
+\beta_\chi$ is injective. All assertions about an interval or a
+stripe of a measurable function below are up to null sets.
+
+\begin{lemma}\label{lem:stripe}
+For almost every $(t,p)$, if a colour has more than one essential
+rank on its support in $K$, that support has measure at most $1/2$.
+In case of equality it is
+\[
+ \{k:\chi(k)-a\in(0,1/2)\pmod1\}
+\]
+for some nonzero character $\chi$ and $a\in\T$. On almost every
+line $k+\gamma(v)$ the rank is constant on each stripe of this
+colour, with distinct ranks on consecutive stripes of the colour.
+\end{lemma}
+
+\begin{proof}
+Suppress $t,p$ and first take a Haar random $k$. On the line
+$k+\gamma(v)$ let $E$ be the support of the colour as a set of $v$,
+with the rank as label. The strong comparison holds almost surely
+in the sense of Lemma~\ref{lem:local}. By ergodicity of the dense
+translation flow, two separated ranges of labels of positive
+measure recur with positive frequency in both directions on
+almost every line. Thus every maximal open interval $I$ meeting
+$E$ in positive measure and having one label on $E$ is bounded.
+These intervals cover almost every point of $E$. They can be
+enumerated measurably using rational subintervals with positive
+mass and zero variance of the label, extending each as far as the
+same label holds and removing repetitions. The resulting family
+commutes with translation of the line.
+
+Normalize such an $I$ to $(0,1)$ and write $E_I=E\cap I$ in
+these coordinates. Let $a$ and $1-b$ be its essential infimum and
+supremum. Trim the left and right ends of $I$ by $a/2$ and $b/2$
+respectively, obtaining $I^*$. In the original coordinates the
+trimmed intervals are pairwise disjoint. To see this, two overlapping
+distinct maximal intervals must have different labels and their
+overlap has zero $E$-measure. Neither can contain the other. The
+overlap length is no larger than either facing empty end length,
+so trimming half of each suffices.
+
+Points of $E$ of different label from that of $I$ approach each
+endpoint from outside in positive measure in every neighbourhood.
+Using such a point $x$ as end, the strong comparison forbids both
+$z$ and $2z-x$ from being in $E_I$ for almost every $z$. Letting
+$x$ tend to the two endpoints and using $L^1$ translation continuity
+yields
+\[
+ 1_{E_I}(z)+1_{E_I}(2z\bmod1)\le1\qquad(0<z<1).
+\]
+Both terms vanish on $(0,a/2)$ and $(1-b/2,1)$. Hence, in either
+normalization,
+\begin{equation}\label{eq:trim}
+ 2|E\cap I|\le |I^*|.
+\end{equation}
+The mean density of $E$ is at most $1/2$. Indeed send one unit
+of mass per unit length of $E\cap I$ uniformly onto $I^*$.
+The expected mass sent from $[0,1]$ equals the expected mass received
+there, by stationarity and Tonelli's theorem applied to the kernel
+$\sum_I1_{E\cap I}(v)1_{I^*}(w)/|I^*|$ in the original coordinates.
+Equivalently sum the expectations between integer unit intervals
+and translate both arguments. The received density is at most $1/2$
+everywhere. Equality in the mean implies almost surely that the
+trimmed intervals cover the line up to a null set and that every
+interval attains equality in \eqref{eq:trim}.
+
+
+Assume equality. In normalized coordinates write $F=1_{E_I}$.
+The equality of integrals requires
+\[
+ F(y)+F(y/2)=1\quad(a<y<1),\qquad
+ F(y)+F((y+1)/2)=1\quad(0<y<1-b).
+\]
+If $a=b=0$, iterating the doubling relation twice contradicts
+ergodicity of $z\mapsto4z\bmod1$, since $F$ takes values zero
+and one. If $a>0$ the first equation makes $F$ a finite step function,
+alternating from one on $(a,2a)$ up to truncation at $1$, then zero
+on $(2a,4a)$ and so on. This excludes $b=0$ by the second equation
+near $1$. The reflected argument excludes $a=0<b$. For $a,b>0$
+the successive jumps from the left are therefore
+$a,2a,\ldots,2^m a=1-b$ for an odd $m\ge1$. From the right they are
+$1-b,1-2b,\ldots,a$. The spacings cannot be strictly increasing
+in both directions, so $m=1$ and $a=b=1/3$.
+
+Thus each portion of $E$ in its maximal interval is a full stripe
+of some width $w$, with an empty gap of length $w$ at either side
+up to the next essential support point. The trimmed interval adds
+half of each gap. The next stripe must start at the far end of
+the right gap. Otherwise no trimmed interval could cover the far
+half of this gap, since there are $E$ points arbitrarily close
+beyond its end. Its left gap has length $w$, so it also has width
+$w$. The same holds to the left. Iteration covers the line, with
+distinct successive labels by maximality. The common width $w$ is
+translation invariant and hence almost surely fixed by ergodicity.
+
+For completeness, the first Fourier coefficient along the line,
+\[
+ A(k)=\lim_{L\to\infty}L^{-1}\int_0^L
+ 1_{\{a_C>0\}}(k+\gamma(v))e(-v/(2w))\,dv,
+\]
+has modulus $1/\pi$ and satisfies $A(k+\gamma(v))=e(v/(2w))A(k)$
+in $L^2(K)$ for every $v$. Expanding in characters gives exactly
+one character $\chi$ with $\beta_\chi=1/(2w)$, and $A$ is a
+constant times $e(\chi(k))$. The coefficient fixes the phase of
+the half-period interval on each line. Thus the stated character
+description holds along almost every line, hence on $K$ by Fubini
+and translation invariance.
+\end{proof}
+
+\section{Balance in time}\label{sec:time}
+
+We prove that almost everywhere $c_S(t,p)=c_T(t,p)=1/2$.
+The proof must take account of the two ends of the time axis.
+Fix a typical $p$ and suppress it throughout this section.
+
+\subsection{Intervals with one rank}
+Fix a colour $C$ and put $c(t)=c_C(t,p)$, $f(t)=c(t)-1/2$.
+Let $U$ be the union of the open time intervals on which the
+colour has just one rank over time and all of $K$, in the essential
+sense on its support. By \eqref{eq:fulltime}, overlaps have positive
+colour mass. Thus each connected component of $U$ has one rank.
+
+At almost every time with $c(t)\ge 1/2$ and with one rank on $K$,
+that rank belongs to a countable list. Indeed for almost every
+$k$ apply Lemma~\ref{lem:local} in the time direction to the
+support and the rank using Lemma~\ref{lem:strong}. Almost every
+point of the support in time at this $k$ belongs to a label set
+of positive time measure. By Fubini, at almost every time as above
+the single label occurs on a positive measure of times at a positive
+measure of $k$'s. It is therefore an atom of the rank distribution
+at this $p$ integrated over time with a strictly positive integrable
+weight.
+
+For one such fixed label $r$, let $E$ be the set of times with
+$c(t)\ge1/2$ and that single rank. If $E$ has positive measure,
+then the open set of positive times represented with positive
+convolution by $2E-E$ belongs to $U$ with label $r$. Here we take
+the union of the positivity sets for bounded truncations. To
+prove this, for almost every pair $x,z\in E$ the two supports in
+$K$ each have measure at least $1/2$. If $A,B$ are such supports,
+the convolution of $1_{2B}$ and $1_{-A}$ is positive almost everywhere
+on $K$. Indeed a zero requires equality of the measures to $1/2$
+and exact complementation up to null sets after translation. The
+set of such translations, if nonempty, is a coset of the closed
+translation stabilizer of $A$. This subgroup is proper and hence
+null by connectedness, since a positive-measure closed subgroup is
+open. Also doubling preserves Haar measure on $K$. By the strong
+comparison, at time $2z-x$ wherever the colour occurs its rank
+must thus be $r$ almost everywhere. Changing variables and using
+Fubini proves the claim. In particular all density points of $E$
+lie in this open set, by using $x,z$ near the same density point.
+It follows from Lemma~\ref{lem:stripe} that
+\begin{equation}\label{eq:outside}
+ f\le0\quad\text{a.e. outside }U ,
+\end{equation}
+since $c>1/2$ requires a single rank.
+
+On a component $I=(l,u)$ define $D_I$ by
+\[
+ D_I(x)=
+ \begin{cases}
+  2x-l & x<(l+u)/2,\\
+  2x-u & x>(l+u)/2 .
+ \end{cases}
+\]
+For $u=\infty$ use just the first branch. Then
+\begin{equation}\label{eq:branch}
+ f(x)+f(D_Ix)\le0\qquad\text{a.e. on }I .
+\end{equation}
+For a finite positive endpoint $e$, points of the support with a
+different rank occur in positive measure arbitrarily close to $e$
+on the outside. Use such a point $(s,k_0)$ as end of a progression.
+Whenever $x,2x-s\in I$, the supports at $(x,k)$ and
+$(2x-s,2k-k_0)$ cannot both occur for almost every $(x,k)$ by
+the strong comparison, for almost every such end. Integration
+gives $c(x)+c(2x-s)\le1$. Let $s\to e$ and use local $L^1$
+translation continuity. At $l=0$ use the diagonal consequence of
+\eqref{eq:vertaverage} on rational subintervals of $I$. This proves
+\eqref{eq:branch}.
+
+\subsection{A weight for interval doubling}
+We give the analytic detail needed to add inequalities on different
+intervals using a common weight. Let $\mathcal L_I$ be the transfer
+operator of $D_I$ for length measure, the sum of one half the values
+at its inverse branches.
+\begin{lemma}\label{lem:weight}
+On each $I$ as above there is a locally Lipschitz $h_I$ such that
+\[
+ h_I+\mathcal L_I h_I=1/x,\qquad
+ c_0/x\le h_I(x)\le 1/x,\qquad |h_I'(x)|\le C_0/x^2
+\]
+with absolute constants $c_0>0,C_0<\infty$, the derivative bound
+holding almost everywhere.
+\end{lemma}
+\begin{proof}
+First let $0<l<u<\infty$. Use the coordinate $y=(x-l)/(u-l)$,
+put $p_*=l/(u-l)$ and $w(y)=1/(p_*+y)$. In this proof write
+$p=p_*$ and $\mathcal L$ for the transfer operator of doubling
+modulo one on $(0,1)$. We solve the equation with right hand side
+$w$ and divide the solution by $u-l$ in returning to $I$. Put
+\[
+ w_n(y)=\mathcal L^n w(y)=\sum_{0\le j<2^n}\frac{1}{2^np+j+y},
+ \qquad
+ h=\frac12\left(w+\sum_{n\ge0}(-1)^n(w_n-w_{n+1})\right).
+\]
+The $w_n$ converge to the mean of $w$ with error $O_p(2^{-n})$
+by Riemann summation, and $w_n'=O_p(2^{-n})$. The formula gives
+$h+\mathcal L h=w$ by cancellation. Also
+$h'=\sum_{n\ge0}(-1)^n w_n'$. Grouping by $j$ and using alternating
+decrease for $n$ with $2^n>j$ gives
+\[
+ |h'(y)|\le\sum_{j\ge0} ((j+1)p+j+y)^{-2}
+ \le \frac{\pi^2}{6(p+y)^2}.
+\]
+
+For positivity, pair terms $2j,2j+1$ in $w_{n+1}$ with term $j$
+in $w_n$. Their difference is
+\[
+ B_y(z)=\frac1{z+y}-\frac1{2z+y}-\frac1{2z+y+1}
+       =\frac{(1-2y)z-y^2}{(z+y)(2z+y)(2z+y+1)},
+ \qquad z=2^np+j.
+\]
+For fixed $j$, on increasing $z$ its negative part decreases and
+its positive part is unimodal. Indeed after dividing the numerator
+by $z+y$ it becomes $1-2y-y(1-y)/(z+y)$, increasing and concave.
+On its positive range the derivative of the quotient by the positive
+increasing convex quadratic $(2z+y)(2z+y+1)$ changes sign at most
+once, from positive to negative, by differentiating the numerator
+of that derivative. The absolute alternating sum over $n$ is thus
+at most the sum of the two peak heights (apply the alternating
+bound to superlevel intervals). Since the divided numerator lies
+between $-y$ and $1-2y$, this is at most
+\[
+ \frac{y+\max(1-2y,0)}{(2p+y+2j)(2p+y+2j+1)} .
+\]
+The regrouping is legitimate also in absolute value before using
+alternation, since $|B_y(z)|\le1/((2z+y)(2z+y+1))$ and $p>0$
+is fixed.
+
+Write $a=2p+y$. For $p+y\ge1/10$ the sum of these bounds is at most
+a fixed fraction less than one of $1/a\le w(y)$. Indeed it is bounded
+by the even-index terms of the telescoping sum
+$\sum_{i\ge0}1/((a+i)(a+i+1))=1/a$, and each odd term is at
+least $a/(a+2)$ times the preceding even term. For $p+y<1/10$,
+the positive peak for $j=0$ is at most $w(y)/2$, since
+$(p+y)B_y(z)\le z/(2z+y)\le1/2$ for $z\ge p$. The negative peak
+is at most $y w(y)$, and the sum for $j\ge1$ is at most $1/(a+2)$.
+Again the total is at most a fixed fraction less than one of $w(y)$.
+This proves both bounds on $h$.
+
+When $l=0$ or $u=\infty$, approximate by finite intervals with
+positive left endpoints and pass to a locally uniform subsequential
+limit by the bounds. A receding right inverse branch contributes
+zero in the limit, as required.
+\end{proof}
+
+\subsection{No loss at the ends}
+For the colour under consideration define a nonnegative measure
+$\mu$ by the densities
+\[
+ -h_I(x)(f(x)+f(D_Ix))\quad\text{on each component }I,\qquad
+ -f(x)/x\quad\text{off }U.
+\]
+At $t$ in a component $I$ put
+\[
+ F(t)=\int_I h_I(s)f(D_Is)
+       \big(1_{\{D_Is<t\}}-1_{\{s<t\}}\big)\,ds ,
+\]
+and put $F=0$ elsewhere. This is bounded by an absolute constant.
+The left branch contributes the negative integral over
+$((l+t)/2,\min(t,(l+u)/2))$, contained in $(t/2,t)$, and the
+right branch, if present, the positive integral over
+$(\max(t,(l+u)/2),(u+t)/2)$, contained in $(u/2,u)$.
+For $0<a<b<\infty$ the transfer equation gives
+\begin{equation}\label{eq:flux}
+ \int_a^b f(x)\,\frac{dx}{x}=F(b)-F(a)-\mu((a,b)).
+\end{equation}
+Indeed on each component test $h_I+\mathcal L_I h_I=1/x$
+against $1_{(a,b)}f$ and subtract the integral of
+$1_{(a,b)}h_I(f+f\circ D_I)$. Only components containing an endpoint
+can contribute to the boundary terms. The integrals over $(a,b)$
+are absolutely summable by the weight bounds. Summing
+\eqref{eq:flux} over the two colours shows that $F_S+F_T$ is
+bounded and nondecreasing, with total increase the sum of the two
+measures. In particular both measures are finite.
+
+We show that at either end of the time axis this sum of boundary
+terms tends to zero. By Section~\ref{sec:both}, at the chosen end
+there is a colour $C$ with no component extending to that end.
+We first find $t_j$ tending to the end such that
+\begin{equation}\label{eq:windowweak}
+ f_C(t_j x)\longrightarrow0\quad\text{weakly star on }[1,2].
+\end{equation}
+This then holds for the opposite colour as well.
+
+Here is a useful observation for either colour. For any sequence
+of distinct components $I_i=(l_i,u_i)$ with $u_i<\infty$ and
+$u_i-l_i\ge\epsilon u_i$, the functions
+$g_i(y)=f(l_i+(u_i-l_i)y)$ converge weakly star to zero on $(0,1)$.
+Indeed
+\[
+ \|g_i+g_i(2\,\cdot\bmod1)\|_1
+ \le \frac{u_i}{c_0(u_i-l_i)}\mu(I_i)\longrightarrow0 .
+\]
+Every weak star limit $g$ satisfies $g(y)=-g(2y\bmod1)$, by the
+transfer operator on $L^1$. Ergodicity of quadrupling gives $g=0$.
+For components of any relative length we also have
+\begin{equation}\label{eq:short}
+ \left|\int_{I_i} f(x)\,dx\right|
+ \le u_i\mu(I_i)/(2c_0),
+\end{equation}
+since interval doubling preserves normalized length.
+
+If components of $C$ with $u\ge2l$ occur arbitrarily near the
+chosen end, ignoring any one component extending only to the other
+end, take distinct such components tending to that end and set
+$t_j=u_j/2$. The observation proves \eqref{eq:windowweak} by a
+linear change of variables, passing to convergent ratios $l_j/u_j$
+on subsequences. Otherwise, for arbitrary $t_j$ tending to the end,
+the components meeting $[t_j,2t_j]$ are eventually contained in
+$[t_j/2,4t_j]$ and have $u<2l$. Test against a continuous function
+of $x/t_j$ on this window and divide the integral by $t_j$.
+Off $U$ the contribution tends to zero by finiteness of $\mu$.
+For a fixed $\epsilon>0$, there are $O(1/\epsilon)$ components of
+length at least $\epsilon t_j$, and their contributions tend to
+zero by the observation, extracting convergent rescaled endpoints
+as needed. The at most two shorter components cut by the window
+boundaries cost $O(\epsilon)$ for a bounded test. On every remaining
+short component replace the test by a constant at a total cost
+bounded by its modulus of continuity at $\epsilon$. Apply
+\eqref{eq:short} and finiteness of $\mu$ to the constant terms.
+Letting $\epsilon$ tend to zero proves \eqref{eq:windowweak}.
+
+For each of the two colours we now have $F(t_j)\to0$. Indeed,
+restrict to a subsequence where $t_j$ is in a component $(l,u)$.
+If $u/t_j$ is bounded and $(u-l)/t_j\to0$, this follows from the
+lengths of the integrals. If $u/t_j$ is bounded and $(u-l)/t_j$
+is bounded below, the components escape and the observation applies
+to them. In the two branch integrals change variables to
+$y=(D_Is-l)/(u-l)$. The weights, including the Jacobian, are
+uniformly bounded and uniformly Lipschitz on their integration
+intervals since $s\ge t_j/2$ and $u=O(t_j)$, by
+Lemma~\ref{lem:weight}. Thus they range over a precompact set
+in $L^1(0,1)$ after extension by zero (take subsequences of the
+endpoints and uniformly convergent constant extensions). This
+justifies the weak star test also for the moving weights. Finally
+if $u/t_j\to\infty$, the right contribution is $O(t_j/u)$ or absent.
+The left one uses $D_Is/t_j\in[1,2]$ with the same precompactness
+of weights after this change of variables, so \eqref{eq:windowweak}
+applies. These cases exhaust subsequences, including a component
+extending to the chosen end for the other colour.
+
+Both limits of $F_S+F_T$ are therefore zero by monotonicity, so both
+measures vanish. For either colour $f$ is zero off $U$ and on each
+component with finite right endpoint, the latter by the quadrupling
+argument with equality. At least one colour has no component
+extending to infinity by Section~\ref{sec:both}. Using $f_S=-f_T$
+we have proved
+\begin{equation}\label{eq:half}
+ c_S(t,p)=c_T(t,p)=1/2\qquad\text{almost everywhere}.
+\end{equation}
+
+\subsection{The alternatives for almost every profinite point}
+If one colour has a single horizontal rank on a set of times of
+positive measure, the countability and convolution argument above
+gives an open interval with a single label on its support.
+By \eqref{eq:half} the same argument now extends any such interval
+$I$ to $(2I-I)\cap(0,\infty)$, with the same label. Iteration gives
+a single rank for that colour on all positive times and $K$.
+Otherwise the colour has nonconstant horizontal rank for almost
+every time. Its support must then have measure exactly $1/2$ by
+Lemma~\ref{lem:stripe}, so the colour is deterministic and described
+by that lemma. Both colours cannot have a single rank for this
+$p$, apart from a null set, by Section~\ref{sec:both}. Consequently
+almost every $p$ has at least one colour of the stripe type and the
+two supports are complementary stripes, with deterministic colours.
+
+\section{Motion of the stripes}\label{sec:motion}
+
+For typical $p$ choose a colour $C$ of nonconstant horizontal rank
+almost everywhere in time. Use the character orientation
+$\beta_\chi>0$ of Section~\ref{sec:lines}. We will prove that there
+are a single such character $\chi$, a real $\lambda$ and a phase
+$a\in\T$ for which
+\begin{equation}\label{eq:motion}
+ C\ \text{occurs at }(t,p,k)
+ \quad\Longleftrightarrow\quad
+ \chi(k)-\lambda t-a\in(0,1/2)\pmod1
+\end{equation}
+almost everywhere. Furthermore both ranks are independent of time
+in the moving coordinate $k-\gamma(\lambda t/\beta_\chi)$, on
+their respective supports. We give details because the strong
+comparison concerns equality of labels, not just closeness.
+
+Suppress $p$. Write $\chi_t,a_t$ for the oriented character and
+phase at time $t$. They can be chosen measurably by the Fourier
+coefficient of modulus $1/\pi$ at the oriented fundamental
+character. Let $L_t$ be the rank function of $C$ on $K$, with a
+dummy value $-1$ off its support. Put
+$d(L,L')=|\{k:L(k)\ne L'(k)\}|$. For almost every $t$,
+\begin{equation}\label{eq:locald}
+ \lim_{\delta\downarrow0}\frac1{2\delta}
+       \int_{t-\delta}^{t+\delta}d(L_s,L_t)\,ds=0.
+\end{equation}
+Indeed for almost every $k$, at almost every occupied time
+Lemma~\ref{lem:local} on the time line gives local constancy on the
+support and the time is a density point of that support. The
+analogous statement for unoccupied times uses just differentiation.
+Integrate by Fubini and bounded convergence. Thus for any sufficiently
+small $\epsilon>0$ there is a bounded positive-measure set $E$
+with fixed character $\chi$, phases in a real interval of length
+$\epsilon$ modulo one, and pairwise $d$-distances at most $\epsilon$.
+Use a typical time in one cell of the countable character and
+phase partition, apply \eqref{eq:locald} and the triangle inequality.
+We may take $E$ in a short time interval with $2E-E\subset(0,\infty)$.
+
+\subsection{Extrapolation from matching stripes}
+For almost every pair $x,z$ with $y=2z-x>0$ the strong comparison
+applies along the lines
+\[
+ k+\gamma(v_i/\beta_\chi),\qquad v_3=2v_2-v_1,
+\]
+at the three respective times for almost every $k,v_1,v_2$.
+This holds simultaneously for our countably many choices of $\chi$.
+Suppose $\chi_x=\chi_z=\chi$, that their phases have real lifts
+differing by at most $\epsilon$, and $d(L_x,L_z)\le\epsilon$.
+Take the lifts bounded by two in absolute value. On the $v$ line
+at time $x$ the occupied intervals are
+\[
+ I_{x,j}=(a_x-\chi(k)+j,\ a_x-\chi(k)+j+1/2),\qquad j\in\Z,
+\]
+using $\chi(k)\in[0,1)$. Similarly at $z$. For each fixed $j$
+the ranks on $I_{x,j},I_{z,j}$ agree for all except $O(\epsilon)$
+of the $k$'s. Indeed if they differ, the overlap of length at least
+$1/2-\epsilon$ consists of disagreements. Integrating this in $k$
+and $v$ over a bounded interval containing the two stripes costs
+$O(\epsilon)$ by translation invariance. Thus for every one of
+the indices $|j|\le 12$ simultaneously, agreement holds outside
+a set of measure $O(\epsilon)$.
+
+Put $a_*=2a_z-a_x$. For such a $k$, agreement for index $j$ forces
+any occurrence of $C$ at time $y$ on
+\[
+ 2I_{z,j}-I_{x,j}
+ =(a_*-\chi(k)+j-1/2,\ a_*-\chi(k)+j+1)
+\]
+to have this same rank. This follows by the strong comparison and
+positivity of the convolution in the interior of that interval.
+For consecutive indices the forced ranks differ. Their two intervals
+overlap on precisely
+\[
+ (a_*-\chi(k)+j+1/2,\ a_*-\chi(k)+j+1),
+\]
+which must therefore be unoccupied. For $0\le v\le1$ the indicated
+finite list covers all these predicted gaps. Integrating first over
+this unit length and then over $k$, the support at $y$ has at most
+$O(\epsilon)$ of its measure in the predicted gaps. Both the actual
+and predicted supports have measure $1/2$, so their symmetric
+difference is $O(\epsilon)$. Different oriented characters are
+impossible for sufficiently small $\epsilon$. At the predicted
+character the modulus of the Fourier coefficient is $1/\pi$ for
+the prediction, and at most $1/(3\pi)$ for a different fundamental
+character, by the Fourier series of an interval of length $1/2$.
+Now the two patterns have the same period. Exclusion from even
+one entire predicted gap on a good line forces exact phase agreement.
+We have obtained
+\begin{equation}\label{eq:pex}
+ \chi_y=\chi,\quad a_y=2a_z-a_x\bmod1,\quad
+ d(L_y,L_x)=O(\epsilon).
+\end{equation}
+For the last assertion, on good lines each predicted stripe for
+$y$ has the corresponding rank of $x$, and its displacement relative
+to $x$ is at most $2\epsilon$. Integrate over $0\le v\le1$ again.
+The constants and smallness threshold used here are absolute.
+
+\subsection{An interval of linear motion}
+Let $O$ be the nonempty open set where
+$H(y)=\int 1_E(z)1_E(2z-y)\,dz>0$. Equation~\eqref{eq:pex} shows
+that almost every $y\in O$ has the same character and that
+\[
+ e(a_y)=H(y)^{-1}\int 1_E(z)1_E(2z-y)e(2a_z-a_{2z-y})\,dz .
+\]
+This has a continuous representative on $O$ by translation
+continuity. Also, by \eqref{eq:pex} and Fubini, almost all the
+$L_y$ on $O$ are within $O(\epsilon)$ of a fixed $L_x$ from $E$,
+and the phases have lifts in an interval of length $3\epsilon$.
+Taking the initial $\epsilon$ sufficiently small, the same
+extrapolation therefore applies to almost all pairs from $O$,
+with a larger error parameter still below the absolute threshold.
+On an open subinterval $J\subset O$ choose a continuous real lift
+of the phase of oscillation less than $1/8$. For triples in $J$
+the phase relation holds as a real identity by this bound, and
+then everywhere by continuity. The midpoint equation gives
+$a_t=a+\lambda t$ on $J$.
+
+One can choose this interval and the slope measurably in $p$.
+For example enumerate rational subintervals and characters and
+take the first giving the indicated description almost everywhere.
+To test this condition and recover $\lambda$, use the argument
+in $(-\pi,\pi]$ of the average of $e(a_{t+h}-a_t)$ on the overlap
+of the interval with its translate, divided by $2\pi h$ as
+$h=1/n\downarrow0$. When the description holds the limit gives
+$\lambda$. Use this candidate, recover the intercept by averaging
+$e(a_t-\lambda t)$, and test the identity by integration.
+All these are measurable operations.
+
+
+\subsection{Extension and the transverse coordinate}
+Move with the stripes by writing
+$k=k'+\gamma(\lambda t/\beta_\chi)$. For almost every $k'$ in
+an occupied stripe the time line on $J$ has full support of that
+colour. Lemmas~\ref{lem:strong} and \ref{lem:local} give constant
+rank there. Apply this to both colours. In these coordinates the
+matching argument above now works with exact agreement at any
+two typical times $x,z$ in $J$ and for almost every base $k'$,
+for all stripe indices simultaneously. In detail, on the line
+$k'+\gamma((\lambda t+v)/\beta_\chi)$ the same intervals in $v$
+at $x,z$ have the same labels. Their extrapolations force all
+the predicted gaps to be unoccupied at $2z-x$ for the chosen
+nonconstant colour. Since the mass is $1/2$ this fixes both
+supports. The same-index extrapolations fix the ranks on each
+occupied interval for both colours. Fubini gives the same
+description for almost every time in $(2J-J)\cap(0,\infty)$.
+Iteration proves \eqref{eq:motion} and the moving rank assertion
+on the whole axis.
+
+Both supports in moving coordinates depend only on $\chi$. Both
+rank functions there factor through the compact dual $\Sigma$ of
+$\Q\chi$, identified with the dual of $\Q$ by $r\mapsto r\chi$.
+Indeed take a continuous one-parameter subgroup dense in the
+annihilator of $\Q\chi$ in $K$, available as before since
+$\Gamma/\Q\chi$ is a countable rational vector space. Each occupied
+line parallel to this subgroup has full support of its colour.
+The strong comparison and Lemma~\ref{lem:local} force a single
+rank along almost every such line. By Fubini and translation
+continuity the ranks extended by a dummy off the support are
+invariant in $L^1$ under the full annihilator. Equivalently their
+Fourier expansions use only $\Q\chi$. Only countably many such
+subgroups are needed.
+
+Write $\pi_\chi:K\to\Sigma$ for the restriction map,
+$\tau(v)\in\Sigma$ for $r\mapsto rv\bmod1$, and
+$\ell:\Sigma\to\T$ for evaluation at $1$. Then
+$\pi_\chi\gamma(v/\beta_\chi)=\tau(v)$ and
+$\ker\ell$ identifies with $\Zhat$, with $\tau(1)$ corresponding to
+$1$. For a colour with initial phase $a_C$ (the other phase differs
+by $1/2$), the occupied part in this factor can be written
+\begin{equation}\label{eq:transverse}
+ \pi_\chi(k)-\tau(\lambda t)=\tau(a_C+v)+z,\qquad
+ 0<v<1/2,\qquad z\in\Zhat .
+\end{equation}
+Here $a_C$ is a real representative, and Haar measure in these
+coordinates is $dv\,dz$ by disintegration over $\ell$. The rank
+is a measurable function $H_C(z)$ alone. This follows from
+constancy on each stripe of almost every line, by integration in
+$v$. When the colour has nonconstant horizontal rank, we have
+\begin{equation}\label{eq:neighbor}
+ H_C(z)\ne H_C(z+1)\qquad\text{for almost every }z,
+\end{equation}
+by the consecutive-stripe conclusion of Lemma~\ref{lem:stripe}.
+
+\section{Comparison between profinite points}\label{sec:profiles}
+
+We retain a conull set of profinite points where the profile
+description, and the comparison with arbitrary limiting early
+points in Section~\ref{sec:vertical}, hold. Because colours are
+now deterministic, that comparison says simply
+\begin{equation}\label{eq:vertical2}
+ R_C(2t,p',2k-d)\le R_C(t,p,k)
+\end{equation}
+whenever both colours are $C$, almost everywhere in $(t,k)$,
+for every permitted $d$ with profinite offset $2p-p'$.
+
+\subsection{Nonconstant labels and common direction}
+Both colours have nonconstant horizontal rank for almost every
+$p$. Otherwise there is a positive-measure set with a fixed
+oriented character $\chi$ and one colour having a single rank
+throughout, by the alternatives in Section~\ref{sec:time} and
+countability. Choose two points there in increasing order of that
+rank, possible by atomlessness. In \eqref{eq:vertical2} at each
+time the source stripe maps under doubling in the character to
+a full period. There is positive overlap with the target colour,
+contradicting the comparison.
+
+Write $\chi_p,\lambda_p$ for the data of \eqref{eq:motion}. The
+pairs $(\chi_p,\lambda_p)$ lie on one rational line. Indeed if
+$\chi_p,\chi_{p'}$ are rationally independent, the two factors
+$\pi_{\chi_p}(k),\pi_{\chi_{p'}}(2k-d)$ are independent Haar for
+Haar $k$ by character orthogonality. The ranks and colours depend
+only on the corresponding moving coordinates. Thus the target
+rank of either colour is at most the source rank for independent
+samples of that colour from the two profiles, by
+\eqref{eq:vertical2}. The reverse comparison is also available.
+This would force both rank distributions to be point masses.
+
+If $\chi_{p'}=q\chi_p$ with $q\in\Q_{>0}$, write
+$s=\pi_{\chi_p}(k)-\tau(\lambda_p t)$. The two moving coordinates
+are then
+\[
+ s,\quad 2q s-\pi_{\chi_{p'}}(d)
+                  +\tau(2(q\lambda_p-\lambda_{p'})t).
+\]
+Here multiplication by $q$ is the automorphism dual to rational
+multiplication. If $q\lambda_p\ne\lambda_{p'}$, averaging $t$ over
+$(0,L)$ as $L\to\infty$ gives independent Haar coordinates in the
+limit, since $s$ is Haar independently of $t$ and the last term
+equidistributes by geometric integration of each nontrivial
+character. This convergence holds on all measurable rectangles
+by continuous approximation using the fixed Haar marginals.
+Testing even just products of colour and rank threshold sets gives
+the same impossible comparison in both directions. This proves the
+assertion.
+
+\subsection{The possible widths}
+Let $w(p)=1/(2\beta_{\chi_p})$ be the width along the fixed dense
+line. The set of values is countable. We show that there is a
+largest essential value $w_0$, and
+\begin{equation}\label{eq:two}
+ w(p)\in\{w_0,w_0/2\}\quad\text{a.e.},\qquad
+ A=\{p:w(p)=w_0\}\ \text{is an open coset modulo null sets}.
+\end{equation}
+
+Let $p_1,p_2$ be independent Haar and $p_3=2p_2-p_1$, and write
+$w_i=w(p_i)$. We claim that for almost every such triple
+\begin{equation}\label{eq:widthclaim}
+ w_2>w_1,\quad w_2\ge w_3
+ \quad\Longrightarrow\quad w_1=w_3=w_2/2 .
+\end{equation}
+Fix one colour. For almost every pair of these profiles the
+two rank distributions of that colour have no common atom. Indeed
+the average rank distribution over $p$ has no atoms, by integrating
+over any bounded time interval and using the moving description.
+Each pair of the three profinite variables is absolutely continuous
+relative to product Haar. It follows also that, for a typical rank
+$r_2$ at $p_2$, the distribution at $p_1$ gives zero mass to $r_2$.
+
+Use the horizontal lines $k_i+\gamma(v_i)$ at a common time $t$,
+where $k_1,k_2$ are independent Haar, $k_3=2k_2-k_1$ and
+$v_3=2v_2-v_1$. The strong comparison applies for almost every
+choice of $p_1,p_2,t,k_1,k_2,v_1,v_2$. On almost every such pair
+of lines the ranks in question are constant on the stripes.
+Along the first line the distribution of stripe labels is the
+rank distribution at $p_1$ in the sense of limiting frequencies,
+by the ergodic theorem for the dense flow (test countably many
+rational thresholds). Labels at a null set of ranks are absent
+on almost every line for each fixed such null set, by Fubini.
+In particular almost surely none equals a chosen stripe label
+$r_2$ of the independent second line. This can be applied to all
+its stripes by countability, since each stripe has positive length.
+
+If positive proportions of the first ranks were on both sides of
+$r_2$, some two consecutive stripes of the colour on the first
+line would have ranks straddling $r_2$. For the second stripe
+$I_2$ of rank $r_2$ and those two first stripes $I_1,I_1'$, the
+intervals $2I_2-I_1$ and $2I_2-I_1'$ have an overlap of length
+$2w_2-w_1>w_3$, since the separation of corresponding first
+endpoints is $2w_1$. This overlap meets the colour on the third line
+in positive length. Almost every such third point arises from
+both pairs of stripes with positive convolution. Its rank would
+have to be strictly on both sides of $r_2$, a contradiction.
+
+Consequently almost every second rank is either above almost all
+first ranks or below almost all first ranks. The latter alternative
+is impossible by the vertical comparison from $p_2$ to $p_1$.
+Indeed each second stripe, mapped by $v\mapsto2v$ with the
+corresponding shifted base, covers length $2w_2>2w_1$ and hence
+meets the first colour in positive length. If a second rank were
+below almost all first ranks it would be at most the essential
+infimum of the latter. Equality at that infimum causes no difficulty,
+since it cannot be an atom of both distributions. The target line
+avoids any fixed exceptional null set almost everywhere by Haar
+invariance and doubling. This excludes a positive proportion of
+such second stripes.
+
+Thus the first ranks are below the second ranks, with ordered
+essential ranges and no shared atom at the boundary. The same
+holds for the third ranks relative to the second. Indeed keep
+the second stripe fixed and prescribe $v_3$. As $v_2$ runs through
+this stripe, $v_1=2v_2-v_3$ runs through length $2w_2$, necessarily
+meeting a first stripe in positive length. The strong comparison
+forces every occupied third stripe to have lower rank than the
+second, almost surely. Integrating over the independent second and
+third bases gives the asserted ordering of distributions.
+
+The vertical comparisons from $p_1$ and $p_3$ to $p_2$ must now
+have no overlap of the colour, since the target ranks are higher.
+A possible common endpoint of essential ranges cannot give
+positive overlap, by the marginal laws and absence of a shared
+atom. Both events have measure $1/2$ in $K$, so the patterns are
+complements. On the lines their stripe widths must therefore be
+equal after the change of parameter $v\mapsto2v$. This is
+$w_1=w_3=w_2/2$, proving \eqref{eq:widthclaim}.
+
+For each value $w$ of positive probability, conditioning on $p_2$
+of that width, the two other points are each Haar. Hence
+\[
+ \Pr(w(p)<w,\ w(p)\ne w/2)\le\Pr(w(p)>w).
+\]
+If there were no attained essential maximum, take a strictly
+increasing sequence of such values approaching the supremum,
+possibly infinite. The left side tends to one since the distinct
+half-values have masses tending to zero, and the right side to
+zero. At the maximum the inequality gives the two widths asserted
+in \eqref{eq:two}.
+
+For almost every $a\in A$ the involution $p\mapsto2a-p$ carries
+the complement of $A$ into itself modulo null sets by
+\eqref{eq:widthclaim}, hence preserves $A$. The closed translation
+stabilizer $H$ of $1_A$ in $L^1$ therefore contains $2(a-b)$ for
+all such $a,b$. It has positive measure since doubling multiplies
+Haar measure of sets in $\Zhat$ by $1/2$, so $H$ is open.
+The set $A$ is modulo null sets a union of $H$-cosets by invariance.
+In the finite cyclic quotient all these cosets differ by elements
+of order at most two. If there are two cosets, translation by their
+difference preserves $A$, contrary to the definition of $H$.
+This proves \eqref{eq:two}. In particular $|A|=1/m$ for an integer
+$m\ge1$.
+
+\subsection{The standard frequency limit}
+We next show that the real limit $\alpha_0(\chi)=\lim_N\alpha_N(\chi)$
+is rational for every fundamental character $\chi$ occurring on a
+positive measure of profinite points. The early-point comparison
+at $p'=p$ is particularly restrictive.
+
+Fix such a $p$ of character $\chi$, and a colour $C$. Write
+$s=\pi_\chi(k)-\tau(\lambda_p t)$ as in \eqref{eq:transverse}
+and $a=a_C$. For every point $(p,d_*)$ in the closure of
+\[
+ \{(f,\pi_\chi\eta(f)): f\in C\}\subset\Zhat\times\Sigma
+\]
+the comparison from $s$ to $2s-d_*$ holds almost everywhere when
+both are of colour $C$. This follows by taking a convergent
+subsequence in the compact group $K$ for the full offset and
+using \eqref{eq:vertical2}. Write
+$d_*=\tau(a+b)+h$ with $0\le b<1$ and $h\in\Zhat$.
+For $s=\tau(a+v)+z$ with $0<v<1/2$, the new real coordinate
+relative to $a$ is $2v-b$. If $1/2<b<1$, this meets both
+$(-1,-1/2)$ and $(0,1/2)$ in positive length. Thus for almost
+every $z$,
+\[
+ H_C(2z-h-1)\le H_C(z),\qquad H_C(2z-h)\le H_C(z).
+\]
+Averaging the two left sides and integrating gives the same
+integral as the right side, since they sample the two parity
+classes. Both inequalities are equalities almost everywhere,
+contradicting \eqref{eq:neighbor}. Consequently the fibre of
+this closure at $p$ is contained in the closed half
+\begin{equation}\label{eq:allowed}
+ \ell(d_*)-a\in[0,1/2]\pmod1 .
+\end{equation}
+
+Suppose $\alpha_0(\chi)$ is irrational. The points
+$(n,\pi_\chi\eta(n))$ equidistribute in $\Zhat\times\Sigma$
+by the character criterion, since a nonzero rational multiple of
+$\alpha_0(\chi)$ cannot be rational. On $N<n\le2N$ the empirical
+measure divided by $N$ restricted to $n\in C$ thus has, after
+extraction, a limit bounded by product Haar. Its first marginal
+is half Haar by \eqref{eq:half}, and it is supported on the above
+closure. It follows that for almost every $p$ the fibre has Haar
+measure at least $1/2$ in $\Sigma$. In particular this holds for
+almost every $p$ of our character. By \eqref{eq:allowed} and
+closedness, the fibre must contain the entire interior of that
+half, since Haar has full support. Take $b=1/4$ and both $h=0,1$.
+The part with $0<2v-b<1/2$ gives
+$H_C(2z)\le H_C(z)$ and $H_C(2z-1)\le H_C(z)$ almost everywhere.
+This is the same contradiction. Rationality is proved.
+
+\subsection{Alignment of orientations}
+For a character as above the homomorphism
+$n\mapsto\pi_\chi\eta(n)$ therefore extends continuously to
+$D_\chi:\Zhat\to\Sigma$, since every rational multiple of the
+standard frequency is rational. Each colour meets every residue
+class, so at $p$ the offset $D_\chi(p)$ satisfies
+\eqref{eq:allowed} for \emph{both} colours. Their closed halves
+intersect only in their endpoints. Hence in the centered coordinate
+\[
+ s=\pi_\chi(k)-D_\chi(p)-\tau(\lambda_p t)
+\]
+the colour $S$ occupies either $0<\ell(s)<1/2$ or
+$-1/2<\ell(s)<0$ modulo one. Call these signs $+$ and $-$.
+The rank descriptions and \eqref{eq:neighbor} persist after this
+change, using $s=\tau(v)+z$ in the respective half-interval.
+For points $p,p'$ with the same character the slopes are the same,
+and \eqref{eq:vertical2} in the centered coordinates is the
+comparison from $s$ to $2s$, because the projected offset is
+$D_\chi(2p-p')$.
+
+The sign must be the same for almost all $p$ having a given
+character. Otherwise take $p_+,p_-$ with opposite signs. Denote
+the $S$ rank functions in their centered coordinates by $U(z),V(z)$.
+Applying the comparison to the two self-pairs and in both cross
+directions gives
+\[
+ U(2z)\le U(z),\quad V(2z)\le V(z),\quad
+ V(2z+1)\le U(z),\quad U(2z-1)\le V(z).
+\]
+Indeed doubling the positive half reaches the negative half with
+a shift by $1$, and doubling the negative half reaches the positive
+one with a shift by $-1$. The sum of the integrals is an equality,
+so each is an equality almost everywhere. Define $F$ on $\Zhat$ by
+$F(2z)=U(z)$ and $F(2z-1)=V(z)$. We obtain
+\[
+ F(2x)=F(2x+1)=F(x)\quad\text{a.e.}
+\]
+This forces $F$ to be constant. The operators
+$F\mapsto 2^{-j}\sum_{i<2^j,\ i\ge0} F(2^j x+i)$ are contractions
+in $L^1$ by the residue partition, and tend to the mean on every
+finite-quotient function by counting residues. Use density and
+invariance. This contradicts \eqref{eq:neighbor} and proves the
+sign assertion.
+
+\section{The contradiction on ordinary integers}\label{sec:last}
+Return to the original signed word $W(n)$, equal to $1$ on $S$
+and $-1$ on $T$. The preceding argument applies after extraction
+from \emph{every} sequence $N\to\infty$. We make explicit what it
+implies on the first $2N$ integers.
+
+Let $\chi,\lambda$ be the character and slope for the largest
+width. On the complement of $A$, if present, they are $2\chi,2\lambda$
+by \eqref{eq:two}, injectivity of $\chi\mapsto\beta_\chi$, and the
+common direction. Let $A$ be represented by a single class modulo
+$m$. Put $B(u)=\operatorname{sgn}(\sin 2\pi u)$, giving it any
+bounded values at the zeros. There are fixed signs $\sigma_1,\sigma_2$
+and real numbers
+\[
+ \delta_N=\alpha_N(\chi)-\alpha_0(\chi)-\lambda/N,
+ \qquad \delta_N\to0,\qquad N|\delta_N|\to\infty
+\]
+such that
+\begin{equation}\label{eq:approx}
+ \frac1N\sum_{1\le n\le2N}
+ \left|W(n)-\sigma_1 1_A(n)B(\delta_N n)
+          -\sigma_2 1_{A^c}(n)B(2\delta_N n)\right|\longrightarrow0 .
+\end{equation}
+Indeed $\alpha_0(\chi)$ is rational, so the escape assertion
+is \eqref{eq:escape}. Evaluating the centered-coordinate formula
+at $X_N(n)$ gives exactly the displayed phases. The limiting colour
+is deterministic, and the predicted set has boundary of measure
+zero, since the character has uniform distribution on the circle
+and $A$ is a cylinder. Joint convergence gives \eqref{eq:approx}
+first away from time zero and then also on the prefix by truncation.
+
+For an ordinary positive integer $M$ define, independently of
+any subsequence,
+\[
+ T_M(\xi)=\left|M^{-1}\sum_{n=1}^M W(n)e(-n\xi)\right|,
+       \qquad 0\le\xi\le1/8 .
+\]
+Take the smallest $\xi$ for which $T_M(\xi)\ge0.27$, and let
+$\Delta_M$ be a maximizer of $T_M$ within $1/M$ of this point
+in the indicated interval, taking the smallest maximizer in a
+tie. Set $\Delta_M=0$ if the threshold is never reached.
+
+We claim that on the subsequence of \eqref{eq:approx}, simultaneously
+for $M=N,2N$, we have
+\begin{equation}\label{eq:peak}
+ \Delta_M=
+ \begin{cases}
+ |\delta_N|+o(1/N),&m=1,2,\\
+ 2|\delta_N|+o(1/N),&m\ge3.
+ \end{cases}
+\end{equation}
+To verify this, expand the square waves in Fourier series. One
+can use fixed Fej\'er sums first and then let their orders tend
+to infinity. The error in the normalized transform is uniformly
+bounded by the mean absolute error in the word. For fixed approximants
+this latter approximation error for the square waves tends to the
+corresponding circle $L^1$ error, by geometric summation for
+$n\delta_N$ and $2n\delta_N$ and the two limits for $\delta_N$.
+The nonzero Fourier coefficients of $B$ have moduli
+$2/(\pi |j|)$ at nonzero odd integers $j$. Multiplication by
+$1_A$ shifts the frequencies by $a/m$, $0\le a<m$, with
+coefficient moduli $1/m$. For $1_{A^c}$ the zero shift instead
+has modulus $1-1/m$ and the other moduli are $1/m$.
+
+For a fixed truncation the frequencies $j\delta_N+a/m$ and
+$2j\delta_N+a/m$ are pairwise separated modulo one by distances
+whose products with $N$ tend to infinity. Near a single frequency
+$\omega_N$ with $M(\xi-\omega_N)\to z$ modulo the choice of lift,
+the limiting modulus of the normalized transform is the coefficient
+modulus times
+\[
+ \left|\int_0^1 e(-zu)\,du\right|.
+\]
+If all scaled distances diverge, the transform tends to zero.
+These statements for sequences of $\xi$ follow by geometric
+summation for the finite sums and the uniform error just described,
+passing to a subsequence on which all the countably many scaled
+distances have limits, possibly infinite. At most one can remain
+bounded.
+
+Every harmonic of order at least three, and each nonzero rational
+shift when $m\ge3$, has modulus at most $2/(3\pi)<0.27$. The
+nonzero shift when $m=2$ tends to $1/2$ for every fixed harmonic,
+outside our search interval. Thus the only possible peaks reaching
+threshold are the positive fundamental frequencies $|\delta_N|$
+and $2|\delta_N|$ with respective amplitudes
+$2/(\pi m)$ and $2(1-1/m)/\pi$. The first qualifies for $m=1,2$,
+the second for $m\ge2$. At each qualifying centre the limiting
+amplitude is at least $1/\pi>0.27$. All threshold points must
+eventually be within $1/M$ of one of these qualifying centres,
+since for $|z|\ge1$ the displayed integral has modulus at most
+$1/\pi$, and $2/\pi^2<0.27$. The first threshold is therefore within $1/M$
+of the leftmost qualifying centre. Its maximization interval contains
+that centre, and the integral has modulus strictly less than one
+at every $z\ne0$. This gives \eqref{eq:peak}.
+
+Since every sequence admits such an extraction, the quantities
+defined directly from the word satisfy along the full sequence
+\[
+ \Delta_N\longrightarrow0,\qquad N\Delta_N\longrightarrow\infty,
+ \qquad N|\Delta_{2N}-\Delta_N|\longrightarrow0 .
+\]
+But telescoping along powers of two now gives
+\[
+ N\Delta_N\le
+ \sum_{i\ge0}2^{-i}\sup_{M\ge N}M|\Delta_{2M}-\Delta_M|
+ \longrightarrow0 .
+\]
+This contradiction proves Theorem~\ref{thm:main}.
+
+
+\paragraph{Acknowledgement.} The proof and manuscript were developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{DEGS}
+J. A. Davis, R. C. Entringer, R. L. Graham and G. J. Simmons,
+\href{https://fanchung.ucsd.edu/ron/papers/77_06_no_long_aps.pdf}{On
+permutations containing no long arithmetic progressions},
+\emph{Acta Arith.} \textbf{34} (1977), 81--90.
+\bibitem{Sharma}
+A. Sharma, \href{https://doi.org/10.37236/152}{Enumerating permutations
+that avoid three term arithmetic progressions},
+\emph{Electron. J. Combin.} \textbf{16} (2009), R63.
+\bibitem{Kasel}
+W. Kasel, Structural rigidity in the Erd\H{o}s--Graham two-set
+permutation problem, \href{https://arxiv.org/abs/2609.02939}{arXiv:2609.02939}
+(2026).
+\end{thebibliography}
+\end{document}
