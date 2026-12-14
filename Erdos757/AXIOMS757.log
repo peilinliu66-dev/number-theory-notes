@@ -1,0 +1,5 @@
+'Liu757.propositionFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu757.transversal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu757.conjectureASet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu757.five_ninths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Liu757.erdos_757' depends on axioms: [propext, Classical.choice, Quot.sound]
