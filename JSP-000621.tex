@@ -1,0 +1,3138 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\rank}{\rho}
+\newcommand{\pc}{\textup{pair-compatible}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\title{Five ninths for Sidon subsets of $(4,5)$-sets}
+\author{\href{https://github.com/peilinliu66-dev}{Peilin Liu}}
+\date{Version 1, 14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the optimal constant in Erd\H{o}s's Sidon subset
+problem under the local five-distance condition. The lower bound follows
+from a transversal theorem for sparse linear triple systems excluding
+two small configurations. We weight a packing of seven-point sets
+according to the number of incidences entering each set. The equality
+cases give simultaneous prescriptions in minimum transversals. A leaf
+reduction then produces an auxiliary system in which every obstruction
+uses one distinguished triple. To handle the five-edge obstruction we
+compare several identifications of opposite vertices, using a generic
+linear representation of the exterior. We include exact finite checks
+and a verification of the known construction giving the upper bound.
+\end{abstract}
+
+\section{The problem and the reduction}\label{sec:intro}
+
+Call a finite set $A\subset\R$ a $(4,5)$-set if every four of its
+elements determine at least five distinct positive distances. A Sidon
+set has all sums $x+y$ with $x\le y$ distinct. Write $h(A)$ for the
+largest size of a Sidon subset of $A$.
+
+\begin{theorem}\label{th:main}
+For every $(4,5)$-set $A$,
+\[
+                         h(A)\ge \frac59 |A|.
+\]
+The constant $5/9$ is optimal.
+\end{theorem}
+
+This answers \href{https://www.erdosproblems.com/757}{Erd\H{o}s problem
+757}. The arithmetic reduction and the first of our two exclusions
+come from Ma and Tang \cite{MT}. We use the second exclusion and the
+class $\cQ$ of Open Problems Lab \cite{OPL}. Our proof builds on the
+critical-system methods for this problem, in particular Ouahchi's
+two-edge test \cite{Ou}, the matching argument, the use of exceptional
+edges and the small configurations in the notes of Davis
+\cite{Da,Db}. The latter notes give a lower bound of $29/53$.
+For the upper bound we use the construction submitted to
+\emph{Erd\H{o}s Problem a Day} \cite{Upper}. We give all the
+arguments needed here.
+
+A triple system consists of points and three-element edges. It is
+linear if two distinct edges intersect in at most one point. Write
+$V(J)$ for the points used by an edge family $J$, and call
+$|V(J)|-|J|$ its gap. Juxtaposition denotes an unordered set of
+points. The class $\cQ$ consists of linear triple systems in which
+every nonempty edge family has gap at least two and neither of the
+following occurs on distinct points:
+\begin{align*}
+ F&=\{h01,h23,h45,024,135\},\\
+ Q&=\{601,712,623,734,645,750\}.
+\end{align*}
+Here $h$ is a seventh point. In $Q$ two perfect matchings on
+$0,\ldots,5$ have been extended by centres $6,7$ respectively.
+Their union before extension is a six-cycle. We call the six
+numbered points $0,\ldots,5$ the rim in either configuration.
+
+A cover, or transversal, meets every edge. We denote its minimum
+size by $\tau$ and write $n,m$ for the numbers of points and edges,
+respectively. We prove the following.
+\begin{theorem}\label{th:hyp}
+For a nonempty point set with a triple system in $\cQ$,
+\[
+                         9\tau\le 4n-2 .
+\]
+\end{theorem}
+
+To see the implication for Sidon sets, take as edges all nonconstant
+three-term arithmetic progressions in $A$. On four distinct points
+a repeated sum would give two pairs reflected about a common point,
+hence two repetitions of distances. This is forbidden. The only
+remaining nontrivial sum equalities are the progressions. Thus
+$h(A)=|A|-\tau$. Two different progression triples on four points
+also give at least two repetitions, proving linearity. No two triples
+can have the same middle, by the reflected-pairs observation. In
+any nonempty family the smallest and largest points cannot be
+middles, proving the gap condition.
+
+Here and below a few finite enumerations are specified in the text.
+The accompanying standard-library Python program
+\code{verify\_621.py} implements them with exact arithmetic.
+For $F$ and $Q$, assign distinct middles in all ways, giving $54$
+and $95$ assignments respectively. Form rows $2e_b-e_a-e_c$ for
+middle $b$ in $abc$, where $e_i$ are coordinate vectors. In every
+case the rational row span contains $e_i-e_j$ for distinct $i,j$ or
+$e_i+e_j-e_k-e_l$ for four distinct indices. The check
+\code{relation\_test} reduces these candidate rows by ordinary
+elimination. Both possibilities have already been excluded.
+This proves that the progression system belongs to $\cQ$.
+
+In particular Theorem~\ref{th:hyp} gives the lower bound in
+Theorem~\ref{th:main}. We treat sharpness in
+Section~\ref{sec:upper}. The proof of Theorem~\ref{th:hyp} occupies
+the intervening sections. The additional $2$ in that theorem is
+useful as an indication of where equality in our auxiliary estimate
+can be allowed.
+
+\begingroup\small\tableofcontents\endgroup
+
+\section{The induction and the accounting}\label{sec:budget}
+
+\subsection{Systems, pieces and links}
+
+An auxiliary system may also have marked triples and pairs.
+Only the ordinary triples must belong to $\cQ$. Marks and pairs
+are unrestricted. We call such a system admissible. We occasionally
+insert a singleton. Costs of edges of sizes three, two and one
+are $2,4,5$, respectively, with one more unit for a marked triple.
+Our potential is
+\[
+ P=9\tau-2n-\sum_{e}\operatorname{cost}(e)
+    =9\tau-2n-2m-2p-b
+\]
+in the absence of singletons, with $p$ pairs and $b$ marked triples,
+both counted in $m$. We keep isolated points in $n$ until explicitly
+discarding them. All weights and cover numbers are additive on
+disjoint unions. Removal of a point deletes all its incident edges.
+Edge deletion alone retains all points unless specified.
+
+An edge is essential if its removal lowers $\tau$, necessarily by
+one. A system is critical if every edge is essential. A \emph{piece}
+is a connected critical system with at least one edge, on the points
+it uses. Connectivity is that of the incidence graph. The labels
+of a system will be allowed to change in a construction, but never
+while taking a subfamily. Any system reduces to pieces and isolated
+points by successive removals of redundant edges. A saving on an
+edge of a critical system means a cover of size $\tau-1$ after
+omitting that edge. It avoids the entire omitted edge.
+
+A point is available if it occurs in a minimum cover, called a
+minimum for short. A prescription asks for specified points in one
+minimum. Two points are compatible if they can be prescribed
+together. A piece is \pc{} if all its pairs are compatible. Every
+point of a piece is available, by adding it to a saving on any
+incident edge. In particular deleting any point of a piece lowers
+$\tau$ by one. A leaf is a point of degree one. In a piece a leaf
+is incompatible with any other point of its edge. A singleton edge
+can occur in a piece only by itself, when $P=2$ and pair
+compatibility holds vacuously.
+
+A piece admits no partition of its edges into two nonempty families
+meeting in just one point $u$. Indeed if $u$ is available on both
+sides, the two minima save one point by overlap. A saving on an
+edge through $u$ avoids $u$, so cannot save a further point.
+If $u$ is unavailable on one side the costs add, and on that side
+omitting an edge through $u$ does not even lower its cost, since
+otherwise $u$ could be added back. This again prevents a saving.
+Thus a leaf on a pair, or two leaves on a triple, force a single
+edge. We will also use that a single edge of size at most three
+cannot be the only connection between two disjoint subsystems
+both containing edges. One side would meet it at a single point.
+
+Take vertex-disjoint proper subpieces in a piece $D$. Call all edges
+of $D$ outside their retained families that meet them \emph{links}.
+A contact is an incidence of a link with a point of a subpiece, so
+that different links at the same point are counted separately.
+Give a subpiece $B$ capacity $c_B$ if any choice of at most $c_B$
+distinct links incident with it can be met inside $B$ by a minimum
+of $B$. We can use any smaller capacity as well.
+
+\begin{lemma}[Strict matching, cf.\ \cite{Da}]\label{lem:hall}
+Every nonempty collection of subpieces with positive capacities
+touches strictly more links than the sum of its capacities. If
+the total number of links is one more than the sum, we may reserve
+any one link and match all other links bijectively to the capacity
+slots of incident subpieces.
+\end{lemma}
+\begin{proof}
+Take a minimal violating collection. Every subset of its links has
+at least its size in adjacent slots. Indeed the complementary
+pieces touch only the remaining links, and by minimality have
+capacity at most the number of those links. Subtract from the
+capacity of the collection. Hall's theorem assigns all its links.
+Cover them by minima in the collection. In a saving on any of
+these links we can now replace the choices in the collection by
+these minima and restore the link at no cost, a contradiction.
+For the last assertion apply Hall's theorem from the slots, since
+every nonempty group of pieces can afford the loss of one link.
+\end{proof}
+
+In particular $2\tau\le m+1$ for a piece. Delete a point, reduce
+to pieces and let $E$ be the total number of edges deleted.
+There are at most $E-1$ pieces by capacity one. Induction on $m$
+gives $2(\tau-1)\le m-E+(E-1)$, also if there are no pieces.
+
+\subsection{Blocks}
+
+Consider any of the following six-edge families of ordinary triples,
+on distinct points $1,\ldots,9$:
+\begin{equation}\label{eq:block}
+\begin{array}{c|cc|cccc|c}
+ &\multicolumn{2}{c|}{\text{end edges}}&
+ \multicolumn{4}{c|}{\text{other edges}}&\text{universal points}\\ \hline
+ 1&134&235&367&468&479&589&6789\\
+ 2&134&235&367&468&569&789&6789\\
+ 3&183&284&856&879&357&469&5679
+\end{array}
+\end{equation}
+We call this a block, with ends $1,2$ and interior $I=\{3,\ldots,9\}$.
+These are obtained by removing the leaf edge $012$ in ten-point
+systems, cf.\ \cite{Da,Db}. An occurrence of an interior point
+outside the six base edges is an extra incidence. A block with zero
+or one such incidence is called intact or defective, respectively,
+and scores two or one units, respectively. Other blocks score zero.
+Let $L$ be the maximum total score of blocks with pairwise disjoint
+interiors. We use ``disjoint blocks'' in just this sense. An end
+may be inside another block. The base edges of disjoint blocks
+are distinct since each uses at least two interior points.
+Put
+\[
+                           e=2P-L.
+\]
+
+Here are the elementary facts about the table that we need.
+A state records which of the two ends are already selected. The
+minimum numbers of interior points to meet the six edges in states
+$00,10,01,11$ are respectively $3,3,3,2$. In each of the first
+three states any one point of $I$ may be prescribed. The last
+column lists the interior points possible at cost two in state
+$11$, called universal. Every interior pair can be prescribed
+at cost three in at least one of $10,01$. A pair impossible at
+cost three in $00$ lies on a base edge, contains a universal point
+and is impossible at cost two in $11$. These statements follow by
+listing the subsets of $I$ of size at most three, as in
+\code{blocks\_test}. Also, every nonempty selection of base edges
+uses strictly more interior points than edges, and any selection
+of at least two base edges has gap at least three.
+
+The six edges use sixteen interior incidences. All interior degrees
+in them are at least two. On each end edge at least one interior
+degree is at least three, and the point shared by the two end edges
+has degree at least three. These observations frequently prevent
+a new edge from being used in a block.
+
+In a piece, removal of an intact block (deletion of its seven
+interior points) lowers $\tau$ by three. Indeed three always
+suffice. If two sufficed, omitting an end edge would not save
+anything, since even the four other edges require two interior
+points. The same drop holds for a defective block. One may meet
+its extra edge at cost three by taking the contact $x$. Conversely
+a saving on that edge needs at least two interior points, proving
+the drop. Every such saving uses both ends, a minimum on the
+remainder and just two interior points. Consequently $x$ is
+nonuniversal, and the extra edge avoids both ends.
+
+\subsection{What will be proved}
+
+\begin{proposition}\label{prop:main}
+An admissible piece $D$ satisfies
+\begin{equation}\label{eq:ind}
+ e_D\le2\qquad\text{or}\qquad
+ P_D=2,\quad L_D=0,\quad D\text{ is \pc}.
+\end{equation}
+For disjoint scored blocks the following further properties hold.
+\begin{enumerate}
+\item At $e_D\ge0$, a point in an intact block may be prescribed
+with any point. A point in each of two defective blocks may be
+prescribed together.
+\item At $e_D\ge1$, one may prescribe a point in each of three
+blocks, or two points in one intact block and one in another intact
+block.
+\item At $e_D=2$ with $L_D>0$, every scored block is intact.
+Removing any one leaves a single piece on all remaining points,
+of excess $e\ge1$. One may prescribe a point in each of two
+blocks with any further point. Four prescriptions are possible
+if they occur in four different blocks, or with distribution
+$2,1,1$ in three blocks.
+\end{enumerate}
+Here and in all prescriptions a point in a block means an
+interior point.
+\end{proposition}
+
+We prove this simultaneously by induction on $n+m$. We may apply
+the induction hypothesis to pieces of smaller systems even when
+edges have been replaced. The only piece involving a singleton
+has already been dealt with. The subsequent proof uses two
+different kinds of reductions. For deletions, all surviving
+pieces are proper subpieces of the original piece. After inserting
+edges, pieces with new edges are estimated separately, and strict
+matching is applied only to the remaining pieces in the indicated
+original system.
+
+First, Proposition~\ref{prop:main} implies Theorem~\ref{th:hyp}.
+Choose a counterexample with $n+m$ least. It must be a piece by
+edge deletion and additivity, since isolated points satisfy the
+bound. It has no scored block, since we could remove seven points,
+apply the bound to the remainder (including at least the two ends)
+and pay at most $27$ in $9\tau$ on restoring them. Now $L=0$ gives
+$P\le2$, and $m\le n-2$ gives $9\tau\le4n-2$, a contradiction.
+
+\subsection{Loss of score}
+
+Suppose a smaller piece $B$ is restored in an ambient piece $D$,
+with $i_B$ contacts. Fix a maximizing family in $B$. Let $d_B$
+be its loss of units when the contacts are restored. Each unit
+lost can be assigned to a distinct incidence which we call
+charged. This works even for several contacts on the same edge.
+Thus $0\le d_B\le i_B$.
+
+\begin{lemma}\label{lem:cap}
+Under the induction hypothesis we can give $B$ capacity $c_B\ge1$
+with
+\[
+                    c_B-e_B+i_B-d_B\ge1 .
+\]
+This capacity permits the arbitrary choice of one prescribed point
+on each assigned link in $B$.
+\end{lemma}
+\begin{proof}
+At $e_B\le0$ use one slot. In the exception $e_B=4$, use two by
+pair compatibility. Then $i_B\ge3$ by Lemma~\ref{lem:hall} and
+$d_B=0$. For $e_B=1$ one suffices if there is an uncharged
+position. Otherwise use two. At most one position can be charged
+to any defective block, so part 1 of the proposition suffices.
+For $e_B=2$ use one if at least two positions are uncharged.
+If there is exactly one uncharged position, some charged position
+exists by strict matching. These lie in intact blocks, and two
+slots are possible by part 1. If every position is charged use
+three. No block supplies three charges, so part 2 suffices.
+\end{proof}
+
+We record the accounting explicitly. After a deletion giving $R$,
+let $q,i$ be upper bounds on the number of removed links and
+their positions on the remaining points. Let $a$ be a score in
+$D$ on deleted interiors disjoint from all surviving interiors.
+Reduce $R$ by $j$ further redundant removals, leaving $l$ pieces
+and $z$ isolates. We have
+\[
+   2\sum_B P_B\ge 2P_R+4j+4z,\qquad
+   \sum_B(L_B-d_B)\le L_D-a,\qquad
+   \sum_B i_B\le i+3j .
+\]
+Each redundant mark gives a further two units in the first
+inequality, and each redundant pair four. Also $\sum c_B\le q+j-1$
+when $l>0$. Substituting $2P_B=L_B+e_B$ gives
+\begin{equation}\label{eq:delete}
+           e_D\le q+i-a-2(P_R-P_D)-S,\qquad S\ge1+l+4z .
+\end{equation}
+The slack $S$ also includes all unused positions, unused slots
+below $q+j-1$, increases from nonordinary deletions and slack
+in Lemma~\ref{lem:cap}. If $l=0$, the same calculation gives
+$S\ge q+i+4j+4z$ instead. We use $S\ge2$ whenever $q+i\ge2$.
+
+For clarity we give the version for replacements as well.
+Suppose the new system is $M$ and a reduction leaves ordinary
+subpieces of $D$ (called the other pieces) and some special
+pieces containing new edges or vertices. Suppose the costs
+of all edges removed in this reduction sum to $w$. Restoring a
+marked edge or pair to the same incidences in $D$ cannot delete
+a base edge. Such occurrences need no charge. Sometimes a base
+edge itself transfers by relabelling an end. If at most $I$
+further positions could cost units on all the transferred blocks
+and $b_C$ units in a special piece $C$ fail to transfer at all,
+then
+\begin{equation}\label{eq:replace}
+ e_D+2(P_M-P_D)+2w+4z+a
+ \le I+\sum_{\rm special}(e_C+b_C)+\sum_{\rm other}(c_B-1).
+\end{equation}
+Indeed $2\sum P_B=2P_M+2w+4z$ over all pieces, and the same
+substitution applies. Each unused position in a special piece
+can be subtracted on the right. The other pieces use their
+actual links in $D$ in Lemma~\ref{lem:cap}. In particular their
+contribution before using that lemma is $e_B$ less the unused
+positions in $B$. This formulation also applies with a different
+ambient piece for the link count when specified. Every application
+below identifies the positions counted and any blocks not
+transferred.
+
+\section{Prescriptions in scored blocks}\label{sec:prescribe}
+
+We now work in a piece $D$ assuming Proposition~\ref{prop:main}
+for all smaller pieces. Write $\tau_D$ for $\tau(D)$, and similarly
+for other quantities. All reductions in this section remove at
+least seven points and six edges before any insertions. No insertion
+uses more than one new point or three new edges.
+
+\subsection{Intact blocks}
+
+Assume $e_D\ge0$. Removing $h$ disjoint intact blocks, $1\le h\le4$,
+lowers the cost by exactly $3h$. The ends are external to the
+union of the interiors. If the drop is smaller then $P_R-P_D\ge
+9-h$, and \eqref{eq:delete} with $q=i=a=2h$ gives
+$e_D\le4h-18-S$. Thus no minimum of the remainder uses both ends
+of any of these blocks.
+
+If $x$ is unavailable in the remainder, delete it too, at degree
+$d$ there and with $f$ occurrences on the $2h$ end edges.
+The cover number does not change, the potential increases by at
+least $2+2d$, the link count increases by at most $d$ and the
+position count changes by at most $2d-f$. Hence
+\begin{equation}\label{eq:available}
+                     e_D\le4h-4-d-f-S .
+\end{equation}
+We have $d+f\ge1$. For $h=1$ this proves availability of every
+exterior point. In particular no end can be a leaf in $D$, since
+it would be isolated in this remainder. Thus $d+f\ge2$ for an end.
+For $h=2$ all ends are available if $e_D\ge1$ and all points are
+available if $e_D\ge2$. The one-point prescriptions in the interiors
+are free at cost three. To make a two-point prescription in one
+interior take an appropriate end, by the table. This proves all
+the assertions about at most two intact blocks and one additional
+point, in the stated ranges.
+
+\subsection{Two defective blocks}\label{sec:two}
+
+Suppose $e_D\ge0$. Take two disjoint defective blocks $A,B$, with
+extra contacts $x,y$ and prescribed points $a,b$, respectively.
+Remove both to get $G$. Let $g$ count the extra edges outside
+the twelve base edges. A contact can itself be an end of the other
+block. Taking $x,y$ in three-point completions in state $00$
+always suffices. Moreover
+\[
+       P_G-P_D\ge 2g-2+9(6-\tau_D+\tau_G),
+\]
+with another two units for each pair among the $g$ edges.
+If the drop is less than six, the gain is at least seven.
+With $q\le6,i\le8$ and score two on the removed blocks,
+\eqref{eq:delete} gives a contradiction. Thus the drop is six.
+
+Call $a$ easy if we can take it with $x$ at cost three in $00$.
+Otherwise $a$ is universal and we fix an end which suffices to
+take both at cost three. Use the same convention for $b$.
+
+\paragraph{Two separate extra edges.}
+Write them $xE,yJ$ where $E,J$ are in $G$ and each has size
+one or two. If a minimum of $G$ hits both sets we are done.
+We first show that each is individually available, meaning some
+minimum hits it. If $E$ is unavailable and has size two, insert
+the pair $E$ into $G$. It is essential and the total gain in $P$
+over $D$ is at least seven. Reduce by $j$ deletions. The special
+piece at $E$ contributes at most four in excess. On restoration
+the pair incidences are replaced by those on $xE$. At most
+$6+3j$ further positions occur, from four ends, $J$, and the
+deletions. Away from that piece there are at most $4+j$ slots
+in $D$. By \eqref{eq:replace},
+\[
+                   e_D\le-2+4+(6+3j)+(4+j)-14-4j<0.
+\]
+For an unavailable singleton $E$, delete its point from $G$
+at degree $d$, possibly zero. The gain from $D$ is at least
+$6+2d$, including the pair surcharge. In \eqref{eq:delete}
+use $q\le6+d,i\le6+2d$, again impossible.
+
+If either prescription is easy, meet the other exterior set and
+complete both blocks. Suppose then that neither is easy. If
+$z\in E\cap J$, take a saving on $xE$ and add $z$. Both extra
+edges are now met. Each block can be adjusted to include its
+prescribed point, since a block using just two points has both
+ends selected and the prescription is universal.
+
+It remains to treat disjoint $E,J$ which cannot be met together
+in a minimum of $G$. Add a fresh point $v$ and edges $vE,vJ$.
+Keep the old types, marking one if both would be ordinary.
+The ordinary part remains admissible by the fresh point. The cost
+increases by one from $G$ and both new edges are essential. The
+gain in $P$ over $D$ is at least four. Reduce by $j$ old deletions.
+The piece at $v$ contributes at most four in excess plus lost
+score on nontransferred blocks. Indeed at most one ordinary new
+edge occurs and so at most one block need be lost, while excess
+four entails zero score. Other contacts at $E,J$ simply replace
+the old ones. There are $4+3j$ further positions. The $l$ other
+pieces have at most $3+j$ slots in $D$. Thus
+\[
+                 e_D\le-2+4+4+3j+3+j-l-8-4j=1-l .
+\]
+For $l=0$ replace $3+j$ by zero, giving a contradiction. For
+$l=1$ the other piece contributes at most two after subtracting
+unused positions, since excess four has zero score and at least
+three unused contacts. Thus $e_D\le-j$. Equality forces $j=0$,
+no isolates and the other piece to have excess two, charging
+all its contacts. By Lemma~\ref{lem:cap} it has at least three
+contacts. One of the two fixed enabling ends must therefore lie in
+this separate component of $G$. Take that end there and meet the
+other block's exterior set elsewhere, possible by individual
+availability. This completes the two prescriptions.
+
+\paragraph{A shared edge or an end inside another block.}
+If the extra edge is shared, an easy prescription suffices to
+meet it. If neither is easy take a saving on it and add a point
+of the edge outside the two interiors if there is one. If the
+edge consists just of $x,y$, add $x$ instead after choosing the
+universal prescriptions at cost two in both blocks. In either
+case both blocks in the saving use their two-point completions.
+
+Suppose $x$ is an end of $B$ and $yJ$ is separate. A minimum
+of $G$ meeting $J$ would suffice, since the edge at $x$ is met
+as a base edge of $B$. For an unavailable two-point $J$, insert
+the pair $J$ as above. The gain from $D$ is at least five. There
+are just three exterior ends, giving at most $2+j$ slots off
+the special piece and $3+3j$ additional positions. Thus
+$e_D\le-2+4+2+3-10<0$. For a singleton $J$ delete its point
+at degree $d$, gaining at least $4+2d$ from $D$. Use
+$q\le4+d,i\le3+2d$ in \eqref{eq:delete}.
+
+Finally suppose $x$ is an end of $B$ and $y$ an end of $A$.
+Neither remaining end is available in $G$. For instance with
+the external end of $A$ selected we can take $y$ in $B$ at
+cost three and fill $A$ at cost two. Now omit the end edge
+of $B$ through $x$. This is the extra edge of $A$, so a saving
+uses both ends of $A$ and two points there, in particular using
+$y$ in $B$. Even after omitting that edge, $B$ needs at least
+three points through $y$, since a two-point choice would work
+in state $11$ and $y$ is nonuniversal. Thus the saving requires
+a minimum of $G$ through the external end of $A$, a contradiction.
+This finishes part 1 of the proposition.
+
+\subsection{Three blocks}\label{sec:three}
+
+We prove the remaining assertion of part 2. Suppose $e_D\ge1$
+and that a prescription of one point in each of three disjoint
+scored blocks fails. Let $a$ be the number intact. In each
+defective block choose an end $h$ enabling the desired point
+and the extra contact together at cost three, and call the other
+end $l$. Remove the three blocks to get $G$. Apart from the
+eighteen base edges let $k$ extra edges be removed. Thus
+$k\le3-a$. There is a completion at cost nine without prescriptions.
+If $\tau_G>\tau_D-9$, then $P_G-P_D\ge6+2k$. The links number
+at most $6+k$ with at most $6+2k$ positions. The score removed
+is $3+a$, so \eqref{eq:delete} is impossible. Thus the drop
+is nine.
+
+\paragraph{Replacing the exterior requirements.}
+For each extra edge outside the base edges let $X$ be its set of
+interior contacts and $J$ its remaining points. Starting at each
+contact in $X$ follow the chosen end $h$ of its block. If this is
+an extra contact of another block, follow its chosen end, continuing
+until we reach an exterior point. Each interior contact occurs just
+once outside its own base edges. Thus along these paths no interior
+contact can be revisited or reached from two sources. The paths
+terminate, though exterior terminals may coincide.
+
+Make one demand $U$ from $J$ and the terminals of these paths.
+If a minimum of $G$ met every demand we could complete all the
+prescriptions. For any missed $J$ work backwards from a chosen
+terminal, taking the contact and the prescribed point together
+in each block on the path. All remaining blocks can use their
+prescribed point at cost three irrespective of the ends. In
+particular $k\ge1$.
+
+There is one direct case. If all three contacts are on a single
+extra edge then an easy prescription meets it. If all three
+prescriptions are universal, a saving on this edge uses both
+ends of each block. Choose the prescriptions, then restore the
+edge with one added point.
+
+Let $d$ count duplications in forming the individual demands,
+that is, the sum of the differences between original edge size
+and demand size. A simple demand has one starting contact with
+its chosen end already exterior. It is $hJ$ without duplication,
+since $h$ avoids the extra edge. Every nonsimple demand uses
+at least two of the three defective blocks, so there is at most
+one. With a single path there is at most one duplication. With
+two paths there could be two only if both terminals coincided
+with the same point of $J$. At least one of the two paths has
+length one and its end avoids $J$. Thus $d\le1$, and $d=1$
+requires $k\le2$ and at least $k+1$ defective blocks.
+
+Add all $k$ demands to $G$ as nonordinary edges of cost
+$6-|U|$, including a possible singleton. Call the result $M$.
+The cost of a minimum rises from $\tau_G$ by $r\ge1$. Comparing
+the new edge costs with the original extra edges gives
+\[
+                 P_M-P_D\ge6-k-d+9(r-1).
+\]
+Reduce by $j$ old edge deletions and $z$ demand deletions.
+Call pieces with a surviving demand special. There is at least
+one since $\tau_M>\tau_G$. Each surviving demand is replaced
+by its occurrences in $D$, using one occurrence at a duplicated
+point. The additional positions in all pieces number at most
+\begin{equation}\label{eq:extra3}
+                         3+a+d+3z+3j .
+\end{equation}
+Indeed from six end positions subtract the contacts on end
+edges and the terminals used for starting contacts. This leaves
+one per defective block and two per intact block. All $J$ positions
+have been used by the demands, subject to the duplication and
+deletion allowances. The pieces off the surviving demands meet
+at most $3+a+3z+j$ links in $D$. A duplication on a surviving
+demand lies in a special piece, and a deleted demand accounts for
+at most three links through terminals and its extra edge.
+
+Write $e'_C$ for the excess in a piece less the unused positions
+there among \eqref{eq:extra3}. By the accounting before
+\eqref{eq:replace}, using the actual $e'_C$ also for the other
+pieces, we obtain
+\begin{equation}\label{eq:sum3}
+ e_D\le -12+2k+3d-j-3z-18(r-1)+\sum_C e'_C .
+\end{equation}
+Here the removed score is $3+a$, old removals give at least
+$4j$ and demand removals at least $6z$ in twice the potential.
+In every special piece $e'_C\le4$, and when $e_C=4$ every one
+of its additional positions is unused.
+
+\paragraph{A special piece with just one simple demand.}
+If the only surviving demand in a piece $K$ is simple, then
+$e'_K\le2$. Let this demand be $hJ$, from a defective block
+$A$ with extra edge $xJ$. Write $K_0=K-hJ$ for edge deletion.
+All points of $hJ$ are unavailable in $K_0$, by essentiality.
+
+Suppose at most one position of \eqref{eq:extra3} is in $K$.
+Then the other end $l$ of $A$ cannot be in $K$, since otherwise
+$K$ together with $A$ would have no further connection to the
+two remaining blocks in $D$. Apart from the links at $h,J$
+there is at most one exterior contact $w$ of $K$. Omit the
+$l$-edge of $A$ in $D$ and take a saving. It spends at least
+$\tau_{K_0}+3$ points on $K$ and $A$. In fact using just two
+in $A$ requires $h$ and a hit on $J$, since omitting the
+$l$-edge supplies that end and the two interior points cannot
+include $x$. This costs at least $\tau_{K_0}+1$ in $K$.
+
+If $w$ is not needed, or if it is available in $K_0$, one can
+restore the omitted edge by using a minimum of $K_0$ and a
+three-point completion through $x$. The same is possible if
+the saving spends at least $\tau_{K_0}+4$, by adding $w$ to a
+minimum of $K_0$. Hence $w$ is needed and unavailable, and
+the saving supplies a cover of $K_0$ of size $\tau_{K_0}+1$
+containing $w,h$ and meeting $J$. Now take a saving on $xJ$
+in $D$. It uses both $h,l$ and two interior points. Replace
+its choices in $K$ by this last cover. Since $h$ was unavailable
+in $K_0$ this spends no more and restores $xJ$, impossible.
+Thus at least two positions are present, proving the assertion
+even at $e_K=4$.
+
+\paragraph{Summation.}
+If there are $b$ pieces off the surviving demands, then
+\begin{equation}\label{eq:away3}
+                  \sum_{\rm other} e'_C\le2+a+3z+j-b
+\end{equation}
+by Lemmas~\ref{lem:hall} and \ref{lem:cap}. Use zero when $b=0$.
+When $r=1,z=0,b>0$ and there are at least two special pieces,
+we can improve this to
+\begin{equation}\label{eq:extraaway}
+                  \sum_{\rm other} e'_C\le1+a+j-b .
+\end{equation}
+Indeed if all $j$ old deleted links could be assigned to slots
+in these other pieces, we could omit a demand in each of two
+special pieces and save two while covering $G$, impossible.
+By Hall's theorem some $t$ of those links see at most $t-1$
+slots. The other nonspecial pieces see at most $3+a+j-t$
+links in $D$, giving at most $2+a+j-t$ further slots.
+
+We detail the last arithmetic in \eqref{eq:sum3}. For $r\ge2$
+the loss of $18$ suffices even allowing four units for each of
+three special pieces. Take $r=1$.
+\begin{itemize}
+\item For $k=1$ the constant $-12+2k+3d$ is at most $-7$,
+with $a\le1$ if $d=1$. At $d=0$ even $a=2$ suffices. There
+are at most four special units.
+\item For $k=2,d=0$ the constant is $-8$, $a\le1$. One special
+piece gives at most four units. Two require $z=0$ and give at
+most six, since one demand is simple. Use \eqref{eq:away3}
+with the subtraction of $b$ when $b>0$.
+For $k=2,d=1$ the constant is $-5$ and $a=0$. With one
+special piece use \eqref{eq:away3} as before. With two, the
+simple demand gives at most two and the duplicated position
+limits the other contribution to three. Use \eqref{eq:extraaway}
+when $b>0$.
+\item For $k=3$ the constant is $-6$, $a=0$, and all demands
+are simple. One special piece, or several with $z>0$, give
+at most four units in total. Otherwise there are at most six
+units and \eqref{eq:extraaway} applies when needed.
+\end{itemize}
+In all cases $e_D\le0$, a contradiction. This proves part 2.
+
+\section{Equality with a scored block}\label{sec:equality}
+
+We continue with the same induction hypothesis. First note a
+restriction when $e_D\ge1$. An end $u$ of an intact block $I$
+cannot be interior to a disjoint defective block $C$. Otherwise
+$u$ is the sole extra contact of $C$. Delete both interiors.
+There are twelve base edges, three exterior ends and no further
+removed edges. The drop is six, since a smaller drop would give
+$e_D\le6-3-2(9-2)-S$ by \eqref{eq:delete}. The other end $v$
+of $I$ is unavailable in this remainder. Otherwise take $u$
+in $C$ at cost three and fill $I$ at cost two. Deleting $v$
+at degree $d$ in the remainder now gives
+\[
+                   e_D\le6-1+3d-3-4d-S\le0,
+\]
+a contradiction.
+
+\subsection{The possible link counts}
+
+Remove any scored block $A$. Write $\delta=0$ for intact and
+$\delta=1$ for defective. We have
+\[
+ a=2-\delta,\quad q=2+\delta,\quad i\le2+2\delta,\quad
+ P_R-P_D\ge-1+2\delta .
+\]
+Thus \eqref{eq:delete} gives $e_D\le4-S\le2$. This proves
+\eqref{eq:ind} when $L_D>0$.
+
+Assume $e_D=2$. Every estimate in this deletion must be an
+equality. In particular there are no isolates or nonordinary
+removals, and a single piece $B$ remains after $j$ further
+redundant removals. With no piece the raw estimate would give
+$e_D\le-3\delta$. Including these removals, now write
+\[
+              q=2+\delta+j,\qquad i=2+2\delta+3j .
+\]
+The $q$ requirements on $B$ consist of the two ends individually,
+the off-pair of the extra edge if defective (a hit on this pair),
+and hits on the $j$ removed triples. They cannot all be met by
+a minimum of $B$, for then $A$ costs just two. Equality gives
+\begin{equation}\label{eq:sharp}
+                       e_B=q-2+i-d_B.
+\end{equation}
+The exception $e_B=4$ would have $d_B=0$, giving two on the
+right at $q=2$ and at least five at $q\ge3$. Thus $q\le4$.
+
+Fix a maximizing family in $B$ and charge positions as before.
+\begin{itemize}
+\item If $q=4$, $e_B=2$ and all positions are charged,
+on intact blocks by induction. The sizes are $1,1,2,3$ or
+$1,1,3,3$. Choose one position from each requirement on at
+least three blocks in all. If the singletons are on one block,
+it is full and the triple has at least two other blocks to choose
+from. Otherwise the last two requirements cannot be confined
+to the two singleton blocks, since each block supplies at most
+two charges. Part 3 for $B$ gives the forbidden prescription.
+\item At $q=3,e_B=2$ just one position is uncharged. Choose
+charged positions on different links in two different blocks.
+This is possible since at least one singleton is charged and
+each block supplies at most two of at least three charges.
+Use the arbitrary additional point in part 3 for $B$.
+\item At $q=3,e_B=1$ all positions are charged. If we can use
+three different blocks apply part 2 for $B$. If the singletons
+are on different blocks and the last link offers no other block,
+both blocks must be intact, since that link has at least two
+positions. Use the $2,1$ prescription. If the singletons are
+on the same block $I$, this is an intact block and the same
+prescription works if the last link meets another intact block.
+\end{itemize}
+
+\subsection{Two ends in the same block}
+
+The remaining case at $q=3$ has both singletons in $I$, and
+the last requirement $Z$ on distinct defective blocks.
+Let $G$ be $B$ with $I$ removed. Then $\tau_G=\tau_D-6$ and
+$P_G=P_D$, since thirteen triples and fourteen points have
+been removed in all. All points of $G$ are available by
+\eqref{eq:available} in $B$. The two singleton positions cannot
+be taken together in state $00$ of $I$, since we could then
+meet $Z$ too. Let $h$ be an end enabling the pair at cost three,
+and $w$ the other end. A minimum of $G$ through $h$ misses
+$Z$ and avoids $w$. Neither end lies on $Z$ by the restriction
+at the beginning of this section applied in $B$.
+
+Remove $h$ at degree $d\ge1$ in $G$, with a cost drop of one.
+If $A$ was defective, add a marked triple on $w$ and the two
+points of $Z$. If $A$ was intact, put the removed ordinary
+triple $Z$ back. In this latter case we have a subsystem of
+$D$. All points of the new edge were unavailable after deleting
+$h$, since adding $h$ to a minimum there gives a minimum of $G$.
+Thus the edge is essential and the new potential is
+$P_D+2d-\delta$. This is still a smaller system.
+
+After $b$ redundant deletions the special piece contains the
+new edge. At most $2d+1-\delta+3b$ positions need to be charged,
+from the $h$-links, $w$ if $A$ was intact, and the deletions.
+The marked edge in the defective case is replaced by the
+original occurrences. In the intact case the edge itself persists.
+The other pieces have at most $d-\delta+b$ slots in $D$.
+The special contribution net of unused positions is at most
+three. Only excess four needs checking, and then one contact
+suffices. In the intact case it has a contact by connectivity
+of $D$. In the defective case $h,w$ belong to the same component
+of $G$ since both are available and they are incompatible.
+As $w$ belongs to the special piece, a path to $h$ supplies
+such a contact. By \eqref{eq:replace}, using just the score
+of $A$ on the deleted side,
+\[
+\begin{split}
+ e_D &\le -(2-\delta)+2d+1-\delta+3b-4d+2\delta-4b
+                          +3+d-\delta+b\\
+     &=2+\delta-d .
+\end{split}
+\]
+This forces $d=\delta=1$, no other piece by its unit slack,
+no isolates, and then $b=0$ since the other slot total is zero.
+Now both remaining positions on the sole $h$-link are in the
+special piece. Its net contribution is at most two, a contradiction.
+
+\subsection{The equality conclusion}
+
+We have proved $q=2$ for every scored block at $e_D=2$.
+There is no further removal, and $A$ is intact. Moreover
+$e_B\ge1$. Otherwise \eqref{eq:sharp} gives $e_B=0$ and both
+incompatible ends are charged. Either one is in an intact block
+or they are in distinct defective blocks, impossible by part 1
+for $B$. This proves the removal assertion in part 3. For four
+prescriptions in the indicated distributions remove a singly
+prescribed block. The remaining blocks stay intact, so part 2
+in $B$ meets the other three prescriptions. Complete at the
+prescribed point in the removed block. Together with
+Section~\ref{sec:prescribe} this completes the induction for
+$L_D>0$.
+
+\section{Blocks with two extra incidences}\label{sec:twoextra}
+
+Suppose now that $D$ is a first failure of the induction.
+Thus $L_D=0$ and $P_D\ge2$, with an incompatible pair if
+$P_D=2$. We will need a fact also for smaller pieces with
+$P=2,L=0$, whether or not they have an incompatible pair.
+
+\begin{lemma}\label{lem:twoextra}
+A piece with $P\ge2,L=0$ under the induction hypothesis on its
+proper reductions cannot have a block with two extra incidences,
+except possibly an entirely ordinary \pc{} system with fourteen
+points and twelve edges at $P=2$.
+\end{lemma}
+\begin{proof}
+Use $D$ for the piece in this proof. Suppose $I$ is such a block.
+If both incidences lie on one edge, removal of $I$ gives
+$P_R-P_D\ge1$, since one contact can be met at cost three.
+Now $q+i\le6$ in \eqref{eq:delete} contradicts $e_D\ge4$.
+With two edges $xE,yJ$ the drop must be four. A drop at most
+three would give gain at least three and $q+i\le10$, again
+impossible, and taking $x$ in a three-point completion and
+adding $y$ always suffices.
+
+In particular $x,y$ are distinct and cannot be prescribed
+together in state $00$ at cost three. Some end $h$ enables them
+at that cost. Write $w$ for the other end and $G$ for the
+remainder. Every point of $E\cup J\cup\{h\}$ is unavailable in
+$G$. Indeed a hit on $E$ or $J$ leaves just one contact to
+prescribe. The sets $E,J$ have size one or two, and may
+intersect one another or the ends.
+
+\paragraph{Replacement by a leaf.}
+Add fresh $a,b,t$ and edges $aE,bJ,tab$, retaining the types
+of the two arms and making $tab$ ordinary. This smaller system
+$M$ is admissible. Here and below a fresh point on just one
+ordinary edge allows us to peel off that edge when checking
+admissibility, once linearity is checked. It cannot be in
+$F,Q$ or a minimal gap violation, all of which have minimum
+degree two. Peel $tab$ and then the arms. Since $tab$ needs a new
+point and every minimum of $G$ misses both $E,J$, the cost rises
+by two from $G$ and both arms are essential. The potential is
+$P_M=P_D$.
+
+Reduce by $j$ old removals, also dropping $tab$ if redundant.
+In any piece the triple $tab$ cannot be a base edge, since
+its leaf would have to be an end and $a,b$ have degrees at
+most two. Thus none of $a,b,t$ is interior. Either arm as a
+base edge can only be an end edge and transfers by replacing
+its end with $x$ or $y$, distinct points outside $G$. The
+only score losses occur on $h,w$ and the $j$ removals, at
+most $2+3j$ positions. The $l$ pieces without an arm have at
+most $1+j$ slots in $D$. If $tab$ is removed we have an isolate
+$t$ and at most two special pieces, giving
+\[
+                  4+4j+8\le8+2+3j+1+j ,
+\]
+impossible. Thus one special piece $S$ contains $tab$ and
+both arms. Its leaf precludes pair compatibility, so $e_S\le2$.
+
+In fact there are at most $j$ slots outside $S$. Put
+$S_0=S-\{a,b,t\}$. From $\tau_M=\tau_G+2$,
+$\tau_S\le\tau_{S_0}+2$ and
+$\tau_G\ge\tau_{S_0}+\sum_{B\ne S}\tau_B$, both inequalities
+are equalities. If there were $j+1$ slots, both $h,w$ would
+have to occur outside $S$ in these other pieces, by strict
+matching. Reserve a slot for $h$. The remaining $j$ slots can
+be matched to the $j$ removed links. Indeed any group containing
+the piece with $h$ sees at least its original slot count minus
+one among these links, and any group without it sees at least
+its full count. This gives a minimum of $G$ through $h$,
+a contradiction.
+
+It follows that
+\[
+                      4+4j\le2+2+3j+j-l .
+\]
+Hence $l=0$, there are no isolates, and then $j=0$ since the
+other slot count vanishes. We have $P_D=P_M=2$, $e_M=2$ and
+$L_M=2$. By the positive-score case already proved, there is
+a single intact block $B$ in a maximizing family, receiving
+both positions $h,w$. Removing it leaves a single piece $R$
+and lowers the cost by three.
+
+\paragraph{The last placements.}
+If $R$ retains both arms, then
+$\tau_R=\tau_{R-\{a,b,t\}}+2$. Indeed omitting an arm still
+requires a point of $tab$, and $a,b$ suffice. Choose a minimum
+including $a,b$ and lift to $M$ through $h$ in $B$. This is
+possible since a minimum of $R$ cannot use both ends of $B$.
+Dropping $a,b$ gives a minimum of $G$ through $h$, impossible.
+
+If $B$ uses an arm, $tab$ in $R$ has at least two leaves, so
+$R$ is just that edge. Both arms are therefore used by $B$.
+This leaves two disjoint interiors of size seven, whose ends
+are two distinct points of the other interior in each direction.
+The twelve ordinary triples in $D$ have cover number six.
+For completeness, take both ordered block types in
+\eqref{eq:block}, place the two ends of $B$ at an ordered
+pair $x,y$ in $I$ incompatible in $00$, and place the two
+ends of $I$ at an arbitrary ordered pair in $B$. Discard
+nonlinear placements. Of the $3564$ placements left, $100$
+lack a five-point cover, and in all $100$ every pair occurs
+in a six-point cover. The check \code{fourteen} branches on a
+point of the first uncovered edge until the budget is exhausted
+or a cover is found. At a minimum budget this lists all minima.
+This proves the exception as stated.
+\end{proof}
+
+In particular our first failure $D$ has no block with at most
+two extra incidences. We next exploit the extra position needed
+to destroy each block.
+
+\subsection{A sharper bound for pieces}\label{sec:sharp}
+
+Let $B$ be a proper subpiece of such a $D$, with $i_B$ exterior
+positions. Use capacity $c_B=2$ if every pair of its exterior
+points is compatible and $c_B=1$ otherwise, requiring all
+choices of the actual positions. With $r$ intact and $s$ defective
+blocks in a maximizing family we have
+\begin{equation}\label{eq:thirds}
+          i_B\ge3r+2s,\qquad 2P_B\le \tfrac23 i_B+c_B .
+\end{equation}
+The first inequality follows by restoration. For $e_B\le1$ this
+suffices. For $e_B=2$ with a scored block, all scored blocks are
+intact. If $i_B\le3r+1$ all but at most one position are on them,
+so part 1 gives capacity two. Otherwise one suffices. When
+$L_B=0$, strict matching gives $i_B\ge2$, or $i_B\ge3$ with
+two slots in the exception $e_B=4$. These give the second
+inequality. Equality requires two slots by integrality and
+parity, and $i_B=3(P_B-1)$. Then either $P_B=2,L_B=0$
+or $P_B-1$ intact blocks account for every position with
+exactly three each.
+
+We often use the same count in a replacement. If every scored
+block in a specified collection transfers to a system without
+a block of at most two extra incidences, a budget of $I$
+additional positions pays for at most $2I/3$ units of score.
+A defective block uses at least two positions per unit. For
+pieces that are proper subpieces we can add just the slots to
+this charge by \eqref{eq:thirds}. For special pieces we instead
+add the excess and the score of any blocks which do not transfer.
+As in \eqref{eq:replace}, one unused position then saves $2/3$
+and an isolate gives four on the other side of the inequality.
+
+\subsection{Incompatible points}
+
+If $P_D=2$ and $x,y$ are incompatible nonleaves, deleting both
+lowers the cost by exactly one. Each is available, and a drop
+of two would allow both. Put $s=d_x+d_y$ and let $E$ be the
+total number of edges removed including redundant removals,
+$f$ the number of marks and $p$ the number of pairs among them.
+The number of exterior positions is at most $3E-s$, so
+\[
+        4E-6+2f+4p\le 2\sum_B P_B\le\tfrac23(3E-s)+E-1 .
+\]
+Thus $E+2s/3+2f+4p\le5$. As $s\ge4,E\ge2$, every removed
+edge is ordinary and $E=2$. Linearity gives $E\ge3$,
+a contradiction. The first failure at $P_D=2$ must have a leaf.
+
+\section{Degree bounds and deletion at a cubic point}\label{sec:degree}
+
+We state the deletion arguments so that later they can be used
+even when there is one ordinary edge whose addition may destroy
+admissibility. In this section let $D$ be a piece with linear
+ordinary triples, no block with at most two extra incidences
+and $P_D\ge2$. When deleting $v$ assume the remainder admissible
+and the induction hypothesis available on its pieces. Denote the
+degree of $v$ by $d$. In any reduction of $D-v$ let $j$ count
+further removals, $f,p$ count marks and pairs among \emph{all}
+removed edges, and $z$ count the final isolates. Write $v$-links
+for the edges through $v$, often denoting them just by their
+off-sets, the points other than $v$.
+
+By \eqref{eq:thirds} and strict matching we have
+\begin{align}
+ 2P_D+4(d+j)-14+2f+4p+4z
+    &=2\sum_B P_B\le\tfrac23(2d+3j-p)+d+j-1 ,
+       \label{eq:degree}\\
+ \tfrac53d+j+2f+\tfrac{14}3p+4z &\le13-2P_D .
+       \label{eq:d}
+\end{align}
+The same inequalities apply if no piece remains, by the empty
+sum. We use the fact that the $d+j$ links cannot all be met at
+the sum of the piece minima, since that would cover $D$ after
+saving the point $v$.
+
+\paragraph{Consequences of saturation.}
+Call the slot count saturated when it equals $d+j-1$. We use
+capacities as in \eqref{eq:thirds}. At saturation one can reserve
+any link and assign all others by Lemma~\ref{lem:hall}. Thus a
+one-slot piece cannot have a contact compatible with each of
+its other contacts. Reserve its link and use this compatibility
+with the link assigned to that piece.
+
+A piece of value $P_B\ge2$ needs at least three positions. With
+one slot it needs at least five. For if $i_B\le4$, either we have
+the pair-compatible exception or there is one intact block at
+excess two accounting for at least three of the positions. Indeed
+two defective blocks at four positions would need excess two,
+which excludes them. In both possibilities there are two slots.
+
+At saturation with at most four links, a one-slot piece of value
+at least two is impossible even at five or six positions. Its
+score is at most four, hence its excess is nonnegative. An intact
+block supplies an always compatible contact. In the absence
+of one, three defective blocks with exactly two positions each
+are necessary. Positions in different such blocks are compatible
+by part 1. Reserve the link of any position. The link assigned
+to this piece can have only the other position of the same block,
+or we can meet both. Reversing roles proves that both links have
+one position each in this piece. This would need six links.
+At five positions alone the intact-block argument works for
+any number of links.
+
+\begin{lemma}\label{lem:degrees}
+Under the assumptions of this section $d\le4$. If $P_D\ge3$,
+then $d\le3$. In the latter case at $d=3$ we have
+$j=f=p=z=0$ in every reduction.
+\end{lemma}
+\begin{proof}
+First take $P_D\ge3$. Equation~\eqref{eq:d} gives $d\le4$.
+
+\paragraph{Degree four.}
+Here $j=f=p=z=0$. There are eight positions, at most three slots
+and the required sum of values is at least four. A single piece
+of value four would need nine positions by \eqref{eq:thirds}.
+Three one-slot pieces would need at least $5+2+2>8$. Two of
+value two cannot both have two slots. With three slots the
+saturated one-slot exclusion applies, and with two they need
+ten positions. Thus the division must be three and one.
+The larger has six positions on two intact blocks by equality
+in \eqref{eq:thirds}, and the other has two positions on
+different links. Assign it one such link. At least five positions
+remain on the three other links, all of which touch the larger
+piece. Choose one per link using both blocks. This is possible
+since each has three positions originally and each link has size
+two. Part 2 meets all three and gives a contradiction.
+
+\paragraph{Degree three with a mark or further removals.}
+We have $z=p=0$ and $j+2f\le2$. With $f=1$, equality holds in
+\eqref{eq:degree} with just one piece and two intact blocks
+accounting for all six positions. Again choose three contacts
+using both blocks.
+
+For $j=2$ equality implies two pieces, each with two slots,
+of total value six. Choose one of value at least three.
+Reserve one of its links and assign the rest. This gives
+three links to that piece and two to the other. All contacts
+in the chosen piece occur in intact blocks, three per block.
+If its three links together touch only one block they have
+just one position each there and all three cross to the other
+piece. Exchange one with a link meeting another of the chosen
+piece's blocks. We can now use three prescriptions in at least
+two blocks and two in the other piece.
+
+For $j=1$ there are nine positions of link sizes $2,2,2,3$,
+at most three slots and required sum at least four. A single
+piece requires equality in \eqref{eq:thirds}, with three intact
+blocks receiving three positions each. Match each block to a
+distinct link, possible by the size bound three. The fourth link
+can be met as well by part 3. Three one-slot pieces would
+require one of value at least two at five positions or fewer,
+already excluded. For two pieces of value two at least one
+needs one slot and has at most six positions, impossible at
+saturation. Two one-slot pieces would need ten positions.
+
+In the remaining division three and one, the larger piece has
+six or seven positions. It has two intact blocks at excess two,
+with at least six contacts on them. In fact excess at most one
+would require score at least five, costing at least eight positions.
+Thus it has two slots. Reserve one of its links and assign the
+others. The link given to the smaller piece removes at most two
+positions in the larger, leaving at least four on the two blocks
+and at least one on each. Match the two blocks to distinct links
+since no link has four positions. Use part 3 with an arbitrary
+contact of the third link. All cases give contradictions.
+
+\paragraph{Degree five at value two.}
+Now suppose $P_D=2$. Only $d=5$ needs attention. There are no
+further removals, marks, pairs or isolates. The sum of the values
+is five with at most four slots and ten positions. A value of
+four would need nine positions and cannot leave room for another
+piece. The one-slot bounds and the minimum of two positions per
+piece leave only $3+2,3+1+1,2+2+1$. The last requires a saturated
+one-slot piece of value two with at most five positions, which
+was excluded above. In either other case the piece of value
+three has six or seven positions with two intact blocks and
+two slots. The remaining two slots must both be used, since
+a one-slot piece of value two needs five positions. Reserve
+a link there in the larger piece, assigning the other four.
+The two assigned elsewhere remove at most two of its positions.
+The same prescription of three contacts as in the previous
+paragraph is possible. This proves the lemma.
+\end{proof}
+
+\subsection{When deletion leaves one piece}\label{sec:wide}
+
+Suppose $P_D\ge3$ and $v$ is cubic. Suppose further that $D-v$
+consists of a single piece $B$. By Lemma~\ref{lem:degrees},
+$P_B=P_D-1\ge2$. We assume as above that $B$ is admissible.
+The following test uses one more smaller system, described below,
+obtained after removing a block from $B$.
+
+If $B$ has no scored block then $P_B=2$ and $B$ is \pc{} by
+induction. If there are scored blocks but none intact, we need
+three disjoint defective blocks with two contacts each and
+$e_B=1$, by the six-position bound. Match them to the three
+$v$-links by Hall's theorem and use part 2, impossible.
+
+Let $I$ be an intact block in $B$ with ends $h,w$. We have
+$e_B\ge0$ by the six-position bound. Put $R=B-I$. All points
+of $R$ are available by \eqref{eq:available} applied in $B$,
+and $P_R=P_B-1\ge1$. At least three $v$-link positions hit
+$I$, at distinct points by linearity. A double hit cannot
+use a pair in a common base edge. There are two tests.
+
+\paragraph{Two links hit $I$.}
+In either one-end state we can meet these two links using
+three interior points while covering the base edges. The check
+\code{cubic} lists the $140$ ways, over all three block types,
+to partition a subset of at least three interior points into
+two nonempty parts of size at most two with the double-hit
+restriction. In each state some three-element subset covers
+the required edges and meets both parts.
+
+Let $J$ be the last off-pair. Thus no minimum of $R$ can meet
+both $J$ and $hw$. These two pairs are disjoint by availability.
+Add $vJ$ as an ordinary triple and $vhw$ as a marked triple
+to $R$. The only new ordinary edge has the fresh point $v$.
+This is smaller than $D$. The cost rises by one and both edges
+are essential by individual availability. The potential is
+at least three. Reduce by $j'$ old removals. In $D$ the pieces
+away from the special piece at $v$ have at most $j'$ slots.
+Indeed besides the removed links just one further position
+is possible on the two links hitting $I$. The occurrences
+at $h,w$ replace their old ones and $vJ$ persists. No block
+can contain $v$ internally since it has just one ordinary
+edge. Hence at most $1+3j'$ positions are chargeable, giving
+\[
+                     6+4j'\le4+j'+1+3j',
+\]
+a contradiction. Here the score after restoration in $D$ is
+zero by hypothesis.
+
+\paragraph{All three links hit $I$.}
+Allow one prescribed exterior point and three interior points,
+or two exterior points and two interior points. An exterior
+point can be prescribed in $R$ and a second can always be added,
+so either test covering the base and the three off-pairs would
+contradict criticality. To test, partition a subset of $I$
+into three nonempty parts of size at most two as above.
+Make each singleton a pair by a different fresh exterior
+symbol. Identifying such a symbol with an end can only make
+covering easier. Include the two ends in the exterior choices.
+Of $430$ patterns only the following eight fail both tests,
+with block labels from \eqref{eq:block}:
+\begin{equation}\label{eq:wide}
+\begin{array}{c|l}
+ 1 &(38,57,69),\ (39,56,78)\\
+ 2 &(38,49,57),\ (39,47,58)\\
+ 3 &(36,47,59),\ (39,45,67),\ (3,5,7),\ (4,6,9).
+\end{array}
+\end{equation}
+In each six-hit list the four base edges off the ends and
+the three $v$-links form seven edges on eight points. Every
+proper nonempty subfamily has gap at least two and there are
+three copies of $F$ on different vertex sets, two sharing
+more than one edge. These further assertions are checked in
+\code{cubic} by taking subsets. In a linear family, five
+triples with degrees $3,2,2,2,2,2,2$ necessarily give $F$,
+by taking the three edges at the high point. In each of the
+two three-hit lists the contacts form a triple $g$ and each
+has a further base edge through point $8$ of degree at least
+four. In particular \emph{all} exceptional lists require a
+point of degree at least four in $D$, counting the end edges.
+
+\section{Excluding a first failure of value at least three}\label{sec:high}
+
+Return to the first failure $D$ of Proposition~\ref{prop:main}.
+Suppose $P_D\ge3$. A leaf on a triple would allow us to shorten
+it to a pair, deleting the leaf. This preserves $\tau$ and
+criticality, since a leaf chosen in a cover can be replaced by
+either other point. It does not decrease $P$. Any scored block
+would transfer to $D$ since the pair is not a base edge and
+its two incidences persist. This contradicts induction.
+A leaf on a pair is impossible as well. Equation~\eqref{eq:d}
+at an endpoint of a pair now excludes all pairs, since
+$10/3+14/3>7$.
+
+Every point is therefore of degree two or three by
+Lemma~\ref{lem:degrees}. Call points of degree two low.
+A cubic point lies only on ordinary triples. There must be a cubic
+point with a low neighbour. Indeed an entirely cubic system
+would be ordinary with $m=n$, impossible. If all points are low,
+then $2n=3m$ and $2\tau\le m+1$ gives $P_D\le(9-m)/2$.
+Here $m$ is even, and $m=2$ would repeat a triple, so
+$m\ge4$. This also gives a contradiction. The assertion now
+follows by connectivity.
+
+\subsection{The split}
+
+Take any cubic $v$ with a low neighbour. Its deletion leaves
+no isolate or redundant edge by Lemma~\ref{lem:degrees}, and
+has at most two pieces by strict matching. In a single piece
+the low neighbour would become a leaf, precluding pair
+compatibility. But every other possibility for a single piece
+requires degree four by Section~\ref{sec:wide}. Hence there
+are two pieces. Each has one slot and at most four positions
+since the other needs at least two. Its value is therefore at
+most one, and both have value one since the sum is at least two.
+
+We show that every off-pair crosses between the two pieces.
+A pair confined to one side will be called private. With no
+crossing, both sides cannot touch two links each. With one
+crossing each has a private pair. In one side $C$ the private
+pair $J$ and the crossing contact $u$ cannot be met together
+in a minimum, since the other piece can meet its private pair.
+Add $vJ$ and the pair $vu$ to $C$. This is admissible and gives
+value two. Both additions are essential by individual availability.
+After $j$ further removals, other pieces off $v$ have at most
+$\max(0,j-1)$ slots by strict matching in $C$. The edge $vJ$
+persists and $v$ cannot be interior. The occurrence at $u$
+is replaced by its old one. At most $3j$ positions remain
+to charge in restoring $D$, so
+\[
+                  4+4j\le4+3j+\max(0,j-1).
+\]
+Hence $j=0$, with no isolates or other pieces.
+
+Lengthen $vu$ to an ordinary triple with a new leaf, retaining
+criticality and value. This is linear since $u$ is not on $J$,
+and peeling the new edges proves admissibility. The system is
+still smaller than $D$, since the other side had an edge and
+at least three points. Any scored block would transfer to $D$,
+using the opposite crossing contact in place of the new leaf
+if the latter is an end. The only possible additional interior
+incidence is at $v$, on the other private pair. This would give
+a block in $D$ with at most two extra incidences. Thus the
+smaller system has score zero and a leaf at value two,
+contradicting induction.
+
+If there is just one private pair, one side $C$ sees the two
+crossing links at single points $c,d$. These points are
+incompatible in $C$, or the other side could cover the private
+pair. Replace $C$ by the pair $cd$, keeping both crossing links.
+For any requirements at $c,d$, the cost in $C$ is $\tau_C$
+plus one if both points are required and $\tau_C$ otherwise.
+The pair has the same rule with base cost one. Thus the total
+cost falls by $\tau_C-1$, preserving $P$ since $P_C=1$ and
+a single pair has value one. All outside edges stay essential.
+Omitting the pair allows a saving by taking $v$ and a minimum
+of the other side. The ordinary family is a subfamily of the
+original one. No scored block occurs, since $c,d$ each have
+just one ordinary edge and cannot be interior. This again
+contradicts induction on the smaller piece.
+
+All three links therefore cross. On either side its three
+contacts are pairwise incompatible, since the other side can
+meet any remaining link.
+
+\subsection{A smallest side}
+
+Choose a smallest side $B$ over all these splits, by number of
+points. It contains no point cubic in $D$ with a low neighbour.
+Indeed deleting such a point would leave the opposite side
+and at least two $v$-links in one component. The contacts in
+$B$ are distinct. The other component would be strictly smaller
+than $B$. Now $B$ must contain a low point, since $v$ has a
+low neighbour and if this is on the opposite side its partner
+in $B$ cannot be cubic. Propagation inside $B$ gives that all
+its points are low in $D$. Thus
+\[
+        2n_B=3m_B+3,\qquad 1=P_B\le(3-m_B)/2 .
+\]
+The inequality uses $2\tau_B\le m_B+1$. Hence $B$ is one
+ordinary triple.
+
+Write the crossing links $vs_ic_i$, where the $s_i$ constitute
+$B$. None of the $c_i$ is cubic. Otherwise it has a low
+neighbour and its deletion must split with all links crossing,
+whereas $v,s_i$ remain together via $B$ and the other two
+links. So all $c_i$ are leaves of the other piece $C$.
+If $C$ is a single triple it is ordinary by its value, giving
+the forbidden $F$ in $D$. Otherwise the leaves are on distinct
+edges. Identify two of them and mark one affected triple if
+both were ordinary. The cover number cannot fall. A saving
+would lift by using both leaves to a minimum of $C$ through
+that incompatible pair. Criticality follows by projecting
+the savings in $C$. The potential rises by at least one, to
+at least two. The identified point is on at most one ordinary
+edge, so the ordinary system remains admissible and this point
+cannot be interior. Any scored block persists on undoing the
+identification, replacing an end by the leaf on its particular
+base edge if necessary. None of the original three leaves
+can be interior, so the block persists also in $D$. This is
+impossible. We have a smaller piece of score zero and value at
+least two still having the third leaf, contradicting induction.
+
+We have now proved that a first failure has $P_D=2$ and, by
+Section~\ref{sec:twoextra}, contains a leaf.
+
+\section{From a leaf to one distinguished edge}\label{sec:leaf}
+
+We continue the same induction. Let the leaf be $t$ on $tab$.
+It cannot lie on a pair. Shorten the edge to the pair $ab$,
+deleting $t$, to form $K$. As above this preserves criticality,
+and any block in $K$ persists with the same number of extra
+incidences. By induction $tab$ was ordinary, since a mark
+would give $P_K=3$. Thus $P_K=2$ and $K$ is \pc.
+
+Here is a useful consequence for any smaller piece of value
+two and score zero containing a pair. Lemma~\ref{lem:twoextra}
+excludes blocks with two extra incidences since the exception
+is entirely ordinary. At either endpoint of the pair
+\eqref{eq:d} gives
+\[
+                  5d+3j+6f+14(p-1)\le13 .
+\]
+Thus both endpoints have degree two and their other edges are
+ordinary. If the pair can be lengthened with a new leaf as an
+ordinary edge while keeping linearity and remaining smaller
+than $D$, this is impossible. The resulting piece would have
+value two and a leaf, so would need a scored block. The new
+edge with its two low neighbours cannot be a base edge, and
+every other scored block persists on shortening.
+
+In $D$ write the other two edges at $a,b$ as $aE,bJ$.
+Here $E,J$ are distinct pairs by linearity and we put $U=E\cup J$.
+Delete $a,b,t$ and their three edges, leaving $G$. We have
+\[
+             \tau_G=\tau_D-2,\qquad P_G=-4 .
+\]
+Indeed omitting one arm still requires a point on $tab$, and
+taking $a,b$ suffices. Every point of $U$ is unavailable in
+$G$, since otherwise one of $a,b$ could be saved. Moreover
+two arbitrary points of $G$ can be used in a cover of size at
+most $\tau_G+1$, by prescribing them in $K$ and then dropping
+$a,b$. Consequently $G$ is connected, since each component has
+a contact in $U$ and prescribing such points in two components
+would cost two. It has an edge as $|U|\ge3$.
+
+\subsection{Insertion of a mark}
+
+For any three-element $T\subset U$ form $M$ by adding $T$
+as a marked triple to $G$. This edge is essential and $P_M=2$.
+Reduce by $j$ redundant removals to a special piece $S$ containing
+$T$ and $l$ other pieces. Replacing the three occurrences on
+$T$ by their occurrences on the original arms leaves one
+position, counting a repeated point twice on the arms. Thus
+the $l$ pieces have at most $j$ slots in $D$, and there are
+at most $1+3j$ additional positions. By \eqref{eq:replace},
+\[
+                         4+4j\le e_S+1+3j+j-l .
+\]
+There are no isolates and $e_S=4,L_S=0$. If another piece
+occurs, a removed link must touch $S$ by connectivity of $M$,
+giving an unused position, impossible. Thus there is none.
+All positions are now unused, forcing $j=0$. Consequently $M$
+is a \pc{} piece with no block of at most two extra incidences,
+by Lemma~\ref{lem:twoextra}.
+
+\begin{lemma}\label{lem:independent}
+No edge of $G$ meets $U$ in two points.
+\end{lemma}
+\begin{proof}
+A pair in $U$ or a triple in $U$ is impossible by unavailability.
+Suppose $xyw$ is a triple with $x,y\in U$ and $w\notin U$.
+Choose $T=xyz$ in the preceding construction. In $G$ shorten
+$xyw$ to the pair $xy$, retaining $w$ as a point. This raises
+$\tau$ by one, makes $xy$ essential and gives value at least
+three, or four if $xyw$ was marked.
+
+After $j$ redundant removals, let $S$ be the piece at $xy$ and
+$l$ count the others. In $M$ the latter see $w,z$ and the $j$
+removals, giving at most $1+j$ slots. The positions at $x,y$
+on the pair are replaced by their old occurrences on $xyw$.
+There are additional occurrences at $x,y$ on $T$. Nevertheless
+the only positions we need to charge are $w,z$ and the $3j$
+positions of the removals. Indeed an intact block in $S$ cannot
+use $x,y$ internally, and a defective block can have just one
+of them internally, since the pair counts toward its defect.
+Even in that case it needs at least one further position to
+have at least three extra incidences in $M$. No score survives
+in $M$. Thus
+\[
+                   6+4j\le e_S+2+3j+1+j-l .
+\]
+This forces $xyw$ ordinary, $e_S=4,L_S=0$, no isolates and
+$l\le1$. Without another piece the right side can be reduced
+to four. With one, equality leaves no position of $w,z$ or
+any removed link in $S$.
+
+Lengthen $xy$ in $S$ to an ordinary triple with a fresh leaf.
+This is admissible since $xyw$ was the only ordinary edge
+using that pair, and the result is smaller than $D$. It has
+value two and a leaf, so its score is at least two by induction.
+Every scored block must use the new triple, since otherwise it
+persists in $S$. Thus there is one intact block using that edge.
+Replace the leaf end by $w$ and restore $M$. The other end is
+in $S$ and $w$ is not. Exactly two extra incidences now occur,
+at $x,y$ on $T$, contrary to Lemma~\ref{lem:twoextra} for $M$.
+\end{proof}
+
+\subsection{Making the distinguished edge ordinary}
+
+Fix one $T$ and designate it ordinary in $M$ to obtain $N$.
+Thus $N$ is a piece with linear ordinary triples by
+Lemma~\ref{lem:independent}, and $P_N=3$. Its size $n+m$
+is five less than that of $D$.
+
+\begin{lemma}\label{lem:unmark}
+Suppose more generally a smaller piece of value two and score
+zero has a marked edge $T$ which can be designated ordinary
+while keeping ordinary linearity. The resulting piece has no
+block with at most two extra incidences. Its ordinary part
+contains a copy of $F$, a copy of $Q$, or a minimal family
+of gap less than two. Every such obstruction contains $T$.
+\end{lemma}
+\begin{proof}
+Before the change there is no such block by
+Lemma~\ref{lem:twoextra}. A new one would have to use $T$
+among its base edges. In the deletion of this block every
+remaining piece is admissible. Every block in those pieces
+has all its base edges present before the change of designation,
+so loses its full score upon restoration. For zero or one
+extra incidence on the removed block, use the calculation of
+\eqref{eq:delete} with zero surviving score and no score
+reserved on the removed side. We obtain respectively
+$2P\le4+2-2$ or $2P\le7-2-2$, impossible at $P=3$.
+
+For two incidences on the same edge or with a cost drop of
+at most three, use the first two deletion inequalities of
+Lemma~\ref{lem:twoextra} in the same way. For a drop of four
+use its leaf replacement. This removes $T$ and is admissible.
+Transferred blocks again have base edges present before the
+designation change, since the two extra edges are different
+from $T$. The argument through the inequality
+$4+4j\le2+2+3j+j-l$ applies with six in place of four on the
+left. This proves the first assertion. If the result were
+admissible, induction would exclude its value three at zero
+score. The old ordinary family was admissible.
+\end{proof}
+
+Call a point of $N$ essential if deleting it makes the ordinary
+family admissible, equivalently if it belongs to every obstruction.
+By Lemma~\ref{lem:degrees} applied to $M$, every degree in $N$
+is at most four. At an essential point $v$, apply the same lemma
+in $N$. The degree is at most three, and if cubic, all incident
+edges are ordinary, with no isolates or redundant edges on
+deletion. The same observations hold in the more general
+setting of Lemma~\ref{lem:unmark}.
+
+\subsection{Two auxiliary consequences}
+
+Every nonempty ordinary family in $N$ has gap at least one,
+since removing $T$ suffices. Call a minimal family violating
+gap two a circuit. If present it is unique. Indeed a circuit
+consists of $T$ and a tight family (gap two) in the old ordinary
+part containing all points of $T$. Two such tight families
+have tight intersection. Count all common points in forming
+the intersection, even those unused by common edges. Since
+the union has gap at least two, the intersection has gap
+at most two. As there are at least three common points there
+are common edges, and sparsity gives equality with no unused
+common points. This proves uniqueness by minimality. All
+vertices of a circuit have degree at least two in it.
+
+In each of $F,Q$ the deletion of one point leaves a connected
+family spanning all its other points, by inspection. The same
+holds for a circuit $C$ at any point $v$ of degree at most
+three in $C$. Indeed linearity and minimum degree two ensure
+that every other point remains. The gap of $C-v$ is $d_C(v)$,
+at most three, and two nonempty components would require
+gap at least four. Consequently if $v$ is essential and cubic
+in $N$, the deletion
+\[
+                             H_v=N-v
+\]
+is a single piece of value two. The surviving part of any
+obstruction lies in one component, leaving at most one $v$-link
+to any other component, impossible by strict matching.
+
+In particular the following test will be useful in smaller
+systems.
+\begin{lemma}\label{lem:markedtest}
+In the setting of Lemma~\ref{lem:unmark}, suppose a point $v$
+of $T$ is cubic, with an edge $vxy$ whose two other points
+have degree two. This is impossible.
+\end{lemma}
+\begin{proof}
+After the designation change $v$ is essential, and the foregoing
+argument gives one piece on its deletion. The two neighbours
+become leaves, precluding pair compatibility. But all exceptions
+in \eqref{eq:wide} require every off-pair to hit an intact
+block, which $xy$ cannot do.
+\end{proof}
+
+There is also a useful converse operation.
+\begin{lemma}\label{lem:atom}
+Let $S$ be a smaller admissible piece with $P_S=2,L_S=0$
+containing a mark $cde$. Suppose neither $cd$ nor $ce$ is in
+an ordinary edge. If there is room to increase $n+m$ by five
+and still be smaller than $D$, then $S$ has seven points, five
+triples and just one mark, with degree sequence $3,2,2,2,2,2,2$.
+If all five triples are linear they form $F$.
+\end{lemma}
+\begin{proof}
+Replace the mark by three ordinary edges on three fresh points
+$a,b,t$,
+\[
+                            tab,\quad acd,\quad bce .
+\]
+They peel, and the hypotheses give linearity. For fixed old
+points the new cost is one if $cde$ is hit and two otherwise.
+Thus $\tau$ rises by one and $P$ is unchanged. The old savings
+lift, the arms are essential by using a saving on $cde$, and
+$tab$ is essential by taking a minimum of $S$ through $c$.
+
+The leaf now requires score at least two by induction. No block
+uses $tab$ as a base edge. Every scored block must use an arm,
+or it persists in $S$ on restoring the mark. In such an arm
+$a$ or $b$ has to be the end and $c$ is interior. Hence two
+disjoint scored blocks are impossible and the score is exactly
+two. By part 3 removing an intact block leaves a single piece.
+The edge $tab$ then has at least two leaves, so it is that whole
+piece. Both arms are used. Thus the expansion has ten points,
+seven edges and cost four. Undoing the expansion gives seven
+points, five edges and cost three. The potential gives
+$2p+b=1$, so there is just one mark and no pair. Since $S$ is
+\pc{} by induction it has no leaf. Counting incidences proves
+the degree sequence, which characterizes $F$ in the linear case.
+\end{proof}
+
+\section{A circuit without $F$ or $Q$}\label{sec:circuit}
+
+Suppose the only obstruction in $N$ is its circuit $C$.
+Every point of $C$ is essential, hence has degree at most three
+in $N$. Since $C$ has gap one and minimum degree two, it has
+exactly three points of degree two and the others cubic. There
+is a cubic point, since a linear system on $n$ points with $n-1$
+triples has $n\ge6$ when $n>1$, by counting pairs.
+
+For any point $v$ of $C$ cubic in $N$, the piece $H_v$ has
+zero score and is \pc. Indeed use Section~\ref{sec:wide}.
+The six-hit lists give copies of $F$. In a three-hit exception
+point $8$ is of degree at least four, so is outside $C$.
+At least two links at $v$ are in $C$. Their contacts on $g$
+require $g$ as a second edge of $C$, since their only other
+edges use $8$. Now all three contacts require their $v$-links.
+Thus $g$ is a component of $C-v$, impossible since the other
+points of the $v$-links also remain and $C-v$ is connected.
+
+It follows that every neighbour of a point of $C$ cubic in
+$N$ has degree at least three in $N$, since otherwise $H_v$
+would have a leaf (or an isolate). By connectivity all points
+of $C$ have degree three in $N$. Write $r,s,t$ for the three
+points of degree two in $C$. Their extra edges are ordinary
+and each contains just one of them. Indeed an edge on all
+three would violate even gap one. If an edge used two, say
+$r,s$, in $H_r$ the remaining exterior edge at $t$ would
+be joined to $C-r$ only at the separating point $t$.
+
+Write the outside edges $rU_r,sU_s,tU_t$ and let $B$ consist
+of the remaining exterior, including all exterior points.
+Put $X_r=C-r$, a tight subcubic family, so that
+\[
+                  H_r=X_r\cup B\cup\{sU_s,tU_t\}.
+\]
+
+\subsection{Bounds on the exterior}
+
+First $P_B\ge-7$. Let $R$ be $C$ with $r,s,t$ deleted and
+let $d$ edges of $C$ be deleted thereby. Taking $s,t$ together
+is possible in a minimum of $H_r$. Hence
+\[
+            \tau_N=\tau_R+\tau_B+3,\qquad
+            P_R=2d-12-P_B .
+\]
+The gap on the remaining points, including isolates, is $d-2$,
+so $d\ge4$ by sparsity and $|V(C)|-3\ge3$. The $d$ links to
+$R$ have $3d-6$ positions. Applying \eqref{eq:thirds} in $N$
+after $j$ further removals gives
+\[
+              2P_R+4j\le \tfrac23(3d-6+3j)+d+j-1
+                         =3d-5+3j .
+\]
+Substitution and integrality prove the bound.
+
+Call a pair $U_i$ available in $B$ if some minimum of $B$
+hits it. Suppose two pairs, say $U_s,U_t$, are unavailable.
+Add to $B$ the two old arms with fresh endpoints $s,t$ and
+an ordinary triple on $s,t$ with a new leaf. This is admissible
+by peeling and linearity. The cost rises by two and $P$ by
+six. Both arms are essential. If the two pairs can be hit
+together at cost $\tau_B+1$, then the leaf edge is essential
+too. Otherwise omit the leaf and its triple for a further gain
+of four in $P$, with both arms still essential.
+
+Reduce by $j$ further removals. There is one special piece
+at the arms in the first case and at most two in the second.
+Each contains a leaf, so its excess is at most two. Every
+scored block transfers to $N$, since the leaf edge cannot
+be a base edge and $s,t$ can only be ends. The positions at
+the third pair and on the $j$ removals suffice for all losses.
+Other pieces have at most $j$ slots in $N$. The two-thirds
+count from Section~\ref{sec:sharp} gives, respectively,
+\[
+\begin{array}{rl}
+ 2P_B+12+4j &\le2+\tfrac23(2+3j)+j,\\
+ 2P_B+20+4j &\le4+\tfrac23(2+3j)+j .
+\end{array}
+\]
+The second forces $P_B\le-8$, impossible. Thus the two pairs
+can be met together at cost $\tau_B+1$ and $P_B\le-5$.
+These tests are on smaller systems, since the whole circuit
+was replaced by at most three points and three triples.
+
+\subsection{Two unavailable pairs}
+
+In this case
+\[
+ \tau_{H_r}=\tau_{X_r}+\tau_B+1,\qquad
+ 2=P_{H_r}=P_{X_r}+P_B+5 .
+\]
+The upper bound on the cost follows by meeting both pairs,
+and equality with the sum of the two minima would make the
+links redundant. Thus $P_{X_r}\ge2$. The points $s,t$ are
+incompatible in $X_r$, or they would meet both links for free.
+
+Reduce $X_r$ by $j$ removals. In $H_r$ the pieces have at
+most $1+j$ slots. Use these same capacities in the counting
+bound with $6+3j$ positions in $N$, four from the two links
+of $C$ at $r$ and two at $s,t$, besides the removals.
+For precision choose the one or two slots by compatibility
+of all contacts in $N$, so they are valid also in $H_r$.
+Thus
+\[
+                    4+4j\le2P_{X_r}+4j\le5+3j .
+\]
+There are no isolates and $j\le1$. At $j=0$ the tight family
+is one piece. It has no intact block, since removing one would
+leave gap one on at least the two ends. It has at most one
+defective block in a disjoint collection, since the total
+degree deficit from three is six, and a defective block uses
+$21-17=4$. Thus $P_{X_r}\ge2$ forces pair compatibility by
+induction, a contradiction. At $j=1$ the remaining gap is
+three so there is again just one piece, now of value at least
+four. Its total degree deficit is nine. An intact block needs
+five and a defective one four, so these cannot supply the
+score of at least six required by induction.
+
+\subsection{Two available pairs}
+
+Otherwise two pairs $U_s,U_t$ are individually available.
+They cannot be met together in a minimum of $B$, since then
+the links in $H_r$ would be redundant. They can be met by one
+additional point. Again
+\[
+               \tau_{H_r}=\tau_{X_r}+\tau_B+1,\qquad
+               P_{X_r}+P_B=-3 .
+\]
+For any selection of points of $X_r$, the price of covering
+$B$ and the two links is $\tau_B$ if at least one of $s,t$
+is selected and $\tau_B+1$ otherwise. Thus adjoining the pair
+$st$ to $X_r$ gives the same cover problem up to the constant
+$\tau_B$, also on omission of any edge of $X_r$. In particular
+the new system is critical, and $st$ itself increases the cost.
+No edge of $X_r$ contains $s,t$ since it would be redundant.
+
+Lengthen $st$ by a fresh leaf to an ordinary triple. This is
+admissible, tight and subcubic. It is smaller than $D$, has a
+leaf, and by the degree deficit argument just given has score
+at most one. Thus its value is at most one, giving
+$P_{X_r}+5\le1$ and $P_B\ge1$.
+
+Add $uU_s,uU_t$ to $B$ on a fresh point $u$, marking one
+triple. Both edges are essential, the cost rises by one and
+the value by two. The special piece at $u$ after reduction
+by $j$ removals contributes at most four in excess. Since $u$
+is on only one ordinary edge, that edge can only be an end
+edge in a block and transfers back to $N$. As in the exterior
+count above,
+\[
+                     6+4j\le4+\tfrac23(2+3j)+j ,
+\]
+impossible. This excludes the circuit-only case.
+
+\section{Intersections and the eight-point obstruction}\label{sec:overlap}
+
+We now know that $N$ contains $F$ or $Q$. We first determine
+which obstructions need to be considered together. Recall that
+all contain $T$, all points of $T$ have degree at most three,
+and all degrees are at most four.
+
+\subsection{Intersections}
+
+Each of $F,Q$ has gap two, with every proper family of at least
+two edges having gap at least three. Again count \emph{all}
+common points in the gap of an intersection. A copy of $F$ or
+$Q$ and the circuit $C$, if present, have intersection gap at
+most two since the union has gap at least one. Hence either the
+whole copy lies in $C$ or the intersection consists exactly of
+$T$ and its three points.
+
+Two distinct copies of $F,Q$ (allowing the same type) have
+intersection gap two or three. If two, the intersection consists
+exactly of $T$. Then both copies must be $F$ with $T$ a row
+($024$ or $135$). Indeed every vertex on $T$ needs an additional
+edge in each copy, and degree three in either copy would force
+degree at least four in $N$. For the same reason only a row of
+$F$ can meet $C$ exactly at $T$.
+
+If the intersection gap is three the union has gap one. It
+contains $C$, and in fact equals $C$. For if $C$ met either copy
+exactly at $T$, it would be confined to the other copy, which
+has no circuit. Thus $C$ contains both copies. Some point of
+$T$ is cubic in this union. Otherwise both copies are $F$ with
+$T$ as a row and the same three further edges at that row.
+These edges determine the common centre and the other row,
+so the copies coincide. No further copy can now meet $C$ only
+at $T$. Thus all copies lie inside this union. Every point common
+to all copies there is essential and has degree at most three.
+
+Here is the finite intersection check (\code{intersections}).
+For the first copy use $F$ with $T$ either a spoke or a row,
+or $Q$ with a fixed edge as $T$. Use the same three possibilities
+for the second, taking unordered pairs of possibilities. Identify
+the two chosen edges in all six ways. For each number of fresh
+points in the second copy, place its remaining points bijectively
+on those fresh points and an arbitrary subset of unused first-copy
+points of the requisite size. Discard unions failing linearity,
+the circuit condition or the degree bounds. List all copies of
+$F,Q$ on the union and require that all use $T$ and that every
+common point have degree at most three. To recognize $Q$ one
+tests for six edges of degrees $3,3,2,2,2,2,2,2$ each using
+exactly one of the two high points. This correctly recognizes
+the two matchings by linearity.
+
+Only the following union remains, with three $Q$ copies:
+\[
+           016,\ 038,\ 057,\ 127,\ 148,\ 236,\ 347,\ 456 .
+\]
+All points except $2,5,8$ are common and cubic, so only $2,5,8$
+can receive further edges. For a prescribed subset of these
+three points of size $0,1,2,3$, the minimum cost on the nine
+points, allowing further points, is respectively $3,3,4,5$,
+both before and after omitting $038$. This is obtained by
+listing the subsets of the nine points. Thus $038$ is redundant
+even with any exterior choices, contrary to criticality.
+
+It follows that if there is a $Q$, all its points are essential.
+For $F$ we have either a copy all of whose points are essential,
+or two obstructions meeting precisely at $T$ with one of them
+an $F$ having $T$ as a row. In this last case there can be
+at most two copies of $F$ by the degree bound on $T$.
+
+\subsection{Consequences at a rim point}\label{sec:rim}
+
+Consider first a copy of $Q$ or $F$ whose points are all
+essential. For a rim point $i$ cubic in $N$, the single piece
+$H_i=N-i$ has zero score and is \pc. In fact the six-hit
+exceptions of \eqref{eq:wide} have copies of $F$ meeting in
+more than $T$, just excluded. In the three-hit exceptions
+point $8$ of the block cannot belong to the copy as it has
+degree at least four. The two links of the copy at $i$ have
+contacts on $g$, which must therefore belong to the copy.
+All three contacts then require their $i$-links, impossible
+since $i$ is a rim point. This proves the assertion.
+
+Consequently every neighbour of such $i$ has degree at least
+three in $N$. The centres already have degree three and are
+essential. Propagation along the rim gives two alternatives.
+Either the copy is all of $N$, or every rim point is cubic
+with an ordinary extra edge, called its arm, and every exterior
+point on an arm has degree at least three. In this second case
+each $H_i$ has no block with at most two extra incidences.
+Indeed the fourteen-point exception in Lemma~\ref{lem:twoextra}
+would make $N$ entirely ordinary with fifteen points and fifteen
+edges, violating gap one. In a minimum of $N$ we can prescribe
+$i$ and any two other points. On omission of any edge avoiding
+$i$ we can require that a saving include $i$. These two facts
+follow by adding $i$ to a minimum or a saving in $H_i$.
+
+The possibility $N=Q$ is excluded since $Q$ is not critical
+(the minimum size stays two on omitting any edge). If $N=F$,
+omitting $T$ leaves exactly the three points of $T$ unavailable
+in $G$. For a row omission we can use the centre and any
+opposite row point. For a spoke omission choose one point
+in each remaining column in opposite rows. Hence $U=T$.
+The two arms in the original leaf construction share a point
+of $T$. Taking $F-T$ with these two arms gives one of
+\eqref{eq:block}, with $a,b$ as ends. This is checked in
+\code{blocks\_test} by choosing the omitted edge and its
+repeated point, allowing either order of the ends. Its seven
+interior points have no further incidence in $D$, impossible.
+
+\subsection{Excluding $Q$}
+
+Suppose there is a $Q$. Partition its rim by the arms, so no
+part contains two consecutive points of the six-cycle. Let $B$
+be the exterior without the arms and put $k=\tau_N-\tau_B$.
+Then $k\ge3$, since equality with two would make the arms
+redundant. Write $\cL$ for the partition. For a collection
+$I$ of parts already met outside, let
+\[
+         g(I)=\min\{|A|: A\subseteq V(Q),\ A\text{ covers }Q
+                             \text{ and meets }\cL\setminus I\}.
+\]
+We have $k\le g(\varnothing)$. A cover of $B$ meeting the
+arms of $I$ has cost at least $\tau_B+\lambda(I)$, where
+$\lambda(I)=\max(0,k-g(I))$.
+
+The following finite test uses just these necessary conditions.
+List all partitions by adjoining to the least unused point
+zero, one or two other unused points, excluding consecutive
+pairs. Modulo rotations and reflections there are twelve.
+For each $k$ in the stated interval list $I$ among parts of
+size at most two and $A$ among the subsets of $V(Q)$.
+Require every three points of $Q$ to occur in some $A$ meeting
+$Q$ and $\cL\setminus I$ with $|A|+\lambda(I)=k$. This is
+necessary since three points include a rim point. Next, for
+each edge of $Q$ or arm, omit that requirement and ask for
+every rim point outside it to occur in some $A$ avoiding the
+omitted edge with $|A|+\lambda(I)=k-1$, meeting the remaining
+requirements. The latter equality is necessary since adding
+one point repairs the omission. These are the loops in
+\code{eight}. Only the partition into singletons and the
+partition $024,135$ survive. The latter gives eight ordinary
+edges on eight points, impossible.
+
+Thus there are six separate arms. Remove $Q$ and its centres,
+and identify $0,2,4$ to $z$, marking two of the three arms at
+$z$. The ordinary family is admissible by peeling the remaining
+arm vertices. The cost drops by at most two. If $z$ is used
+take $0,2,4$ in its place, covering $Q$. If it is not used
+add the two old centres. The potential is at least three, since
+four points and six edges were saved and two marks added.
+
+Reduce by $j$ removals. The piece at $z$, if present, contributes
+at most two in excess after allowing the additional charge for
+a removed mark. Indeed if both marks remain and it has excess
+four, Lemma~\ref{lem:atom} would force just one mark. To apply
+that lemma choose for $c$ a point of one marked off-pair outside
+the ordinary off-pair at $z$, possible since the original arms
+have distinct off-pairs by linearity. Its pair with the other
+off-point occurs on no ordinary exterior edge. There is room
+for the expansion since the replacement is smaller than $N$.
+If a mark is removed the additional two in twice the potential
+pays for the difference.
+
+Any other piece with an unmerged arm has a leaf, hence contributes
+at most two in excess. Every scored block transfers back to $N$,
+since each arm vertex has at most one ordinary edge and can only
+be an end. The other pieces without any arm see just the removed
+links. Thus if $l$ pieces contain an unmerged arm separately from
+$z$, the count of Section~\ref{sec:sharp} gives
+\[
+             6+4j\le2+2l+2j+\max(0,j-1).
+\]
+It follows that $l\ge2$ and $j\le1$. Since there are only three
+unmerged arms, some piece contains just one such arm and no
+merged arm. If it has any $B$ edges, delete its sole arm's
+rim point $i$ in $N$. In $H_i$ those exterior edges can be
+joined to the rest only by the at most one removed link. This
+is impossible by connectivity and the absence of a separating
+point, since both sides contain edges. If the piece consists
+of the single arm, each exterior point on it had degree at
+least three and could not lose two more edges in at most one
+removal. This proves that $Q$ cannot occur.
+
+\section{Replacing the five-edge obstruction}\label{sec:merge}
+
+We are left with an $F$, written $h01,h23,h45,024,135$.
+Call $01,23,45$ the columns and $024,135$ the rows. Two
+rim points are opposite if they belong to different columns
+and different rows. These pairs form the cycle
+\[
+                             0,3,4,1,2,5,0 .
+\]
+We first suppose all seven points are essential, so
+Section~\ref{sec:rim} applies. Write $B$ for the exterior
+including all outside points, with the arms omitted. A separate
+arm is $iP_i$ for an exterior pair $P_i$. By linearity all
+these pairs are distinct. A double arm meets two rim points,
+necessarily opposite. A triple cannot meet three mutually
+opposite points.
+
+Every component of $B$ meets at least three different arms.
+For a component with an edge, otherwise delete a rim point of
+one incident arm. In the piece $H_i$ there would be at most
+one connecting edge to the remaining $F$, impossible. For an
+isolated point use its degree at least three in $N$. This
+argument applies also to a union of components. In particular
+after joining the exterior points in each separate arm pair
+there are at most two components, since distinct resulting
+components touch disjoint sets of arms.
+
+\subsection{The comparison}
+
+For the moment take six separate arms. Identify $0$ and $3$
+to $z$, delete $h$ and all five edges of $F$, and put in the
+ordinary triples
+\[
+                       V=z12,\qquad L_*=\ell45
+\]
+with a fresh leaf $\ell$. Keep all arms at the corresponding
+vertices. For a set of exterior choices let $C$ be the indices
+whose arm pairs are missed. The cost inside the new system is
+\[
+ d(C)=\max\{1,\mathbf 1_{C\cap\{0,3\}\ne\varnothing}
+                   +|C\cap\{1,2\}|\}+\max\{1,|C\cap\{4,5\}|\}.
+\]
+An $F$-cover containing $C$ has size at most $d(C)+1$.
+If $0$ or $3$ is needed take both, then the required points of
+$12$ and at least one of $45$, including all required points.
+Otherwise take the required points of $12$ and $45$, with at
+least one of each. If just one of $12$ is used, meet the missing
+column in the other row. This also follows by the $64$ checks
+in \code{seven}. Hence the potential is at least two, since
+one point and three edges are saved. The same comparison works
+for a double arm that is not collapsed. If it is missed outside,
+require one of its points whose image was used on the arm.
+With $z$ used we can always take both originals in the comparison
+by using the actual number of selected new points plus one.
+All these systems are smaller than $N$.
+
+If $P_0,P_3$ have a common point $w$, we can further replace
+$zP_0,zP_3$ by the pair $zw$. This imposes a stronger condition
+at the same edge cost. We refer to this as the pair replacement.
+
+\subsection{Disjoint off-pairs}\label{sec:disjoint}
+
+Suppose $P_0,P_3$ are disjoint and the replacement is admissible.
+Reduce to criticality. Let $j$ count old removals (including
+arms), and $a,b$ be the respective indicators that $V,L_*$
+are removed. There are at least $b$ isolates. Distinguish the
+pieces containing one of $z,1,2,4,5$. The other pieces have
+at most $\max(0,j-1)$ slots in $N$, since they see only the
+removed old links.
+
+No block uses $L_*$ as a base edge, since the two neighbours
+of its leaf have degree at most two. A block using $V$ must
+contain $z$ internally, since $1,2$ cannot be the two interior
+points of an end edge. Except for at most one block containing
+$z$ internally, every scored block in the chosen families
+transfers back to $N$. An end $z$ on an arm is simply replaced
+by $0$ or $3$. The other new vertices can only be ends in
+transferred blocks. At most $3j$ positions can affect their
+scores. Thus use the two-thirds count for them and
+\eqref{eq:thirds} on the other pieces.
+
+The piece at $z$ contributes at most four beyond the transferred
+scores, including the possible nontransferred block, since
+positive score implies excess at most two. If $V$ is dropped,
+$1,2$ are leaves or isolates, contributing at most two each in
+excess. The $L_*$ piece contributes at most two, or the pieces
+at $4,5$ at most four in total if $L_*$ is dropped. When
+vertices belong to the same piece count its excess just once.
+Consequently
+\begin{equation}\label{eq:disjoint}
+             4+4j+4a+8b\le6+4a+2b+2j+\max(0,j-1).
+\end{equation}
+Thus $b=0$, $j\le1$, and there are no isolates. At $j=1$
+equality is necessary. All three positions must pay for one
+intact block in a single piece. Hence this removal did not
+disconnect any pieces. With $V$ present the system before old
+removals is connected. Indeed the exterior components after
+joining the arm pairs each touch at least three arms and so
+reach $V$, while $L_*$ is attached as well. Without $V$
+there are at most two components. At equality with $V$ we
+would need separate pieces at $z$ and $L_*$, and without $V$
+at least three pieces, impossible. The same component count
+excludes $j=0,a=1$, since two pieces can then contribute at
+most six against eight required.
+
+At $a=b=j=0$ there is one piece with a leaf and value at least
+two, so its score is at least two. No block transfers with
+positive score since there are no further positions. Thus an
+intact block contains $z$ internally. Each of its two disjoint
+arms at $z$ needs at least one more interior point of degree
+at least three, as all arm terminals have degree at least
+three. Together with $z$ these give three such points, whereas
+six base edges use just sixteen interior incidences on seven
+points of degree at least two. This proves that every disjoint
+replacement must be inadmissible.
+
+\subsection{Overlapping off-pairs}\label{sec:overlaps}
+
+Suppose $w\in P_0\cap P_3$. The pair replacement is admissible
+by peeling $L_*$ and the vertices left with one ordinary edge.
+Use the same reduction, including a possible removal of $zw$
+in $j$. Compare with $H_0$ instead of $N$. The occurrence at
+$w$ replaces its occurrence on the $3$-arm in $H_0$ and the only
+other position is the second point of $P_3$. All blocks transfer
+since $z$ has only one ordinary edge, so $V$ cannot be a
+base edge. The other pieces have at most $j$ slots in $H_0$.
+
+The piece at $z$ contributes at most two in excess. This follows
+from the leaf rule if either $V$ or $zw$ is absent. With both
+present the exception of excess four is impossible by the
+pair-lengthening argument in Section~\ref{sec:leaf}. Indeed
+$z$ lies on just one other edge $V$ avoiding $w$, and there is
+room for a fresh leaf. Thus
+\begin{equation}\label{eq:overlap}
+        4+4j+4a+8b\le4+4a+2b+\tfrac23(1+3j)+j .
+\end{equation}
+It follows that $j=b=0$, with no isolates or transferred score.
+Dropping $V$ would leave $z$ a leaf on the pair, impossible
+since $w$ still has degree at least two. Now $V$ and $L_*$
+must be in separate pieces. Hence there is a partition of the
+exterior with no $B$ edge crossing, such that $P_1,P_2,w$
+are on the first side and $P_4,P_5$ on the second.
+
+Instead merge $1,4$, whose pairs are disjoint. The new triples
+are $z05$ and $\ell23$. Peel the latter and its arms. We check
+that this replacement is admissible. Without $z05$, a minimal
+gap violation using the new edges must use both $z$-arms.
+The gap of any ordinary $B$ family with the two pairs included
+in its point count is at least four, two on each side, which
+suffices. Also an $F$ or $Q$ using both $z$-arms without $z05$
+would connect the two pairs by $B$ edges, since deleting $z$
+from either configuration leaves it connected.
+
+With $z05$, a minimal gap violation must use both $0,5$ arms
+and at least one $z$-arm. With both $z$-arms the four units
+above suffice, since we add three vertices and five edges.
+With just one we need three, supplied by $w\in P_0$ on the
+first side and $P_5$ on the second. If $z05$ is a spoke of
+$F$ its centre must be $z$, forcing $P_5$ to take a point
+from each side. If it is a row, $P_0,P_5$ and one of the
+$z$-pairs must share a centre on the second side. The remaining
+row would be a $B$ edge containing $w$ and points on the second
+side. Finally in $Q$ the centre on $z05$ must be $z$, and
+the second centre must be common to $P_0,P_5$, on the second
+side. The $0$-arm then uses $w$ from the first side and the
+$5$-arm a terminal on the second side. The remaining matching
+edge at the second centre uses one point of $P_1$ and one of
+$P_4$, again impossible. This contradicts
+Section~\ref{sec:disjoint}. Thus opposite pairs always have
+disjoint supports in the separate-arm case.
+
+\section{Exterior rank and double arms}\label{sec:rank}
+
+For any exterior $B$ we use a generic representation. Take a
+basis indexed by its points over the field of rational functions
+over $\mathbb Q$ in one independent variable for each incidence
+of an ordinary edge of $B$. Quotient by the rows on these edges,
+where the coefficient at each incidence is its own variable.
+Use the same symbol for a point and its image. For a point set $X$
+the rank of its images is
+\begin{equation}\label{eq:rank}
+       \rho(X)=\min_J\{|V(J)\cup X|-|J|\},
+\end{equation}
+where $J$ ranges over ordinary edge families of $B$ including
+the empty one. Indeed the rank of a generic incidence matrix
+on any set of columns is its maximum matching size, by expanding
+minors with distinct monomials. All rows match by sparsity.
+If there are $m_0$ rows, projection off $X$ leaves row rank
+$m_0-\max_J(|J|-|V(J)\setminus X|)$ by Hall's theorem with
+deficiency. Subtracting the loss from $|X|$ gives the formula.
+
+In particular every pair spans a plane. Write $L_i=\langle
+P_i\rangle$ for the plane of a separate ordinary arm. The
+dimension of a sum of planes will also be called its rank.
+For any $d$ such arms the joint rank is at least $d-1$.
+Indeed count the ordinary family consisting of $F$, the $d$
+arms and any ordinary $J$ in $B$, using the gap-one bound in
+$N$. The total rank in the six-arm case is therefore at least
+five.
+
+\subsection{Several double arms}
+
+We continue with all points of $F$ essential. The double arms
+form a matching on the opposition cycle. For two or three
+double arms $\tau_N=\tau_B+4$. The lower bound follows because
+$F$ needs three points and equality with $\tau_B+3$ would
+make every arm redundant. For the upper bound the following
+three-point covers hit all but one arm.
+
+\begin{itemize}
+\item For double arms on $03,12$, the other two are on $4,5$.
+By the covers $025,134$ neither of these last two arms can be
+met outside in any minimum of $B$. In $N$ prescribe $0,1,2$
+using $H_0$. At least four points of $F$ are needed, so the
+exterior is at minimum cost. Now both $4,5$ are needed,
+impossible.
+\item For double arms on $03,25$ the other arms are on $1,4$.
+Both outside double-arm points are unavailable in $B$ by the
+covers $124,134$. Omit the arm at $1$, prescribing $4$ via
+$H_4$. A saving requires a three-point $F$-cover containing
+$4$ and meeting both $03,25$. There is none, since a choice
+of one point from each of $03,25$ must also meet columns
+$01,23$ and the odd row.
+\item For three double arms on $03,25,14$, the three exterior
+points are unavailable by $124,134,025$. They are distinct.
+If all coincide, the eight edges on eight points violate
+gap one. If exactly two coincide, delete a rim point of the
+third arm. The exterior then attaches to the remaining $F$
+at one separating point in the corresponding $H_i$. There
+are exterior edges by the degree bound on the other arm point.
+Here $P_B=-3$ by the cost comparison. Add a marked triple on
+the three contacts. It is essential and gives value three.
+After $j$ redundant removals the only positions to charge on
+restoration are those of these removals, and the pieces off
+the added triple have at most $\max(0,j-1)$ slots in $N$.
+Hence $6+4j\le4+2j+\max(0,j-1)$, impossible.
+\end{itemize}
+
+\subsection{One double arm}
+
+Write it $03w$, with separate arms on $P_1,P_2,P_4,P_5$.
+Use the following two identifications and their symmetric forms:
+\[
+\begin{array}{c|cc|c}
+\text{identified points}&V&L_*&\text{image of the double arm}\\\hline
+ 1,4 &z05&\ell23&03w\\
+ 0,5 &z14&\ell23&z3w
+\end{array}
+\]
+The cover comparison of Section~\ref{sec:merge} still holds.
+
+First exclude overlap of the two off-pairs at $z$. In either
+line use the pair replacement at a common contact. The ordinary
+part is admissible by peeling the leaf edge, then the remaining
+new edges. In the first line compare with $H_1$, and in the
+second with $H_0$, where the common contact has to be $w$.
+The only extra position is the other point of $P_4$ or $P_5$,
+respectively. The edge $L_*$ cannot be a base edge, nor can
+$V$ since $z$ has just one ordinary edge and its two neighbours
+there have degree at most two. The double arm in the first
+line persists. The pair-lengthening test still applies, since
+the common contact is exterior. Thus \eqref{eq:overlap} gives
+$j=b=0$ and no isolates. In the first line $V$ must remain
+since the common contact of the pair still has degree at least
+two. Then $V,L_*$ are together via $03w$, contrary to the
+need for two special pieces. In the second line $3,\ell$ would
+both be leaves of $L_*$ with the $2$-arm retained, impossible.
+By symmetry we have
+\[
+              P_1\cap P_4=P_2\cap P_5=\varnothing,\qquad
+              w\notin P_4\cup P_5 .
+\]
+
+Now use the second line with no overlap. If admissible,
+\eqref{eq:disjoint} applies, since all blocks except one
+possibly containing $z$ internally transfer, and $3$ cannot be
+interior since $L_*$ is not a base edge. Joining the exterior
+by the separate pairs gives one component, since each component
+touches at least three arms and there are only five. This
+connects everything even with $V$ dropped before old removals.
+Thus as in Section~\ref{sec:disjoint} an intact block must
+contain $z$ internally. It would require a further high point
+on its $5$-arm and $w$ internally on its double arm, again
+three interior points of degree at least three.
+
+The second line is therefore inadmissible. After peeling $L_*$,
+the $2$-arm and the double arm, any obstruction must use $V$
+and all three arms on $P_1,P_4,P_5$. It cannot be $Q$, since
+all three points of $V$ now have ordinary degree two. It cannot
+be $F$, since $V$ would have to be a row and $P_1,P_4$ are
+disjoint. Hence there is a gap violation. Counting three new
+points and four edges in \eqref{eq:rank} gives
+$\rho(P_1\cup P_4\cup P_5)\le2$. The symmetric merge of
+$3,4$ gives the same for $P_2,P_4,P_5$. Thus all four planes
+coincide, contradicting their joint rank at least three.
+This leaves only separate arms.
+
+\section{Finding four independent terminals}\label{sec:column}
+
+We isolate the argument needed for six separate arms. It will
+also be used when two obstructions share $T$. For this argument
+suppose the six arms are ordinary, every opposite pair has
+disjoint off-pairs, and every merger of opposite vertices as
+in Section~\ref{sec:merge} is inadmissible. We use only these
+facts, the gap-one bound, the degree bound four, admissibility
+of $B$, and the induction and counting estimates for smaller
+systems. In particular the argument does not need essentiality
+of every point of $F$.
+
+\subsection{What a failed merger implies}
+
+Consider $0,3$ and $V=z12$ as before. Peel the leaf edge and
+the arms at $4,5$. Ordinary linearity holds by the disjointness
+assumption. A minimal gap violation avoiding $V$ must use both
+$z$-arms. By \eqref{eq:rank} this says
+$\rho(P_0\cup P_3)=2$, equivalently $L_0=L_3$.
+If the violation uses $V$ it needs both $1,2$ arms and at
+least one $z$-arm. With both it implies that the four planes
+of columns $01,23$ have rank at most three. With just one
+it implies that three of those planes coincide. These counts
+follow by including the three new vertices and respectively
+five or four edges.
+
+An $F$ through $V$ must have centre $z$. Indeed if $V$ were
+a row the other arms at $1,2$ would have a common centre,
+contrary to $P_1\cap P_2=\varnothing$. With centre $z$, the
+pairs $P_1,P_2$ partition $P_0\cup P_3$ transversally, taking
+one point from each of $P_0,P_3$. A $Q$ through $V$ would
+likewise have centre $z$ and require a common point of
+$P_1,P_2$ for its other centre.
+
+It remains to describe copies of $F,Q$ avoiding $V$. They use
+both $z$-arms, with $z$ a rim point. On deleting $z$ the
+following two families $W$ of ordinary $B$ edges result,
+up to labels. The indicated terminal pairs are the two
+off-pairs, in either order. The letters in each line are
+distinct points:
+\begin{equation}\label{eq:W}
+\begin{array}{c|c|l}
+ &\text{terminal pairs}&\text{edges of }W\\\hline
+ F&cr,\ ab&cap,\ cbq,\ rpq\\
+ Q&hx,\ sy&sxa,\ hab,\ sbc,\ hcy .
+\end{array}
+\end{equation}
+For the first line take the spoke and row at $z$. For the
+second follow the matching cycle from one neighbour of $z$
+to the other. In either line the edges are connected, and two
+distinct edges each contain a terminal of each pair. Deleting
+any single edge leaves the other edges connected and misses
+at most one of the original points. Also $W$ cannot straddle
+a separation at one point. The first line is a cycle of
+three edges with distinct successive intersections. In the
+second use the order $sxa,hab,hcy,sbc$, with successive
+intersections $a,h,c,s$.
+
+\subsection{Intersection lines}
+
+Each line of \eqref{eq:W} gives a relation on the four terminals
+with all coefficients nonzero. For the first, solve the three
+rows as
+\[
+ p=\alpha c+\beta a,\quad q=\gamma c+\delta b,\quad
+ r=\lambda p+\mu q ,
+ \qquad r-(\lambda\alpha+\mu\gamma)c
+                  =\lambda\beta a+\mu\delta b .
+\]
+For the second write
+\[
+ a=\alpha s+\beta x,\quad b=\gamma a+\delta h,\quad
+ c=\epsilon b+\lambda s,\quad y=\mu c+\nu h .
+\]
+Then
+\[
+ y=(\mu\epsilon\gamma\alpha+\mu\lambda)s+
+          \mu\epsilon\gamma\beta x+(\mu\epsilon\delta+\nu)h .
+\]
+In either computation the displayed row parameters are
+algebraically independent, since we divide each row by one of
+its independent coefficients. If the planes are distinct, the
+joint rank is exactly three, any three terminals are independent,
+and the intersection is a line with both coordinates nonzero
+in either terminal pair. The whole of $W$ spans the same
+three-space. Its only points in either terminal plane are
+the two terminals of that pair. For the first line this follows
+by the formulas for $p,q$ in either plane. For the second,
+each of $a,b,c,y$ has nonzero $s$ coefficient in the basis
+$s,x,h$, and the reverse order gives the other assertion.
+
+In the coordinates of either terminal pair the ratio for the
+intersection line depends nontrivially on variables of
+\emph{every} edge of $W$, as seen in the two relations.
+Thus two successive rank-three witnesses on the opposition
+cycle give distinct directions in their common plane. Otherwise,
+by independence of variables, the two edge sets would have to
+be identical. But given a terminal pair of either displayed
+$W$ the opposite pair in it is unique. In the first line the
+two degree-one terminals $a,b$ determine $c$ and its opposite
+$r$, and conversely. In the second, given $hx$, the point $x$
+is recognized by degree one and $y$ is the other such point.
+The edge containing neither $h$ nor $x$ meets the $x$-edge in
+$s$. The same holds in reverse. The six off-pairs are distinct,
+so equality of directions is impossible.
+
+\subsection{Low ranks and transversal partitions}
+
+Write $A,B',C$ for columns $01,23,45$ and use concatenation
+for the sum of the corresponding planes. We know that any $d$
+planes span at least $d-1$ dimensions. In fact no four planes
+can be equal.
+
+Suppose three planes in two columns coincide, say
+$L_0=L_1=L_2$ by symmetry. The rank of $B'C$ is the total
+rank, at least five. Thus $2,5$ and $3,4$ must meet by $W$
+or equality, by the list of failures above. If $AC$ has
+rank at most three then $L_3$ is disjoint from the span of
+$AC$, impossible. Otherwise $0,5$ must give a rank-three
+$W$. A transversal partition of rank four would make column
+$A$ have rank three, and a further coincidence with $A$ would
+give four equal planes. For the same reason $2,5$ give a
+rank-three $W$. The two distinct intersection directions now
+span $L_5$ inside $L_0=L_2$, a contradiction. This eliminates
+the three-plane coincidence case.
+
+Suppose $AB'$ has rank at most three. Both $AC$ and $B'C$
+have rank at least four, by submodularity and the total
+rank. Neither can give a transversal partition. It would have
+rank four with a column of rank three in common with $AB'$,
+so the total rank would be at most four. Therefore each of
+$L_4,L_5$ is contained in the span of $AB'$, by equality or
+two distinct $W$ directions. This too is impossible.
+
+If there is a transversal partition on $AB'$, it has rank
+four. Name the pairs
+\[
+          P_0=ab,\qquad P_1=ac,\qquad P_2=bd,\qquad P_3=cd .
+\]
+A second transversal partition on a different pair of columns
+is necessary, or both remaining planes lie in the span of
+$AB'$ by the same argument. By symmetry it uses $AC$.
+The remaining pairs must have form $P_4=be,P_5=ce$. The
+five letters are distinct by rank.
+
+In this case replace $F$ and all its arms by the pair $bc$ and
+the marked triple $ade$ on $B$. Every cover of the two new
+edges hits an entire row of arms and at least one arm of the
+other row. The two remaining arms can be hit inside a cover
+of $F$ of size three, by completing their row points with a
+point of the other row in the missing column. Thus the new
+potential is at least five. The charge of seven points and
+eleven edges fell from $36$ to $7$, and the drop in cover
+number was at most three.
+
+Reduce by $j$ old removals and possibly remove one or both
+new constraints. Neither $b$ nor $c$ can be interior since each
+has three arms in $N$, leaving at most one ordinary edge in $B$.
+All blocks transfer to $N$. Each piece with a surviving new
+constraint contributes at most four in excess. The remainder
+has at most $j+5$ slots in $N$, and at most $\max(0,j-1)$
+if both constraints survive, since then no arm touches those
+pieces. There are at most $6+3j$ positions to count outside
+$b,c$, reduced to $3+3j$ if $ade$ survives. If a new constraint
+is removed, Section~\ref{sec:sharp} gives
+\[
+                16+4j\le4+(5+j)+4+2j ,
+\]
+impossible. If both survive, then
+\[
+                10+4j\le8+\max(0,j-1)+2+2j .
+\]
+This forces $j=0$ and two special pieces of excess four. But
+neither could have any score and no other piece is possible.
+This excludes transversal partitions.
+
+\subsection{A column of rank four}\label{sec:direction}
+
+Each adjacency on the opposition cycle now has coincident
+planes or a rank-three $W$. Let $t$ count coincidences.
+There are at most two, since a spanning path with three
+coincidences has rank at most four. In fact the rank is at
+most $6-t$. Contract the equalities and take the $6-t$
+intersection lines on the resulting cycle. At each uncontracted
+vertex they span the plane by distinctness. If the two incident
+lines agree at some contracted vertices we have lost at least
+as many distinct lines as the number of such vertices. Indeed
+these identifications occur along a proper subset of cycle
+adjacencies. Add one generator per such vertex. The rank
+bound follows, so $t\le1$.
+
+If $t=1$, the two intersection lines at the contracted vertex
+are distinct as well. By \eqref{eq:rank}, the four terminals
+of the two equal planes lie in a tight ordinary $B$ family.
+All its vertices lie in that plane. The change of coordinates
+between the two pairs is defined over the subfield of variables
+of this tight family alone. Indeed its rows alone give a quotient
+of dimension two on its vertices, with both pairs independent.
+Neither adjacent $W$ uses any edge of that family, since only
+two of its vertices are in the plane. If the lines agreed after
+this change of coordinates, dependence on the variables of every
+edge would force the two $W$ edge sets to be identical. An
+invertible change of coordinates over the indicated subfield
+cannot remove dependence of a direction on an independent
+variable. But the common $W$ would have to contain both
+different terminal pairs in the plane, impossible.
+
+Thus for $t=1$ the five directions on the contracted cycle
+are independent. Choose the column whose indices are not
+endpoints of the contracted edge. Its two planes are at
+distance two on the five-cycle, so have joint rank four.
+Neither pair shares a point with any other pair. Indeed a
+terminal uses both incident directions with nonzero coefficients,
+whereas any other plane has at most one of the two.
+
+For $t=0$ the six directions span dimension at least five.
+The planes are generated by their two incident directions, and
+both coordinates of either terminal in this basis are nonzero.
+At least one column has rank four. Otherwise a single nonzero
+relation would have to be supported on the four incident
+directions of each of the three columns, whose intersection is
+empty. A shared terminal would give a relation supported
+exactly on the four directions of two nonadjacent cycle
+vertices, since adjacent pairs are disjoint. Those four cycle
+edges can be partitioned into two pairs of successive edges
+in only one way. Cut the cycle at an omitted edge and match
+successive edges along each remaining path. Hence only one
+pair of vertices can share a terminal. If they constitute a
+column, both other columns have rank four. Otherwise all
+columns have rank four and one avoids both vertices.
+
+We may thus relabel so that the column $45$ has rank four,
+neither $P_4$ nor $P_5$ shares a terminal with any other
+pair, and each adjacency involving $4$ or $5$ has a rank-three
+$W$. Of $03,12$ we can arrange that $12$ also has such a $W$.
+In particular $B$ is connected. Each $W$ joins its terminal
+pairs, an equality has a connected tight family on both pairs,
+and every component touches an arm.
+
+\section{Eliminating the six separate arms}\label{sec:compress}
+
+Keep the assumption that all vertices of the original $F$ are
+essential. Set $U=P_4\cup P_5$ in the labelling obtained in
+Section~\ref{sec:direction}, reusing the letter $U$ locally.
+These four points have rank four and no other arm uses them.
+There are rank-three witnesses \eqref{eq:W} on the adjacencies
+$12,14,34,05,25$.
+
+Let $G$ now consist of $B$, the three new points $z,1,2$ and
+\[
+                  V=z12,\quad zP_0,\quad zP_3,\quad
+                  1P_1,\quad 2P_2 ,
+\]
+with one $z$-arm marked, say $zP_0$. Either marking is admissible.
+Without $V$ all ordinary arms peel. A circuit using $V$ would
+need all three ordinary arms with terminal rank at most two,
+whereas $P_1,P_2$ have joint rank three. An $F$ through $V$
+would need a common centre of these arms, impossible by
+disjointness of $P_1,P_2$. There is no ordinary centre on $V$
+for a $Q$.
+
+By the comparison of Section~\ref{sec:merge},
+$\tau_G\ge\tau_N-3$, and a cover of $G$ using a point of $U$
+gives a cover of $N$ at just two more points. Indeed we may
+supply the missing $L_*$ and arms at $4,5$ with two points,
+or just one in the second case, before undoing the merger.
+We have $P_G\ge-5$, with $P_G\ge4$ if $\tau_G>\tau_N-3$.
+
+\subsection{Counting for three related reductions}\label{sec:compresscount}
+
+For $G$ and two modifications below, reduce to criticality by
+$j$ old removals (arms or $B$ edges) and possibly removal of
+$V$, recorded by $a\in\{0,1\}$. Any further constraint added
+in the modifications will be essential. Distinguish pieces
+at $z,1,2$ and at the further constraint, if present. Compare
+with $H_4$, or symmetrically $H_5$. For other pieces use slots
+and \eqref{eq:thirds}. All blocks except those using $V$ or a
+new ordinary constraint as base edges transfer. Indeed without
+$V$ the three new points have at most one ordinary edge each,
+so may only be ends and the end $z$ can be replaced by $0$
+or $3$ as appropriate. The occurrences of a retained marked
+arm replace the corresponding old arm positions. We allow
+$3j$ positions for the old deletions and use the two-thirds
+count. We now bound excesses in the distinguished pieces
+at $z,1,2$, including any nontransferred score from $V$
+but leaving aside a possible new ordinary constraint.
+
+If $V$ remains, the piece there contributes at most two,
+net of any surcharge for removing a mark. A block using $V$
+must contain $z$ internally, since $1,2$ have degree at most
+two. With the mark present this is at best a defective block,
+which cannot occur at excess two. An exception of excess four
+when both $z$-arms remain is impossible by
+Lemma~\ref{lem:markedtest} applied to $z$ with edge $V$.
+Indeed $1,2$ have degree two unless a leaf itself excludes
+the exception, and unmarking the $z$-arm preserves linearity.
+The additional constraints used below are on $U$, disjoint
+from the $z$-arm pairs. If a $z$-arm is removed choose the
+mark on a removed arm. Both choices are admissible in all
+three systems and the reduction depends only on the cover
+problem. The possible four units instead of two, including
+a block using $V$, are then paid for by the additional two
+in twice the potential on removing that mark.
+
+If $V$ is removed, $1,2$ are leaves or isolates. This gives
+the crude total eight for pieces at $z,1,2$, allowing four
+at $z$. For $G$ itself there are just two further positions
+on the $5$-arm in $H_4$. Thus at most $j$ slots occur off
+the distinguished pieces. If $P_G\ge4$ this yields
+\[
+                  8+4j+4a\le2+6a+\tfrac23(2+3j)+j,
+\]
+impossible. We have proved
+\begin{equation}\label{eq:G}
+ \tau_G=\tau_N-3,\qquad P_G=-5,\qquad
+ \text{every point of }U\text{ is unavailable in }G .
+\end{equation}
+
+For the next two reductions we sharpen the total at $z,1,2$
+to $2+4a$ net of unused positions. Only $a=1$ with excess
+four at $z$ needs attention. The piece there must contain both
+$z$-arms, since otherwise $z$ would be a leaf. By
+Lemma~\ref{lem:atom} it has just seven points with degrees
+$3,2,2,2,2,2,2$ and has score zero. The mark can be expanded
+with $z$ as the repeated point, by disjointness of $P_0,P_3$.
+There is room since $G$ has four fewer points and six fewer
+edges than $N$, and the modifications add at most one edge.
+The four terminals of $P_0,P_3$ in that piece had degree at
+least three in $N$ and are disjoint from $U$. Hence at least
+three incidences there are missing. These are counted among
+the $3j$ positions or at the one point $w$ of a shortened
+edge in the first modification. Since the piece has zero score,
+we can subtract two units from the two-thirds count. This pays
+for the two additional units at $z$.
+
+\subsection{No ordinary exterior edge meets $U$ twice}
+
+Suppose $xyw$ is an ordinary edge of $B$ meeting $U$ twice.
+By linearity we may write $P_4=xx'$, $P_5=yy'$, and $w$ is
+outside $U$. Shorten $xyw$ to the pair $xy$ in $G$. By
+\eqref{eq:G} the cost rises by one, so the value is two and
+$xy$ is essential. Its piece has excess at most two by the
+pair-lengthening test of Section~\ref{sec:leaf}, since $xyw$
+was the unique ordinary edge through $xy$.
+
+Let $b=1$ if the $xy$ piece is separate from all of $z,1,2$
+and zero otherwise. Let $c$ be the number of slots away from
+all distinguished pieces, and $r$ the number of isolates.
+The only links in $H_4$ there besides the $j$ removals are
+$xyw$ and the $5$-arm, through $w$ and $y'$ respectively.
+We have $c\le j+1$ with equality requiring both $w,y'$ away
+and all $j$ removals touching pieces away.
+
+There are at most $3+3j$ positions to charge, counting $w$
+and both points of $P_5$. The pair incidences at $x,y$ replace
+those on $xyw$. In the two-thirds count equality is impossible.
+The additional occurrence of $y$ cannot hit an intact block
+because $y$ is on a pair, and a defective block requires two
+positions for a unit. This occurrence is also distinct from
+the possible three unused positions at $z$ above. Hence after
+rounding the integral estimate, and allowing for the payment
+at $z$, we get
+\begin{equation}\label{eq:xy}
+          4+4a+4j+4r\le2+4a+2b+1+2j+c,\qquad c\le j+1 .
+\end{equation}
+Thus there are no isolates and $j\le2b$.
+
+At each of $4,5$ at least one of the two adjacent $W$ witnesses
+avoids $xyw$. If both witnesses at $4$ used it, both their
+three-spaces would equal $\langle P_4,y\rangle$, since $U$
+has rank four. Thus $L_1,L_3,L_4$ lie there. Adding $y'$
+gives dimension at most four. Now $L_0,L_2$ lie in that space
+as well, by equality or their two distinct $W$ directions,
+contradicting total rank five or more. The same argument works
+at $5$.
+
+If $j=0$, even without $V$ the witnesses avoiding $xyw$ connect
+the whole pairs at $4,5$ to surviving arms. The pair $xy$
+connects the two groups. Each of the other adjacent witnesses
+at $4,5$ still has an edge meeting a terminal on each side,
+since only $xyw$ is missing. Thus all the special points and
+$y'$ are connected. Now $b=0$ and \eqref{eq:xy} requires
+$c=1$, impossible since $y'$ is in the special piece.
+
+If $j=1$, we need $b=1$. If the removal is an arm, one of
+the two witnesses chosen to avoid $xyw$ at $4,5$ still reaches
+a surviving arm, since their sets of neighbouring arm indices
+are disjoint. If the removal is a $B$ edge, it must separate
+$x$ and $y$ each from a surviving arm in its chosen witness.
+Deleting one edge from a $W$ leaves all but at most one point
+connected. Thus the removed edge would have to contain both
+$x$ and $y$, contrary to linearity.
+
+If $j=2$ we have $b=1,c=3$, so $w,y'$ are away. Using $H_5$
+instead gives the same inequality with $x'$ replacing $y'$,
+so $x'$ is away as well. Thus all of $U,w$ lie outside the
+pieces of $z,1,2$. Any surviving arm at $0,1,2,3$ is joined
+to $4$ or $5$ by a $W$ with two distinct edges each meeting
+both terminal pairs. Neither can be $xyw$ since even $w$ is
+away from that surviving arm. Both must have been removed.
+As at least one arm survives, both removals are $B$ edges and
+all four arms survive. Applying the observation at $0,3$,
+each of these same two removed triples must meet $P_0,P_5$
+and $P_3,P_4$. These four sets are disjoint, impossible.
+This proves the asserted exclusion.
+
+\subsection{An admissible triple on $U$}
+
+Every triple $X$ on $U$ can be added as an ordinary edge of
+$G$ without violating linearity. Nor can it violate the gap
+condition in $B$, since $\rho(X)=3$. For a violation involving
+$V$ we need to check
+\[
+                     \rho(P_1\cup P_2\cup P_3\cup X)\ge4
+\]
+when the $0$-arm is marked, and similarly with $P_0$ in place
+of $P_3$. Indeed a minimal violation using $V$ requires all
+three ordinary arms. We then add three points and five edges
+including $X$. The five planes other than the marked arm's
+plane have rank at least four. Omitting one terminal of $U$
+does not lower that rank. Either terminal of $P_4$ is generated
+by the other and $L_1$, by the nonzero coefficients in their
+$W$ relation, and similarly for $P_5$ using $L_2$. This proves
+the gap assertion. As before no $F,Q$ uses $V$, and without
+$V$ the arms peel.
+
+Suppose every $X$ completes an $F$ or $Q$ in $B$. For each
+$X$ choose its four or five old edges as a witness. The number
+of their points outside $U$ equals their number of edges,
+since $\rho(U)=4$ in \eqref{eq:rank} and the three points
+of $X$ already occur. In particular no fourth point of $U$
+occurs. Every proper nonempty subfamily of a witness has
+strictly more outside points than edges, by adjoining $X$
+and using gap at least three in a proper subfamily of $F,Q$.
+Two witnesses for different $X$ have disjoint outside points
+and no edge in common. Indeed by rank four their union needs
+at least as many outside points as edges, so the number of
+common outside points is at most the number of common edges.
+A nonempty common edge family would be proper in at least
+one witness and violate this inequality.
+
+Each point of $U$ is required in three witnesses and has
+degree at most three in $B$, since it lies on an arm in $N$.
+Consequently it is used exactly once in each of its witnesses
+and every $B$ edge at it is accounted for. This leaves only
+the form with $X$ a row of $F$. In each witness three spokes
+go from a common centre to the three points of $X$, with the
+three other endpoints forming one row. An omitted spoke in
+$F$ or any omitted edge of $Q$ would instead use a terminal
+twice.
+
+Consider the $W$ on $4,1$. For the first line of \eqref{eq:W}
+with $P_4=cr$, the two edges at $c$ belong to distinct spoke
+witnesses. Their other points $p,q$ cannot occur together
+on an edge at $r$, since that edge must itself be in a witness
+disjoint outside $U$ from any different witness. If $P_4=ab$,
+their common neighbour $c$ puts both spokes in the same
+witness with centre $c$. Its other row contains $p,q$ and
+thus is $rpq$ by linearity. Now $c,r$ must be on a common
+spoke, impossible since $cr$ is the other arm pair.
+In the second line take $P_4=hx$ by symmetry. The edges at
+$h,x$ through $a$ must be in one witness with centre $a$.
+The remaining row uses $s,b$, so is $sbc$. But then $c$
+is a point of this witness outside $U$ and $hcy$ must be
+in a different witness using $h$, again impossible. Thus
+some $X$ is admissible, for either choice of the marked arm.
+
+\subsection{Inserting the triple}
+
+Add this ordinary $X$ to $G$. It is essential and the value
+is two by \eqref{eq:G}. Use the notation of
+Section~\ref{sec:compresscount}, with $b$ now indicating that
+the piece of $X$ is separate from all of $z,1,2$. Compare
+with $H_i$ for the index $i$ whose pair contains the point of
+$U$ omitted from $X$. The remaining arm has both occurrences
+already counted by $X$, so only $3j$ positions and at most
+$\max(0,j-1)$ slots away are possible. A block using $X$
+as a base edge need not transfer. At most one such block is
+in the maximizing families, contributing at most two. If it
+is in a separate piece, the total there including excess is
+at most four, also if no block uses $X$. Hence
+\[
+       4+4a+4j+4r\le 2+4a+2+2b+2j+\max(0,j-1).
+\]
+There are no isolates and $j\le1$. At $j=1$ necessarily
+$b=1$. But the full pair in $X$ is joined by two $W$ witnesses
+to two different remaining arms. If an arm is removed the
+other survives, while a single $B$ removal leaves an edge
+between terminals in either witness. Thus $j=0$.
+
+Since $B$ is connected all vertices are in one piece even
+if $V$ is removed. Dropping $V$ would give a piece with leaves
+needing at least eight units in twice the potential, while its
+excess and any score on $X$ give at most four. Thus $V$ stays.
+By Lemma~\ref{lem:markedtest} at $z$ we cannot have the
+zero-score exception. The piece has value two and at least
+two units of score, all from $V$ or $X$. At most one block
+uses each new edge, and a block using $V$ is defective since
+it contains $z$ internally. There must be an intact block
+using $X$. Indeed a total score of two means excess two and
+no defective block, and a greater score forces the assertion
+as well.
+
+Each point of $X$ has degree at least three, since its original
+arm is replaced by $X$. Hence in the intact block $X$ has
+to be an end edge with two interior points of degree at least
+three, necessarily $134$ of type 1 in \eqref{eq:block}.
+Here we use block labels independently of the rim labels.
+The other end edge $235$ cannot be a new arm, since it
+contains point $3$ of $X$, on no retained arm. It is not
+$V$ either. The four internal base edges are also old $B$
+edges, since without $V$ none of the three new vertices can
+be internal. In $B$ these five edges meet the rest only
+through the other end, point $2$ in block labels, by intactness.
+
+A $W$ involving the arm pair of either high interior point
+of $X$ must therefore lie wholly on those five edges. Indeed
+it uses that point and cannot straddle a one-point separation
+by \eqref{eq:W}. The opposite terminal pair of this $W$ must
+then also be on the five edges. Neither terminal can be
+interior since each has an arm in the replacement and the
+block uses no arm. There is only one available end. This
+contradiction excludes the six separate arms, and finishes
+the case in which every vertex of an $F$ is essential.
+
+\section{Two obstructions sharing just the distinguished edge}\label{sec:shared}
+
+The remaining possibility in Section~\ref{sec:overlap} is an
+$F$ with row $T$ and a second obstruction meeting it exactly
+in $T$ and its points. If two copies of $F$ occur we take
+those two. Write the first as
+\[
+           T=u_1u_2u_3,\qquad p_1p_2p_3,\qquad
+           hu_i p_i\quad(1\le i\le3).
+\]
+The $u_i$ are essential, cubic and on exactly one further edge
+$u_i Q_i$, ordinary by Lemma~\ref{lem:degrees}. Each $Q_i$ is
+an exterior pair. If the second obstruction is $F$ we have
+$Q_i=sq_i$ with the further triple $q_1q_2q_3$. If it is a
+circuit $C$, all the $Q_i$ lie in one tight ordinary family
+$C_0$ outside $F$. Indeed removing the three $u_i$ and their
+four incident edges from $C$ leaves gap two counting all
+surviving points. There are at least three points since the
+three pairs are distinct, so some edge remains. Sparsity leaves
+no isolates and gives connectivity.
+
+For each $i$ the deletion $H_i=N-u_i$ is a single piece of
+value two as in Section~\ref{sec:leaf}. It has zero score and
+is \pc. In \eqref{eq:wide} the six-hit alternatives again give
+copies of $F$ meeting in more than $T$. The three-hit alternative
+would give a triple meeting all three off-pairs at $u_i$.
+This triple must use a second member of $T$, but neither of
+that member's two edges other than $T$ meets both $hp_i$ and
+$Q_i$. The fourteen-point exception is impossible as in
+Section~\ref{sec:rim}, so $H_i$ has no block with at most two
+extra incidences. All $p_i$ and all points of the $Q_i$ have
+degree at least three in $N$.
+
+\subsection{Degree four on the first copy}\label{sec:four}
+
+We show that $h$ and each $p_i$ are cubic. If one has degree
+four delete it in $M$, with $T$ marked. Use the notation of
+\eqref{eq:degree}. By \eqref{eq:d} we have $j\le2$, no isolates
+or removed pairs, and no removed mark except possibly at $j=0$.
+In particular $T$ remains. Write $S$ for its piece. The total
+value of the pieces is $3+2j+f$.
+
+In a piece of this reduction write $i$ for its position count,
+$c$ for its one or two slots as in \eqref{eq:thirds}, and $r,s'$
+for the numbers of intact and defective blocks of a maximizing
+family. The nonnegative slack is
+\[
+       \delta=c+2i/3-2P
+              =c-e+2(i-3r-2s')/3+s'/3 .
+\]
+The sum of the slacks plus the number of unused slots out of
+$3+j$ is at most $7/3-j-2f$ by \eqref{eq:degree}.
+If $e_S=4$, then $S$ is a copy of $F$ with $T$ marked.
+Indeed Lemma~\ref{lem:atom} applies since unmarking $T$ is
+linear, and the deletion made the system smaller than $N$.
+The only mark in $S$ is then $T$, and all its triples are
+linear.
+
+\paragraph{The centre $h$.}
+Write $hE$ for its fourth edge. In $S$ the three positions
+at $u_1,u_2,u_3$ are outside every scored interior, since
+after deletion each has at most one ordinary edge. Thus unless
+$S$ is exceptional its slack is at least one, and slack at
+most $4/3$ requires $c_S=1,e_S=2,i_S=3+3r_S$.
+This follows by substituting $i_S\ge3r_S+2s'_S+3$ above
+and using part 3 for excess two. When $j\ge1$ in this
+nonexceptional case, the slack budget implies saturation.
+An intact block contact would then contradict reservation of
+its link as in Section~\ref{sec:degree}, so $i_S=3$.
+
+We first exclude $i_S=3$ in all cases. If the only contacts
+of $S$ are those three positions, it is separate even before
+the $j$ reductions of $M-h$. Call the rest of that deletion
+$D'$. Any two $u_a,u_b$ can be prescribed in $S$, since a
+minimum of $N$ containing $h,u_a,u_b$ exists by pair compatibility
+in $H_a$. Drop $h$ to obtain a minimum of $M-h$. Moreover
+some minimum of $D'$ hits $E$. Omit a spoke at $h$ in $N$.
+A saving avoids $h$ and therefore meets $E$. Its cost equals
+the sum of the separate minima of $S,D'$. The minimum in
+$D'$ includes some $p_i$ since the $p$-row is present.
+Prescribing the other two $u$'s in $S$ now covers $N$ without
+$h$ at a saving.
+
+For $j\ge1$ we are left with exceptional $S$ and $i_S\ge4$.
+Its slack is $2i_S/3-2$, so $j=1$ and $i_S=4$ or $5$.
+The rest has total value three, at most two slots and six
+or seven positions. It is one piece of value three. Indeed
+two one-slot pieces would need at least seven positions,
+and at seven a saturated one-slot piece of value two with
+five positions is impossible by Section~\ref{sec:degree}.
+The larger piece has two intact blocks with at least three
+positions each. The exceptional $S$ is the other $F$, disjoint
+from the $p$-row, so all three $p$ positions occur in the
+larger piece. Each of the other two links, $E$ and the
+removed triple, touches the larger piece. Otherwise its
+off-points in $S$ would have to be among $s,q_1,q_2,q_3$,
+since the $u_i$ are saturated in degree. Every two of these
+four points are adjacent in $S$ and both removed edges are
+ordinary. This contradicts linearity. Assign two distinct
+$u$ contacts to $S$, leaving three links to the larger piece.
+Each intact block retains at least one position, and they
+have at least four in total. Match them to two different
+links, prescribing any contact of the third with these two,
+a contradiction.
+
+For $j=0$ all the $p$'s belong to one piece. No other piece
+besides this and $S$ can occur since it would see only the
+fourth link. If the $p$'s are in $S$ then $S$ needs value
+at least three with only five positions outside the three
+$u$'s. Even two intact blocks need six, impossible.
+Otherwise call the $p$ piece $Y$. If it meets $E$, take a
+minimum of $Y$ through that contact. This includes some $p$,
+and two $u$'s can be prescribed in $S$ as above, impossible.
+If $E$ lies wholly in $S$, then $Y$ has just three positions.
+At value two it has two slots by \eqref{eq:thirds}, hence
+can prescribe any two $p$ contacts. This suffices by taking
+a minimum of $S$ through a point of $E$, which also uses
+some $u$. The value of $Y$ cannot exceed two. At value at
+most one, $S$ needs value at least two on only two positions
+outside the three $u$'s. This requires the exceptional other
+$F$. Also $hE$ is ordinary since the total value is then at
+most three. But there is no place in $S$ for the two points
+of $E$, as already observed. Thus $h$ is cubic.
+
+\paragraph{A point $p_i$.}
+Suppose $p_i$ has degree four and let the other indices be
+$b,c$. After deletion at least one of $hu_bp_b,hu_cp_c$
+remains as $h$ cannot be isolated. Thus $h$ is in $S$.
+In particular $S$ cannot be the exceptional marked $F$,
+since that would give another copy meeting the first in
+more than $T$.
+
+At least four exterior positions in $S$ cannot belong to
+intact interiors, including the position $u_i$ which cannot
+be in any scored interior. If both remaining spokes survive,
+use $u_i,h,p_b,p_c$. The points $u_b,u_c$ are not in intact
+interiors because of the mark. If $h$ were in one, both
+remaining spokes would have to be end edges with $h$ common
+to them. But the common interior point of the two end edges
+in \eqref{eq:block} has degree at least three. Neither $p_b$
+nor $p_c$ could then occur in an intact interior, since a
+base edge needs two interior points. If one spoke is removed,
+$h$ is a leaf, and we count $u_i$, the two positions at $h$
+and the remaining $p$ position.
+
+Consequently $i_S\ge3r_S+4$ and $i_S\ge3r_S+2s'_S+1$.
+They give $\delta_S\ge5/3$. At excess two all maximizing
+blocks are intact. At excess one $s'_S$ is odd, and we use
+the first bound if $s'_S=1$, the second if $s'_S\ge3$.
+At nonpositive excess the second suffices. This excludes
+any further removal or deleted mark. A single piece would
+need value three with eight positions. At excess two it
+would need two intact blocks, impossible. At excess at most
+one the required score of at least five needs at least eight
+positions even before adding the one at $u_i$.
+
+For multiple pieces the two private off-pairs $hu_i,p_bp_c$
+in $S$ leave at most one slot away by strict matching, hence
+one other piece with at most four positions. That piece has
+value at most one. Now $S$ needs value two with at most six
+positions, impossible. One intact block already requires seven,
+and three defective blocks also require seven. This proves
+the degree claim. When the second obstruction is another
+$F$, the same proof applies on that side as well.
+
+\subsection{Merging across the rows}
+
+Each $p_i$ now has one extra arm, at first possibly a pair
+or a mark. A nonordinary arm could meet two $p$'s. An ordinary
+one has the form $p_iP_i$ on an exterior pair, by linearity
+and the already specified degrees. Let $B$ be the exterior
+remaining after deleting the first $F$ and its arms.
+In the circuit case $B$ contains the connected family $C_0$
+on the $Q_i$. In the two-$F$ case the arms on the $Q_i$
+connect through $s$, and their other terminals are on the
+$q$-row.
+
+For $i\ne j$ consider identifying $u_i,p_j$ to $z$, writing
+$k$ for the remaining index. Use
+\[
+                   V=zp_i u_j,\qquad L_*=\ell p_k u_k
+\]
+as in Section~\ref{sec:merge}. The cover comparison still holds
+for an arm meeting two $p$ points, using one of its selected
+points as its requirement if necessary. No such arm is
+collapsed, since the arms through the $u$ points are fixed.
+All four surviving rim points other than $z$ now have degree
+at most two.
+
+If the ordinary $P_j$ overlaps $Q_i$, use the pair replacement.
+Its ordinary part is admissible by peeling. The argument of
+Section~\ref{sec:overlaps} uses just $H_i=N-u_i$, available
+here, with the one extra position on $P_j$. The common
+terminal has degree at least three in $N$. Thus $V,L_*$
+would have to survive in separate pieces without further
+removals. But the arms on $Q_j,Q_k$ are joined as above.
+This proves that opposite off-pairs of ordinary arms are
+disjoint.
+
+Now assume either disjoint ordinary arms at the merge or a
+nonordinary arm at $p_j$. If the ordinary part is admissible,
+the count \eqref{eq:disjoint} again applies. All blocks other
+than a possible one containing $z$ internally transfer. For
+the component count with $V$ present, all the arm vertices
+are joined through the $Q$ arms, $V,L_*$. Every component of
+$B$ touches an arm. Without $V$ only $p_i$ among these vertices
+could be in another component, so there are at most two. This
+remains true if one arm meets two $p$ points.
+
+It follows as in Section~\ref{sec:disjoint} that the resulting
+piece would have an intact block containing $z$ internally.
+A nonordinary arm at $p_j$ makes this impossible at once.
+For two $F$'s and ordinary arms, the two disjoint off-pairs
+at $z$ have all their terminals of degree at least three.
+Indeed we proved the degree claims on both copies and applied
+the deletion at $u_i$ to both sides. As before this gives
+three high interior points, impossible.
+
+In the circuit case an intact block at $z$ needs an interior
+point in $Q_i$, hence in the tight ordinary family $C_0$.
+This is impossible too. A tight ordinary family meeting the
+interior of an intact block cannot contain any non-base edge.
+Indeed its base edges use strictly more interior points than
+edges, by \eqref{eq:block}. Removing them loses all these
+points, leaving a nonempty family of gap at most one if any
+non-base edge was present. And a tight family consisting of
+base edges alone is a single triple. The family $C_0$ contains
+the endpoints of three distinct pairs $Q_i$ none of which
+is contained in a $C_0$ edge by ordinary linearity. Thus it
+is not a single triple. We conclude in all cases that every
+merger under consideration must fail admissibility.
+
+\subsection{The last rank contradictions}
+
+First suppose the second obstruction is the circuit. In
+\eqref{eq:rank} for $B$ the three $Q_i$ span a common plane
+$H$ since $C_0$ is tight. For any set $J$ of indices of
+ordinary $p$ arms,
+\begin{equation}\label{eq:last}
+                 \dim\left(H+\sum_{j\in J}\langle P_j\rangle\right)
+                            \ge 2+|J| .
+\end{equation}
+Indeed count the first $F$, the three $u$ arms, these $p$
+arms and any ordinary $B$ family using gap at least one.
+A nonordinary arm at $p_j$ would allow an admissible merger
+with $u_i$ for $i\ne j$. After peeling $L_*$ and the arms at
+its points, an obstruction could only use $V$ with all three
+ordinary arms on it. If the $p_i$ arm is ordinary its pair
+is disjoint from $Q_j$, excluding the common centre needed
+for an $F$. The points of $V$ have ordinary degree at most
+two, excluding a $Q$, and \eqref{eq:last} excludes a gap
+violation. If the $p_i$ arm is nonordinary the remaining
+ordinary edges peel directly.
+
+Hence all arms are ordinary. Equation~\eqref{eq:last} excludes
+all the gap violations listed in Section~\ref{sec:column}.
+It also excludes a transversal partition. Such a partition
+would make $Q_j$ take one point of $P_j$ and one of $Q_i$,
+with $P_i$ taking the other two points. Thus the four pairs
+would span at most three dimensions, whereas \eqref{eq:last}
+requires four. So every opposition supplies a rank-three $W$.
+For fixed $P_j$ its two directions from the adjacent $Q$
+pairs are distinct by the calculation after \eqref{eq:W}.
+Both lie in $H$, so $\langle P_j\rangle\subseteq H$,
+contrary to \eqref{eq:last}.
+
+Finally suppose there are two $F$'s. Here the three pairs
+$Q_i=sq_i$ share $s$. Any two span dimension three since
+$s$ is isolated in $B$ by the degree conclusion at the
+second centre, and the two distinct $q$ points are independent.
+Again a nonordinary $p_j$ arm gives an admissible merger. The
+only possible obstruction would need $V$ with the three other
+ordinary arms. Two of the pairs are $Q_i,Q_j$, excluding
+rank two, and $P_i$ if ordinary cannot meet $Q_j$, excluding
+a common centre. Thus all six arms are ordinary, and
+Section~\ref{sec:column} applies. It gives a column with
+neither terminal pair sharing a terminal with any other arm.
+But every column contains one of the $Q_i$ through $s$.
+This is the final contradiction.
+
+We have excluded every first failure of Proposition~\ref{prop:main},
+completing its induction. The deduction in Section~\ref{sec:budget}
+therefore proves Theorem~\ref{th:hyp}.
+
+\section{Sharpness}\label{sec:upper}
+
+We include a verification of the construction of the anonymous
+contributor in \cite{Upper}, following the level and transfer
+argument there with a convenient bound for the finite test.
+Set
+\[
+ \begin{split}
+ O&=\{0,49,75,83,98,101,117,119,121,159,269\},\\
+ \phi(x)&=101+\frac{18x}{269},\qquad
+ A_K=\bigcup_{j=0}^{K}\phi^j(O) .
+ \end{split}
+\]
+The endpoints $0,269$ map to $101,119$. Use representations
+$\phi^j(x)$ with $x\in O$ for $j=0$ and $x\in O\setminus
+\{0,269\}$ for $j>0$. They are unique since
+\[
+             251\phi^j(x)-27169
+              = (18/269)^j (251x-27169).
+\]
+For distinct levels, clearing denominators and reducing modulo
+$269$ at the deeper level gives a contradiction, since
+$27169=101\cdot269$ and $18,251$ are coprime to $269$.
+Hence $|A_K|=11+9K$. Neighbouring copies share precisely the
+two indicated points, and non-neighbours are disjoint.
+
+For a nontrivial equality of two pair sums take its four signed
+terms with multiplicity. Opposite terms at the same point would
+make the equality trivial. Apply the displayed identity and shift
+all levels down by the least level, so the least is zero.
+If there is more than one level, reduction modulo $269$
+requires at least two terms at the greatest level. There are
+therefore at most three levels. Any one or two signed terms
+$251x-27169$ at one level have nonzero sum, since no cancellation
+is possible and $2\cdot27169/251$ is not an integer.
+
+The absolute value of the level-zero contribution is at least
+one. Each unscaled term has absolute value below $50000$.
+Writing $j$ for the next level, we get
+$1\le200000(18/269)^j<200000\cdot10^{-j}$, so $j\le5$.
+If there is a third level $k$, the combined contribution of
+the first two levels is nonzero, since it balances two terms
+at the last level. It has denominator dividing $269^j$.
+Thus
+\[
+              269^{-5}\le200000(18/269)^k<200000\cdot10^{-k},
+\]
+which implies $k<18$. It suffices to check $A_{18}$ for all
+nontrivial sum equalities. The check \code{upper} groups its
+unordered pairs with repetition by the sum of the integer
+coordinates $(251x-27169)18^j269^{18-j}$. The equalities are
+exactly the $19\cdot9$ progressions within the individual
+copies, with no four-distinct-point equality. Shifting levels
+back proves the same description at every depth.
+
+The nine progression triples on $O$ are linear, and none
+contains both endpoints $0,269$. Thus across successive copies
+no two triples meet twice either. It follows that each $A_K$
+is a $(4,5)$-set. Indeed two equal distances must come from
+a single progression in the absence of a four-point sum
+equality, and linearity prevents two progressions on four points.
+
+For a progression-free subset of $O$ record the state at $0,269$
+and the state at $101,119$, each in the order neither, first,
+second, both. Listing the subsets of $O$ gives the following
+matrix of maximum numbers chosen off $0,269$, by input row
+and output column:
+\[
+                     \begin{pmatrix}
+                     5&6&6&6\\
+                     4&5&5&5\\
+                     4&5&5&5\\
+                     4&5&5&5
+                     \end{pmatrix}.
+\]
+Including the input points in the initial copy gives the four
+output maxima $(6,7,7,7)$. Each new copy uses the preceding
+output as its input. Adding the corresponding matrix entry
+and maximizing over the input adds five to every output
+maximum. Consequently $h(A_K)=7+5K$. The ratio tends to
+$5/9$. Taking any $n$ points of the smallest $A_K$ of size
+at least $n$ gives the same asymptotic upper bound for all
+$n$. Together with Theorem~\ref{th:hyp} this proves
+Theorem~\ref{th:main}.
+
+\paragraph{Finite checks.}
+The accompanying file \code{verify\_621.py} runs with
+\code{python verify\_621.py} on Python 3.10 or later using
+only the standard library. It enumerates middle assignments,
+the level and state tables, the block and two-block cases,
+the cubic contact patterns, the overlapping obstructions,
+the partitions at $Q$, and the merger comparison. All tests
+are deterministic.
+
+\paragraph{Acknowledgement.} The proof and manuscript were developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{MT}
+J. Ma and Q. Tang,
+\href{https://arxiv.org/abs/2602.23282v2}{Largest Sidon subsets
+in weak Sidon sets}, arXiv:2602.23282v2 (2026), in particular
+Lemmas 2.5 and 5.2.
+
+\bibitem{OPL}
+Open Problems Lab,
+\href{https://github.com/kyleglsn22-spec/open-problems-lab/blob/fe9f14889fbc6274c1eddd67692e3d750474b152/explorer/erdos757/census/Q8.md}{An
+eight-point configuration that no $(4,5)$-set contains}
+and
+\href{https://github.com/kyleglsn22-spec/open-problems-lab/blob/fe9f14889fbc6274c1eddd67692e3d750474b152/explorer/erdos757/aprime/README.md}{the
+class $\cQ$}, research notes on Erd\H{o}s 757.
+
+\bibitem{Ou}
+A. Ouahchi,
+\href{https://github.com/aminouahchiao-lab/erdos-757-8-15-Proposed-Improved-Bound/blob/c820c6797cb36e4bc1f39d9a0bd1597b78195f92/paper.tex}{Sidon
+subsets of $(4,5)$-sets, the constant is at least $8/15$},
+manuscript (2026).
+
+\bibitem{Da}
+C. Davis and GPT-6.2 Astra,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/8eb7d364feb926bfbc95b85fd6283e6a57c887d5/research/erdos-757-stability/THIRTY-THREE.md}{The
+sparse I11 inequality and a six-elevenths Sidon bound}
+and
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/8eb7d364feb926bfbc95b85fd6283e6a57c887d5/research/erdos-757-stability/FORTY-TWO.md}{A
+transversal bound at maximum degree three},
+\emph{Solved conjectures}, 12 December 2026.
+
+\bibitem{Db}
+C. Davis and GPT-6.2 Astra,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/8eb7d364feb926bfbc95b85fd6283e6a57c887d5/research/erdos-757-stability/FIFTY-THREE.md}{Allowing
+exceptions in the degree-three theorem},
+\emph{Solved conjectures}, 12 December 2026.
+
+\bibitem{Upper}
+Anonymous contributor, submission 7bkzb8, 17 October 2026,
+with verification by \emph{Erd\H{o}s Problem a Day},
+\href{https://erdosproblemaday.com/day/757-reader-five-ninths-refereed}{A
+self-similar construction for Erd\H{o}s 757}, 19 October 2026.
+\end{thebibliography}
+\end{document}
