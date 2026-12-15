@@ -20,7 +20,7 @@
 \setcounter{tocdepth}{1}
 \title{Five ninths for Sidon subsets of $(4,5)$-sets}
 \author{\href{https://github.com/peilinliu66-dev}{Peilin Liu}}
-\date{Version 2, 15 December 2026}
+\date{Version 3, 15 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -1492,35 +1492,64 @@ are common edges, and sparsity gives equality with no unused
 common points. This proves uniqueness by minimality. All
 vertices of a circuit have degree at least two in it.
 
-In each of $F,Q$ the deletion of one point leaves a connected
-family spanning all its other points, by inspection. The same
-holds for a circuit $C$ at any point $v$ of degree at most
+Deleting any point of $Q$ or any noncentral point of $F$ leaves
+a connected family spanning the other points. In $Q$, deletion
+of a centre leaves the three spokes of the other centre, and
+deletion of a rim point leaves the two centres joined through
+the surviving rim. In $F$, deletion of a rim point leaves two
+spokes joined by the opposite row. Deletion of the centre of
+$F$, however, leaves the two disjoint rows.
+
+The same connectivity and spanning conclusion holds for a
+circuit $C$ at any point $v$ of degree at most
 three in $C$. Indeed linearity and minimum degree two ensure
 that every other point remains. The gap of $C-v$ is $d_C(v)$,
 at most three, and two nonempty components would require
-gap at least four. Consequently if $v$ is essential and cubic
-in $N$, the deletion
+gap at least four.
+
+Let $v$ be essential and cubic in $N$. Suppose some obstruction
+$O$ is a circuit, a copy of $Q$, or a copy of $F$ in which $v$
+is not the centre. Then
 \[
                              H_v=N-v
 \]
-is a single piece of value two. The surviving part of any
-obstruction lies in one component, leaving at most one $v$-link
-to any other component, impossible by strict matching.
+is a single piece of value two. Indeed $v$ belongs to $O$, and
+$O-v$ lies in one component containing the off-points of at
+least two of the three $v$-links. Any other component could
+therefore meet at most one link, contrary to
+Lemma~\ref{lem:hall} with capacity one. Here
+Lemma~\ref{lem:degrees} excludes isolates and redundant edges
+and gives $P_{H_v}=P_N-1=2$ by \eqref{eq:degree}. This argument
+applies equally to the piece obtained in Lemma~\ref{lem:unmark}.
 
 In particular the following test will be useful in smaller
 systems.
 \begin{lemma}\label{lem:markedtest}
 In the setting of Lemma~\ref{lem:unmark}, suppose a point $v$
 of $T$ is cubic, with an edge $vxy$ whose two other points
-have degree two. This is impossible.
+have degree two. Then after the change of designation the
+ordinary triples contain a copy of $F$ with centre $v$.
 \end{lemma}
 \begin{proof}
-After the designation change $v$ is essential, and the foregoing
-argument gives one piece on its deletion. The two neighbours
-become leaves, precluding pair compatibility. But all exceptions
-in \eqref{eq:wide} require every off-pair to hit an intact
-block, which $xy$ cannot do.
+Every obstruction contains $T$, so $v$ is essential. If there
+is no such copy of $F$, any obstruction supplied by
+Lemma~\ref{lem:unmark} gives a single piece on deletion of $v$
+by the preceding argument. In that piece $x,y$ are leaves,
+precluding pair compatibility. Thus Section~\ref{sec:wide}
+requires one of the lists in \eqref{eq:wide}. In every list
+each off-pair meets the interior of an intact block. Neither
+$x$ nor $y$ can do so, since every interior point has degree
+at least two already in the base edges. This contradiction
+proves the claim.
 \end{proof}
+
+The centre case occurs for $F$ itself with $h01$ marked. Its
+ordinary part is admissible. The set $h01$ is a cover of size
+three, while two rim points miss a spoke and $h$ with one rim
+point misses a row. Thus $\tau=3$. Omitting
+$h01$ permits the cover $25$, and omitting $024$ permits $h1$.
+By symmetry this proves criticality. Thus $P=2$ and $L=0$.
+For the formal version of the test see \cite{MarkedLean}.
 
 There is also a useful converse operation.
 \begin{lemma}\label{lem:atom}
@@ -2045,8 +2074,9 @@ gap violation using the new edges must use both $z$-arms.
 The gap of any ordinary $B$ family with the two pairs included
 in its point count is at least four, two on each side, which
 suffices. Also an $F$ or $Q$ using both $z$-arms without $z05$
-would connect the two pairs by $B$ edges, since deleting $z$
-from either configuration leaves it connected.
+would connect the two pairs by $B$ edges. Indeed $z$ then has
+degree two in the copy, so it is a rim point and deleting it
+leaves the copy connected.
 
 With $z05$, a minimal gap violation must use both $0,5$ arms
 and at least one $z$-arm. With both $z$-arms the four units
@@ -2462,7 +2492,26 @@ We have $P_G\ge-5$, with $P_G\ge4$ if $\tau_G>\tau_N-3$.
 
 \subsection{Counting for three related reductions}\label{sec:compresscount}
 
-For $G$ and two modifications below, reduce to criticality by
+\paragraph{Excluding a centre at $z$.}
+In $G$ and the two modifications below, every edge meeting
+$\{z,1,2\}$ is one of the five displayed above. This remains true
+after edge deletions and on making the marked arm ordinary,
+since the modifications affect only the exterior. A copy of
+$F$ centred at $z$ would have spokes $V,zP_0,zP_3$. Its two
+rows must pass through $1$ and $2$ respectively, so they would
+be $1P_1$ and $2P_2$. They would give
+\[
+                         P_0\cup P_3=P_1\cup P_2 .
+\]
+Compute ranks in the original exterior $B$. The witness on
+$12$ gives $\rho(P_1\cup P_2)=3$, whereas the two columns
+$01,23$ satisfy
+$\rho(P_0\cup P_1\cup P_2\cup P_3)\ge4$ by
+Section~\ref{sec:column}. This excludes the copy in all three
+systems and their reductions.
+
+\paragraph{Reduction.}
+In each system reduce to criticality by
 $j$ old removals (arms or $B$ edges) and possibly removal of
 $V$, recorded by $a\in\{0,1\}$. Any further constraint added
 in the modifications will be essential. Distinguish pieces
@@ -2484,8 +2533,9 @@ net of any surcharge for removing a mark. A block using $V$
 must contain $z$ internally, since $1,2$ have degree at most
 two. With the mark present this is at best a defective block,
 which cannot occur at excess two. An exception of excess four
-when both $z$-arms remain is impossible by
-Lemma~\ref{lem:markedtest} applied to $z$ with edge $V$.
+when both $z$-arms remain would give, by
+Lemma~\ref{lem:markedtest} applied to $z$ with edge $V$, a
+copy of $F$ centred at $z$, just excluded.
 Indeed $1,2$ have degree two unless a leaf itself excludes
 the exception, and unmarking the $z$-arm preserves linearity.
 The additional constraints used below are on $U$, disjoint
@@ -2686,8 +2736,9 @@ Since $B$ is connected all vertices are in one piece even
 if $V$ is removed. Dropping $V$ would give a piece with leaves
 needing at least eight units in twice the potential, while its
 excess and any score on $X$ give at most four. Thus $V$ stays.
-By Lemma~\ref{lem:markedtest} at $z$ we cannot have the
-zero-score exception. The piece has value two and at least
+The zero-score exception would again give a copy of $F$
+centred at $z$ by Lemma~\ref{lem:markedtest}, contrary to
+Section~\ref{sec:compresscount}. The piece has value two and at least
 two units of score, all from $V$ or $X$. At most one block
 uses each new edge, and a block using $V$ is defective since
 it contains $z$ internally. There must be an intact block
@@ -3138,5 +3189,10 @@ Anonymous contributor, submission 7bkzb8, 17 October 2026,
 with verification by \emph{Erd\H{o}s Problem a Day},
 \href{https://erdosproblemaday.com/day/757-reader-five-ninths-refereed}{A
 self-similar construction for Erd\H{o}s 757}, 19 October 2026.
+
+\bibitem{MarkedLean}
+P. Liu, \href{https://github.com/peilinliu66-dev/number-theory-notes/tree/13a5f699f19ba3d0d8a31c215eca3cff9426f656/Erdos757/OPL/Liu757}{Lean formalization of Erd\H{o}s problem 757},
+\code{Glow.marked\_test} in \code{Sources.lean} and
+\code{Fleet.noHub} in \code{Tiller.lean}.
 \end{thebibliography}
 \end{document}
