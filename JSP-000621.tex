@@ -20,7 +20,7 @@
 \setcounter{tocdepth}{1}
 \title{Five ninths for Sidon subsets of $(4,5)$-sets}
 \author{\href{https://github.com/peilinliu66-dev}{Peilin Liu}}
-\date{Version 1, 14 December 2026}
+\date{Version 2, 15 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -984,9 +984,10 @@ a contradiction. The first failure at $P_D=2$ must have a leaf.
 
 We state the deletion arguments so that later they can be used
 even when there is one ordinary edge whose addition may destroy
-admissibility. In this section let $D$ be a piece with linear
-ordinary triples, no block with at most two extra incidences
-and $P_D\ge2$. When deleting $v$ assume the remainder admissible
+admissibility. In this section let $D$ be a piece with $P_D\ge2$
+and no singleton edge. Assume that its ordinary triples are linear
+and that it has no block with at most two extra incidences.
+When deleting $v$ assume the remainder admissible
 and the induction hypothesis available on its pieces. Denote the
 degree of $v$ by $d$. In any reduction of $D-v$ let $j$ count
 further removals, $f,p$ count marks and pairs among \emph{all}
@@ -1331,8 +1332,8 @@ and any block in $K$ persists with the same number of extra
 incidences. By induction $tab$ was ordinary, since a mark
 would give $P_K=3$. Thus $P_K=2$ and $K$ is \pc.
 
-Here is a useful consequence for any smaller piece of value
-two and score zero containing a pair. Lemma~\ref{lem:twoextra}
+Here is a useful consequence for any smaller admissible piece
+of value two and score zero containing a pair. Lemma~\ref{lem:twoextra}
 excludes blocks with two extra incidences since the exception
 is entirely ordinary. At either endpoint of the pair
 \eqref{eq:d} gives
@@ -1432,9 +1433,10 @@ Lemma~\ref{lem:independent}, and $P_N=3$. Its size $n+m$
 is five less than that of $D$.
 
 \begin{lemma}\label{lem:unmark}
-Suppose more generally a smaller piece of value two and score
-zero has a marked edge $T$ which can be designated ordinary
-while keeping ordinary linearity. The resulting piece has no
+Let $S$ be an admissible piece smaller than $D$ in the $n+m$
+induction, with $P_S=2$ and $L_S=0$. Suppose that changing a marked
+triple $T$ of $S$ to an ordinary triple preserves linearity of
+the ordinary triples. The resulting piece has no
 block with at most two extra incidences. Its ordinary part
 contains a copy of $F$, a copy of $Q$, or a minimal family
 of gap less than two. Every such obstruction contains $T$.
@@ -1442,8 +1444,9 @@ of gap less than two. Every such obstruction contains $T$.
 \begin{proof}
 Before the change there is no such block by
 Lemma~\ref{lem:twoextra}. A new one would have to use $T$
-among its base edges. In the deletion of this block every
-remaining piece is admissible. Every block in those pieces
+among its base edges. Deleting this block removes $T$, so every
+remaining piece is admissible, as its ordinary triples form a
+subfamily of those of $S$. Every block in those pieces
 has all its base edges present before the change of designation,
 so loses its full score upon restoration. For zero or one
 extra incidence on the removed block, use the calculation of
@@ -1461,7 +1464,8 @@ from $T$. The argument through the inequality
 $4+4j\le2+2+3j+j-l$ applies with six in place of four on the
 left. This proves the first assertion. If the result were
 admissible, induction would exclude its value three at zero
-score. The old ordinary family was admissible.
+score. Every obstruction must use $T$, since the ordinary
+family of $S$ was admissible.
 \end{proof}
 
 Call a point of $N$ essential if deleting it makes the ordinary
