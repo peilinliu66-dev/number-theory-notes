@@ -1,6 +1,6 @@
 # A partition relation for triples of order type $\omega^2$
 
-[Peilin Liu](https://github.com/peilinliu66-dev) · Version 1, 29 December 2026
+[Peilin Liu](https://github.com/peilinliu66-dev) · Version 2, 29 December 2026
 
 For a linear order $L$, write $L\longrightarrow(\alpha,k)^3$ if every red-blue colouring of the three-element subsets of $L$ admits a red copy of $\alpha$ or a blue set of size $k$.
 
@@ -14,7 +14,9 @@ $$
 
 where $\mathbb R$ has its usual order.
 
-In particular, $\omega_1\longrightarrow(\omega\cdot2+2,4)^3$. This answers the case singled out at the end of [Jones's paper](https://doi.org/10.1090/proc/13503), where Proposition 5.2 proves $\omega_1\longrightarrow(\omega\cdot2+1,k)^3$ for every finite $k$. Theorem 1 gives [Erdős Problem 70](https://www.erdosproblems.com/70) for all $\beta\leq\omega^2$ and all finite $k\geq2$, since the initial ordinal of the continuum contains $\omega_1$ and $k=2$ is immediate.
+In particular, $\omega_1\longrightarrow(\omega\cdot2+2,4)^3$. This includes the case singled out at the end of [Jones's paper](https://doi.org/10.1090/proc/13503), where Proposition 5.2 proves $\omega_1\longrightarrow(\omega\cdot2+1,k)^3$ for every finite $k$. Theorem 1 gives [Erdős Problem 70](https://www.erdosproblems.com/70) for all $\beta\leq\omega^2$ and all finite $k\geq2$, since the initial ordinal of the continuum contains $\omega_1$ and $k=2$ is immediate.
+
+For $k=4$, [Komjáth, §10/A](https://doi.org/10.1017/bsl.2025.1) records Schipperus's unpublished result with red target $\omega^2+1$. For general finite $k$, [DotCSV and OpenAI Codex, *Triple colourings of the real line and the first uncountable ordinal*](https://github.com/dotcsv/ErdosProblems/blob/bff903818b5465a2c4d11014de133263e854c9d4/problems/70/paper.pdf) gives a preprint argument for all $\beta<\omega^3$. The proof below uses a different construction for $\omega^2$. For the reflection argument on the real line see also [J. Rusakiewicz Serna, Proposition 0](https://github.com/jrusakie/erdos70-real-orders/blob/7287ae1dde7316d0f0d6011f7a3e3795cd28fc67/proof.md).
 
 We use the forcing approach of Milner–Prikry and Jones. First we prove a relative version in an auxiliary model. We construct an infinite sequence of rows using ultrafilters on tuples and arrange that the mixed-triple tests admit common bounds on uncountable sets. These bounds allow us to add rows and points of earlier rows in the same recursion.
 
