@@ -1,6 +1,6 @@
 # A transfer for triples on the real line
 
-[Peilin Liu](https://github.com/peilinliu66-dev) · Version 1, 29 December 2026
+[Peilin Liu](https://github.com/peilinliu66-dev) · Version 2, 29 December 2026
 
 Write $L\longrightarrow(\beta,n)^3$ if every red-blue colouring of the three-element subsets of a linearly ordered set $L$ has a red copy of the ordinal $\beta$ or a blue set of size $n$. We use the usual order on $\mathbb R$ and write $\mathfrak c$ for the initial ordinal of cardinality $|\mathbb R|$.
 
@@ -11,6 +11,8 @@ $$
 $$
 
 In particular this gives the case $(\omega\cdot 2,4)$ of [Erdős Problem 70](https://www.erdosproblems.com/70), singled out in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/70.lean#L134-L146).
+
+The reflection argument and this theorem appear in [J. Rusakiewicz Serna, Proposition 0](https://github.com/jrusakie/erdos70-real-orders/blob/7287ae1dde7316d0f0d6011f7a3e3795cd28fc67/proof.md). The case $(\omega\cdot2,4)$ also appears in [Open Math Agents](https://github.com/elinalise-dragonroad/open-math-agents/commit/db63f2b290cd37671ce157617025acab5e299bb2). For a preprint treating all $\beta<\omega^3$, see [DotCSV and OpenAI Codex, *Triple colourings of the real line and the first uncountable ordinal*](https://github.com/dotcsv/ErdosProblems/blob/bff903818b5465a2c4d11014de133263e854c9d4/problems/70/paper.pdf).
 
 The input is [Jones's theorem](https://doi.org/10.1090/proc/13503) that $\omega_1\longrightarrow(\omega\cdot 2+1,m)^3$ for every finite $m$. The application to the initial ordinal of the continuum by restriction to $\omega_1$ is recorded in [Erdős Problem a Day, report 70](https://erdosproblemaday.com/report/70). To pass to the usual order on the real line, we use the following lemma.
 
