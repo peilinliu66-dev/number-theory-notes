@@ -50,7 +50,7 @@
 \begin{document}
 \thispagestyle{plain}
 \pdfbookmark[0]{Nonuniqueness of planar sets minimizing distinct distances}{first}
-\noindent{\color{accent}\sffamily\bfseries ERD\H{O}S PROBLEM 91}\hfill{\sffamily\small Version 1\quad 29 December 2026}\par
+\noindent{\color{accent}\sffamily\bfseries ERD\H{O}S PROBLEM 91}\hfill{\sffamily\small Version 2\quad 30 December 2026}\par
 \vspace{10pt}
 {\raggedright\parindent=0pt\color{ink}\fontsize{24}{28}\selectfont\bfseries
 Nonuniqueness of planar sets\\minimizing distinct distances\par}
@@ -60,7 +60,7 @@ Nonuniqueness of planar sets\\minimizing distinct distances\par}
 \noindent{\color{ruleline}\rule{\linewidth}{.65pt}}\par
 \vspace{4pt}
 \noindent\textbf{Abstract.}
-For every sufficiently large \(n\), we show that the minimum number of distinct distances among \(n\) points of the plane is attained by at least two sets inequivalent under similarities. In fact the number of similarity classes tends to infinity. The main case is a strict increase of the minimum from \(n\) to \(n+1\). We first localize the minimizer to a triangular lattice with a saturated disc. We then compare missing and extra squared distances in thin shells about the diameter. A second-moment bound on their directions, using the Hecke critical-line theorem, permits local changes of the two opposite boundary arcs. We use these changes to find vacancies each blocked by a single occupied point. The resulting minimizers cannot all be similar.
+For all sufficiently large \(n\), planar \(n\)-point sets minimizing the number of distinct distances are not unique up to similarity. For every fixed \(\epsilon>0\), one optimal distance set has at least \((\log n)^{1/2-2^{-5/3}\log 2-\epsilon}\) similarity classes of realizations. At a strict increase of the minimum, we localize the points to a triangular lattice with a saturated disc. We control directions in thin shells by estimates on congruence covers and nested averages over rotations. Minimizing the sum of squared distances then yields compatible replacements at opposite boundary arcs.
 \par\vspace{8pt}
 {\noindent\color{ink}\large\bfseries Contents\par}
 \begingroup\small\setlength{\parskip}{.5pt}\setlength{\parindent}{0pt}
@@ -86,13 +86,13 @@ A minimizer has \(n\) points and \(d(n)\) distances. A similarity may reverse or
 
 The proof treats the two possibilities for \(d(n+1)\) separately. Monotonicity follows by taking subsets. The standard triangular-lattice disc gives \(d(n)=O(n/\sqrt{\log n})\). See \hyperref[ch:core]{Saturation}, (4).
 
-\textbf{Plateaus.} The following reduction by squared distances appears in \href{https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos91.erdos_91.R3.lean}{Left to Solve, reduction R3}. Suppose \(d(n)=d(n+1)\) and take an \((n+1)\)-point minimizer A. Fix a pair realizing its diameter. The \(n-1\) deletions outside that pair yield minimizers of the same diameter. Similarity among them implies congruence. With \(c\) the centroid of A,
+\textbf{Plateaus.} The following reduction by squared distances appears in \href{https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos91.erdos_91.R3.lean}{Left to Solve, reduction R3}. Suppose \(d(n)=d(n+1)\) and take an \((n+1)\)-point minimizer A. Each one-point deletion has its distance set contained in that of A. The cardinality must still be \(d(n)\), so the distance sets are identical. Consequently all \(n+1\) deletions are minimizers, and similar deletions are congruent, by equality of their positive diameters for \(n\ge2\). With \(c\) the centroid of A,
 \[
 \mformula{\linewidth}{
 \sum_{y\in A}|x-y|^2=(n+1)|x-c|^2+\sum_{y\in A}|y-c|^2 .
 }
 \]
-The left side is the decrease in the sum of squared distances over unordered pairs when \(x\) is deleted. Thus deleted points belonging to any one similarity class of outcomes lie on a common circle. Each such circle contains at most \(2d(n)+1\) points of A, by fixing one point and intersecting with the circles about that point at the possible distances. The number of classes is at least \((n-1)/(2d(n)+1)\), which tends to infinity.
+The left side is the decrease in the sum of squared distances over unordered pairs when \(x\) is deleted. Thus deleted points belonging to any one similarity class of outcomes lie on a common circle. Each such circle contains at most \(2d(n)+1\) points of A, by fixing one point and intersecting with the circles about that point at the possible distances. The number of classes is at least \((n+1)/(2d(n)+1)\), which tends to infinity.
 
 \textbf{Strict jumps.} Suppose now \(d(n)<d(n+1)\) and \(P\) is a minimizer. Every set using at most \(d(n)\) distances has at most \(n\) points. In particular a vacant point cannot be adjoined to \(P\) while keeping all distances in the original list. We prove the following assertion in the subsequent sections.
 
@@ -102,7 +102,7 @@ Theorem 1 follows immediately from the plateau argument and Theorem 2. The last 
 
 \subsection*{2. Proof of Theorem 2, organization}
 
-Suppose there is a sequence of strict jumps tending to infinity with unique minimizers \(P\). We call positive squared distances \emph{labels}. The first goal is to put all points on a single lattice. The second is to find a missing label whose absence forces a change of a single point preserving optimality. We explain the intermediate results and their dependence here. In the remainder of the paper a parenthesized reference with a letter prefix refers to the displayed formula in the indicated chapter. Unprefixed references and section numbers are local to a chapter.
+Consider a sequence of strict jumps tending to infinity. Fix an attained optimal distance set at each \(n\). Among its \(n\)-point realizations choose \(P\) with smallest sum of squared pairwise distances. Such a choice exists because each summand belongs to a fixed finite set. After any common similarity the same minimality holds for the transformed distance set, by applying the inverse similarity. We call positive squared distances \emph{labels}. The first goal is to put all points on a single lattice. The second is to find a missing label whose absence forces a change of a single point preserving optimality. We explain the intermediate results and their dependence here. In the remainder of the paper a parenthesized reference with a letter prefix refers to the displayed formula in the indicated chapter. Unprefixed references and section numbers are local to a chapter.
 
 \par\noindent\makebox[1.45em][l]{\color{accent}\textbf{1.}}\hyperref[ch:disc]{Disc stability} and \hyperref[ch:core]{Saturation} give, after a similarity, the full lattice \(O=\mathbb Z[e^{2\pi i/3}]\) out to \(R-o(R)\), and containment in the same lattice out to \(R+o(R)\). Here \(\Delta=\sqrt3/2,\ R=\sqrt{n\Delta/\pi}\). These steps use the planar distinct-distance structure results of Price, Goel and Amit, the local norm inequalities and equality analysis cited there, and the bipartite distance bound of Alcántara. In particular no lattice hypothesis is placed on the initial minimizer.
 
@@ -114,7 +114,7 @@ S=M^2 L^{\theta-1/6},\qquad \theta=2^{-5/3},
 \]
 in label weight from the list of all represented integers through \(4R^2\). A vector of length \(2R-H\) cuts off a cap of area comparable to \(V_H=\sqrt R H^{3/2}\) in a disc. Cutting all its representations costs order \(r(m)V_H\). Balancing this with \(\sqrt L\) and summing multiplicities leads to a narrow range of scales.
 
-\par\noindent\makebox[1.45em][l]{\color{accent}\textbf{3.}}We need estimates in thin shells that hold for angular sets chosen by the configuration. \hyperref[ch:twist]{Twist} and \hyperref[ch:shifts]{Shifts} give a power saving in Poisson summation for several simultaneous short displacements. \hyperref[ch:pairs]{Pairs}, \hyperref[ch:sampling]{Sampling} and \hyperref[ch:windows]{Four windows} treat the close pairs and correlations that arise after squaring. \hyperref[ch:cost]{Isolated cost} bounds exceptional labels, and \hyperref[ch:hecke]{Angular avoidance} uses the Hecke critical-line theorem of the December GL(\(n\)) project to mix prime orientations uniformly at high frequencies. \hyperref[ch:local]{Local differences} and \hyperref[ch:regular]{Regular windows} give lower bounds for the weighted differences of two dense sets in a small rectangle. \hyperref[ch:bands]{Auxiliary rotations} and \hyperref[ch:angles]{Relative angles} give a second-moment estimate on the fraction of representations falling in an arbitrary union of regular cells. \hyperref[ch:marks]{Marked directions} treats unusually small multiplicities and short lattice tangents. \hyperref[ch:shell]{Shell estimates} collects the estimates required over all boundary scales.
+\par\noindent\makebox[1.45em][l]{\color{accent}\textbf{3.}}We need estimates in thin shells that hold for angular sets chosen by the configuration. \hyperref[ch:twist]{Twist} and \hyperref[ch:shifts]{Shifts} give a power saving in Poisson summation for several simultaneous short displacements. \hyperref[ch:pairs]{Pairs}, \hyperref[ch:sampling]{Sampling} and \hyperref[ch:windows]{Four windows} treat the close pairs and correlations that arise after squaring. \hyperref[ch:cost]{Isolated cost} bounds exceptional labels, and \hyperref[ch:hecke]{Angular avoidance} estimates the moments of short tangent events on congruence covers by the spectral estimates of Selberg and of Clozel, Oh and Ullmo. \hyperref[ch:local]{Local differences} and \hyperref[ch:regular]{Regular windows} give lower bounds for the weighted differences of two dense sets in a small rectangle. \hyperref[ch:bands]{Auxiliary rotations} and \hyperref[ch:angles]{Relative angles} give a second-moment estimate on the fraction of representations falling in an arbitrary union of regular cells. Nested orientation projections let us use Coleman'\(s\) zero-free region only at the large-prime end of the argument. \hyperref[ch:marks]{Marked directions} treats unusually small multiplicities and short lattice tangents. \hyperref[ch:shell]{Shell estimates} collects the estimates required over all boundary scales.
 
 \par\noindent\makebox[1.45em][l]{\color{accent}\textbf{4.}}\hyperref[ch:boundary]{Sharp boundary} proves that the weights of both missing inner and extra outer labels are \(O(S)\). The proof compares the set with a convex body, smoothing the lattice at scales adapted to the angular distribution of its errors. It follows that missing vectors of total weight \(\gg S\) occur at depths
 \[
@@ -127,7 +127,7 @@ A main difficulty is that the diameter need not be at most \(2R\), and even a fe
 
 \par\noindent\makebox[1.45em][l]{\color{accent}\textbf{5.}}\hyperref[ch:charts]{Matching} assigns excesses to endpoints of long edges and compares the two sides of the boundary in common local coordinates. \hyperref[ch:replace]{Local replacements} shows that a substantial failure of the two local profiles to be opposite parabolas would let us gain sites for a controlled number of additional inner labels. \hyperref[ch:sector]{Sector clearance} shows how to remove outer labels while keeping the gain. \hyperref[ch:exchange]{Label exchange} combines these operations in two directions, giving a bound \(O(M^2 L^{-.100})\) on the combined costs defined in Matching, §4, above \(M^{-1}L^{.1875}\) in the specified directions.
 
-\par\noindent\makebox[1.45em][l]{\color{accent}\textbf{6.}}Finally \hyperref[ch:swap]{The change of one site} works in the original \(P\). For many of the missing vectors just found, the two nearby cuts force all inward steps at potential blocking exterior pairs. The preceding weight bound then rules out those pairs for a surviving vector. A prescribed-direction contact construction gives a growing number of distinct vacant sites with only one blocker each. Replacing that blocker by its corresponding site always gives a minimizer. At most eleven such changes can preserve the similarity class. This contradiction proves Theorem 2.
+\par\noindent\makebox[1.45em][l]{\color{accent}\textbf{6.}}Finally \hyperref[ch:swap]{Parallel replacements} works in the original \(P\). For many of the missing vectors just found, the two nearby cuts and the minimality of the sum of squared distances force all inward steps at potential blocking exterior pairs. The preceding weight bound then rules out those pairs for a surviving vector. A prescribed-direction contact construction gives a growing number of distinct vacant sites with only one blocker each. We can perform any subset of the resulting replacements having a common displacement. The squared distance sums along a suitable sequence of replacements have strictly decreasing successive differences. This proves Theorem 2.
 
 \subsection*{3. Conventions}
 
@@ -1754,13 +1754,7 @@ Combining (4), (6), the error from this replacement in (5) is bounded by
 \]
 For a sum of terms with the same ideal moduli one can replace \((1+D+1/\rho)^2\) by a constant times the supremum, over \(\phi\) with \(G_\beta(\phi)>0\), of the sum of the absolute coefficients over the relevant \(h,h'\) and residue classes. This follows before integration in (6). Different ideal moduli can then be handled separately.
 
-\chunit{hecke}{HA}{Hecke characters and angular avoidance}{Angular avoidance by a rotation orbit in the Eisenstein annulus}
-
-We use the following special case of the Hecke critical-line theorem in the December release of \href{https://github.com/constantterm/gln}{constantterm/gln}, specifically \href{https://github.com/constantterm/gln/blob/main/GaussianModel/Foundations/RiemannHypothesisAndCodes.lean\#L11-L17}{GaussianFoundations.Main.hecke\_line}, with its \href{https://github.com/constantterm/gln/blob/main/GaussianModel/Foundations/Statement/CriticalLine.lean\#L13-L21}{completed-function statement} and \href{https://github.com/constantterm/gln/blob/main/GaussianModel/Foundations/Statement/HeckeRiemannHypothesis.lean\#L6-L27}{character convention}. See also \(J\). \(M\). Shunia, \href{https://hexagonmath.org/2612.11294v1}{The anonymous proof of the Grand Riemann Hypothesis}, Theorem 1.1 and Proposition 4.3.
-
-\textbf{Hecke input.} For the field \(\mathbb Q(\sqrt{-3})\) and every nonzero \(j\) divisible by 6, the completed Hecke \(L\)-function attached to the ideal character \((z)\mapsto(z/|z|)^{2j}\) has all its zeros on \(\Re s=1/2\).
-
-Indeed the finite modulus is the unit ideal, so the character is primitive, and its infinite place has real parameter zero and angular index \(2j\) or \(-2j\) according to the chosen embedding. Class number one and unit invariance give the character on nonzero ideals, extended by zero. It cannot be a power of the ideal norm since the two conjugate primes generated by \(2\pm\sqrt{-3}\) have norm 7 and distinct character values, since their quotient is not a root of unity. Thus the entire completion in the cited theorem agrees with the usual completion initially in \(\Re s>1\) and hence everywhere. The only analytic use of this input is to prove the uniform estimate (2) below.
+\chunit{hecke}{HA}{Angular avoidance on congruence covers}{Angular avoidance by a rotation orbit in the Eisenstein annulus}
 
 Let \(O=\mathbb Z[\exp(2\pi i/3)]\), \(N(z)=|z|^2\), \(\Delta=\sqrt3/2\),
 \(M=R^{1/3}, L=\log R,\ell=\log L\).
@@ -1786,14 +1780,14 @@ The set may be enlarged by \(O(W/Q)\) in angle, at the cost of changing constant
 
 Take \(\mathcal P=\{p\equiv1\bmod 3:L^{C_0}<p\le M^{\xi/\ell}\}\).
 Let \(K(z)=\#\{p\in\mathcal P:p\parallel N(z)\}\).
-The orbit of \(z\) switches the ideal orientations at these primes independently. Write \(p_z(U)\) for the fraction of this orbit with argument in \(U\). Unit multiples need not be included.
+The orbit of \(z\) switches the ideal orientations at these primes independently. Write \(p_z(U)\) for the fraction of this orbit with argument in \(U\). Choose a prime element \(\pi_p\) above each split prime, using the exact quotients \(\pi_p/\bar\pi_p\) or their inverses in the switches. Unit multiples need not be included.
 
 \textbf{Claim.} For any fixed \(s\in\mathbb N_{>0}\), \(C_1>0\) and \(A>0\) one can take \(C_0\) sufficiently large, then \(\xi>0\) sufficiently small, so that for \(0\le k\le C_1\ell\)
 \[
 \mformula{\dimexpr\linewidth-4.5em\relax}{
 \frac1{RH}\sum_{\substack{z\in\mathcal A\\K(z)=k}}
                    p_z(\mathcal T)^s
- \ll_s \mathbb P(K_{\rm mod}=k)\,(1+k)^s b(b+2^{-k})^{s-1}
+ \ll_s \mathbb P(K_{\rm mod}=k) b(b+2^{-k})^{s-1}
                          +O(L^{-A}).
 }\tag{1}
 \]
@@ -1806,75 +1800,98 @@ p_z(\mathcal T)\le L^{-\min(a,\beta)+\eta}.
 \]
 Indeed choose \(s>(D+1)/\eta\) and then \(A\) large and apply Markov'\(s\) inequality. The restriction \(k\le C_1\ell\) can be removed on choosing \(C_1\) sufficiently large. The bound for larger \(k\) follows by summing divisibility by products of \(\lfloor C_1\ell\rfloor\) primes in \(\mathcal P\), using \hyperref[ch:sampling]{Sampling} for the first moment. Indeed this polynomial has level \(M^{O(C_1\xi)}\), and independent expectation at most \((\ell+O(\log\ell))^{\lfloor C_1\ell\rfloor}/\lfloor C_1\ell\rfloor!\).
 
-\subsection*{1. Mixing over the prime of one switch}
+\subsection*{1. Two estimates on the space of lattices}
 
-Choose conjugate prime elements \(\pi_p,\bar\pi_p\) above every \(p\in\mathcal P\). Work modulo the six units. Sample \(p\) with probability proportional to
+We record the estimates with their dependence on the level. Use \(G={\rm SL}_2(\mathbb R)\), \(\Gamma={\rm SL}_2(\mathbb Z)\), the principal congruence subgroup \(\Gamma(m)\), and probability Haar measure on \(G/\Gamma(m)\). Integrals of lifted functions are unchanged on passing to a further congruence cover. Let \(B\in G\) have columns \(1,\omega\) divided by \(\sqrt\Delta\), where \(\omega=\exp(2\pi i/3)\). Denote rotation by \(x\) by \(k_x\). For an Eisenstein rotation \(e^{i\sigma}=\gamma/\bar\gamma\) in lowest terms, write
 \[
 \mformula{\linewidth}{
-w_p=\frac{u_p}{1-u_p},\qquad
-          u_p=2p^{-1}(1-p^{-1})^2 .
+h_\sigma=B^{-1}k_{-\sigma}B\in {\rm SL}_2(\mathbb Q),
+ \qquad q(\sigma)=N\gamma .
 }
 \]
-The formula for \(u_p\) follows from the two split coordinates. Choose a fair sign, and set \(\alpha=\pm\arg(\bar\pi_p/\pi_p)\). For every fixed \(A_1,B\), with \(C_0\) large enough,
+Only products of switches at split primes are needed. A unit may be included. The matrix and its inverse have denominator dividing \(q(\sigma)\). At a split prime \(p^e\parallel q(\sigma)\) they have elementary divisor valuations \(-e,e\), by the two split coordinates of multiplication. They are integral at all other primes.
+
+For square-integrable right \(\Gamma(m)\)-invariant functions \(U,V\) with \((m,q(\sigma))=1\) we have
 \[
 \mformula{\dimexpr\linewidth-4.5em\relax}{
-\max_{0<|j|\le R^B,\ 6\mid j}
-        |\mathbb E \exp(ij\alpha)|\ll L^{-A_1}.
+\left|\int U(g)V(g h_\sigma)\,dg-\int U\,\int V\right|
+ \ll q(\sigma)^{-1/3}\|U\|_2\|V\|_2 .
 }\tag{2}
 \]
-
-Here are details of the analytic reduction. For \(6\mid j\), \(j\ne0\), the character
-\(\chi((z))=(z/|z|)^{2j}\) of ideals is well defined and nontrivial. The field has class number one. The gamma shift in its completed \(L\)-function is \(|j|\), and there is no pole. The explicit formula on dyadic intervals gives, by the Hecke input,
+The first integral uses any common cover, for instance level \(m q(\sigma)^2\). Indeed the average over the lifts of a point modulo \(\Gamma(m)\) replaces the translated function by the normalized double-coset operator, by the orbit-stabilizer formula. Under inversion of the quotient the double coset may be inverted, which has no effect on the bound. Use \(L\). Clozel, \(H\). Oh and \(E\). Ullmo, \href{https://ullmo.ihes.fr/publications/COU-Invent.pdf\#page=16}{Hecke operators and equidistribution of Hecke points}, §§3.1--3.2 and the theorem in §4.2. For \({\rm SL}_2\) all maximal compact groups in that theorem can be taken to be \({\rm SL}_2(\mathbb Z_p)\). At the level primes the translating element is integral, and at the denominator primes the local level is full. Thus the level factor in §4.2 is one. The bound on the orthogonal complement of constants is at most
 \[
 \mformula{\linewidth}{
-\sum_{Y<p\le Z,\ p\equiv1\bmod3}
-   \log p\ \cos(2j\arg\pi_p)\ll_B \sqrt{Y} L^2,\qquad
-         L^{C_0}\le Y<Z\le 2Y\le 2R .
+\prod_{p^e\parallel q(\sigma)}
+   \left(p^{-e}\left(1+2e\,\frac{p-1}{p+1}\right)\right)^{1/2}
+ \ll q(\sigma)^{-1/3}.
 }
 \]
-For example take a smooth approximation to \(1_{(Y,Z]}\) with transitions of length \(\sqrt Y\) and derivatives of order \(i\) bounded by \(O_i(Y^{-i/2})\). For intervals shorter than twice that length use the trivial bound. Mellin inversion against \(-L'/L\) gives the sum over prime ideal powers. The Mellin transform on the critical line is bounded by
-\(O(\sqrt Y(1+|t|)^{-1}(1+|t|/\sqrt Y)^{-2})\)
-by integration by parts. The number of zeros in any unit height interval is
-\(O(\log(3+|j|+|t|))\)
-by the logarithmic derivative of the completed function at \(2+it\) and Stirling'\(s\) formula. Thus the zero terms cost \(O_B(\sqrt Y L^2)\). The line \(\Re s=-1/2\) costs \(O_B(Y^{-1/2} L^2)\) by the functional equation. There are no trivial zeros in this strip. Horizontal contours can be taken at heights tending to infinity avoiding zeros by a reciprocal squared logarithm, using the same zero count and partial fractions. Prime powers of exponent at least two, inert primes and the two transition intervals cost \(O(\sqrt Y\log^2 Y)\) since there are at most two prime ideals per rational prime. The two split contributions are conjugates. This proves the dyadic bound. Since \(w_p=2/p+O(p^{-2})\), partial summation and geometric summation over \(Y\) give (2). The same proof applies to any subinterval above \(L^{C_0}\) below \(R\) with \(\sum w_p\gg1\), and also if the coefficients \(w_p\) there are replaced by \(c/p+O(p^{-2})\), \(c>0\) fixed, and renormalized.
+The exponent \(2e\) in the root value comes from the ratio of the two elementary divisors. This proves (2).
 
-Write \(\int\) for probability Haar integral. If \(F,G\) are unit-invariant functions with values in \([0,1]\), each with Lipschitz constant at most \(R^4\), then for any prescribed \(A_2\)
+Put \(a_t={\rm diag}(e^{t/2},e^{-t/2})\). For a smooth function \(\Phi\) left invariant by rotations and right invariant by \(\Gamma(m)\), bounded together with its derivatives through order two along left multiplications by a constant \(C_\Phi\), we use
 \[
 \mformula{\dimexpr\linewidth-4.5em\relax}{
-\left|\mathbb E_\alpha\int F(x)G(x+\alpha)\,dx
-                  -\int F\,\int G\right|\ll L^{-A_2}.
+\int_0^{2\pi}\Phi(a_t k_x B)\,\frac{dx}{2\pi}
+       =\int\Phi+O_B\big(C_\Phi m^2(1+t)e^{-t/4}\big)
+       \qquad (t\ge1).
 }\tag{3}
 \]
-Use (2) up to \(R^{10}\), Parseval and Cauchy--Schwarz, bounding the higher terms by \(O(R^{-6})\) using the derivative of either factor.
+For details, invert to the hyperbolic surface \(\Gamma(m)\backslash\mathbb H\). The left side is the mean on a circle of hyperbolic radius \(t\) at \(B^{-1}i\), with multiplicity. Selberg'\(s\) \href{https://www.ias.edu/sites/default/files/math/Bourgain_Gamburd_Sarnak_GenSel.pdf\#page=1}{\(3/16\) theorem} places the mean-zero spectrum of the positive Laplacian in \([3/16,\infty)\). On spectral value \(s(1-s)\) with \(s\in[1/2,3/4]\) or \(s=1/2+ir\), the circle multiplier is
+\[
+\mformula{\linewidth}{
+\frac1{2\pi}\int_0^{2\pi}
+       (\cosh t-\sinh t\cos v)^{-s}\,dv .
+}
+\]
+Indeed averaging the polar expression of the Laplacian annihilates the angular derivative. The mean solves \(u''+\coth(t)u'+s(1-s)u=0\) with \(u(0)=1,u'(0)=0\) on a normalized spectral component. The displayed integral solves this equation by averaging the eigenfunction \((\Im z)^s\) about \(i\). The same multiplier on the continuous spectrum follows by spectral calculus, applying the radial equation first on bounded spectral intervals. Since the denominator is comparable to \(e^{-t}+e^t v^2\) on \([-\pi,\pi]\), the multiplier is \(O((1+t)e^{-t/4})\) uniformly. This bounds the \(L^2\) norm of the averaged mean-zero function and of its Laplacian. Local elliptic regularity and the two-dimensional Sobolev inequality on a fixed small ball in the universal cover at \(B^{-1}i\) bound its value by these two norms for ordinary area. The multiplicity on that ball is bounded by the one at level one. Converting probability to ordinary area costs \(O([\Gamma:\Gamma(m)]^{1/2})=O(m^2)\), which proves (3).
 
-\subsection*{2. The continuous mask calculation}
+\subsection*{2. Moments of the angular tests}
 
-Let \(0\le f\le1\) have Lipschitz constant at most \(R^3\) and be unit-invariant. Set \(b_f=\int f\). Use \(k\) independent draws as in §1 and independent fair bits \(m_{ij}\), \(1\le i\le s,\ 1\le j\le k\). Then
+Take \(t=\log(Q/W)\). For \(g\in G\) put
+\[
+\mformula{\linewidth}{
+F_b(g)=\tfrac12\sum_{v\in\mathbb Z^2\ {\rm primitive}}
+                         \psi\big(gv/\sqrt b\big)
+}
+\]
+where \(\psi\) is a smooth radial cutoff between zero and one, equal to one on a sufficiently large fixed ball and zero outside twice that ball. Primitive vectors include both signs. Since \(b\to0\), two nonparallel vectors in the support would contradict the determinant bound. Thus \(0\le F_b\le1\), with uniformly bounded derivatives of every fixed order along left multiplications, by the chain rule on the support. It is left invariant by rotations and right invariant by \(\Gamma\). It majorizes the required test at \(g=a_t k_{-x}B\), since the two normalized coordinates of a witness are its projections divided by \(W\sqrt\Delta,Q\sqrt\Delta\). A nonprimitive witness can first be divided by its content. The mean \(\mu_b\) is \(O(b)\), by (3) at level one and summation of the angular lengths \(O(W/|q|)\) for \(0<|q|\ll Q\). Indeed \(t=2\log M+O(\log L)\), so the error is smaller than any fixed inverse power of \(L\).
+
+Fix \(k\le C_1\ell\) distinct primes as in the claim, with arbitrary initial orientations. Write \(\alpha_j\) for the signed angle of the switch at the \(j\)-th prime. Then
 \[
 \mformula{\dimexpr\linewidth-4.5em\relax}{
-\mathbb E\int \prod_{i=1}^s f\left(x+\sum_{j=1}^k m_{ij}\alpha_j\right)\,dx
-   \ll_s (1+k)^s b_f(b_f+2^{-k})^{s-1}+O(L^{-A_2}).
+\int\left[2^{-k}\!\!\sum_{m\in\{0,1\}^k}
+          F_b\!\left(a_t k_{-x}B h_{\sum m_j\alpha_j}\right)
+                                        \right]^s\frac{dx}{2\pi}
+       \ll_s b(b+2^{-k})^{s-1}+O(L^{-A-2}).
 }\tag{4}
 \]
-There is a useful short proof which avoids assuming independence of different mask rows after averaging over the primes. Set \(f_0=f\), \(f_j=(f_{j-1}+f_{j-1}(\cdot+\alpha_j))/2\) and \(m_r(j)=\int f_j^r\). The left side of (4) is \(\mathbb E m_s(k)\) by averaging the bits first. We have \(m_1(j)=b_f\) identically. For \(1\le r<s\), log-convexity of moments gives
+To prove this, let \(Z_0=F_b\) and \(Z_j(g)=(Z_{j-1}(g)+Z_{j-1}(g h_{\alpha_j}))/2\). The rotations commute. The function \(Z_j\) is right invariant at level \((p_1\cdots p_j)^2\), because every summand is right invariant at this level. Its fixed left derivatives are bounded uniformly even when \(k\) grows. The same holds for \(Z_j^r\) for fixed positive integer \(r\). Apply (3) to \(Z_k^s\). Its level is \(\le M^{2C_1\xi}\), so sufficiently small \(\xi\) gives a power saving.
+
+Write \(m_r(j)=\int Z_j^r\) on a common cover. Right translations of a summand have the same mean, by the Haar measure on the corresponding conjugate quotient, so \(m_1(j)=\mu_b\). For \(2\le r\le s\), expand the power and apply (2) to the mixed terms. The new prime is coprime to the previous level. By log-convexity, \(m_l(j-1)m_{r-l}(j-1)\le\mu_b m_{r-1}(j-1)\) for \(1\le l<r\). We obtain
 \[
 \mformula{\linewidth}{
-m_r(j)m_{s-r}(j)\le b_f m_{s-1}(j).
+m_r(j)\le 2^{1-r}m_r(j-1)+(1-2^{1-r})\mu_b m_{r-1}(j-1)
+                                      +O_s(L^{-C_0/3}).
 }
 \]
-Conditional on the first \(j-1\) angles, expand the power \(f_j^s\) and apply (3) to each mixed term. The powers of \(f_{j-1}\) have Lipschitz constants at most \(sR^3\). Hence for \(s\ge2\)
+Induction gives \(m_r(k)\ll_r\mu_b(\mu_b+2^{-k})^{r-1}+O_r(L^{-C_0/3})\). Indeed \(m_r(0)\le\mu_b\), and the sum of \(2^{-(k-1-j)(r-1)}(\mu_b+2^{-j})^{r-2}\) over \(0\le j<k\) is \(O_r((\mu_b+2^{-k})^{r-2})\). This proves (4) on taking \(C_0\) large. No average over the choices of the primes was required.
+
+We will also use a consequence for auxiliary rotations in \hyperref[ch:angles]{Relative angles}. Suppose \(\mathcal A\) is the convolution with a probability distribution on rotations as above, with \(q(\sigma)\le R^{o(1)}\), and
+\(\mathbb E_{\sigma,\sigma'}q(\sigma-\sigma')^{-1/2}\le E\)
+for independent samples. Write \(f_b(x)=F_b(a_t k_{-x}B)\). Then
 \[
-\mformula{\linewidth}{
-\mathbb E m_s(j)\le 2^{1-s}\mathbb E m_s(j-1)+
-   (1-2^{1-s}) b_f\mathbb E m_{s-1}(j-1)+O_s(L^{-A_2}).
-}
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\|\mathcal A f_b-\mu_b\|_2^2
+                     \ll E^{2/3}+O(R^{-c})
+}\tag{5}
 \]
-This gives the stronger bound \(\mathbb E m_s(k)\ll_s b_f(b_f+2^{-k})^{s-1}+O_s(L^{-A_2})\) by induction. Indeed the initial term is at most \(2^{-k(s-1)}b_f\), and the mixed terms sum to at most a constant times
+for an absolute \(c>0\). Expand the square and use (3) on products with a common level at most \(R^{o(1)}\). In the Haar integral change variable by the first rotation, using the common cover and then the induced Haar probability. Apply (2) with \(m=1\) to the relative rotation, followed by \(H\)ölder. In particular for a symmetric average and any \(0\le J\le f_b\), Jensen and Cauchy--Schwarz give
 \[
-\mformula{\linewidth}{
-b_f^2\sum_{j=0}^{k-1}2^{-(k-1-j)(s-1)}
-                   (b_f+2^{-j})^{s-2}\ll_s b_f^2 (b_f+2^{-k})^{s-2}.
-}
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\int J\,|\mathcal A g|^2
+  \ll b\|g\|_2^2+
+                 (E^{1/3}+R^{-c/2})\|g\|_4^2.
+}\tag{6}
 \]
 
 \subsection*{3. Transfer of the short tangent tests}
@@ -1888,10 +1905,10 @@ Use a smooth radial majorant of the annulus supported in the double annulus. We 
 \]
 In fact the number of rows is \(O(1+u(H+D^2/R))\). The sum of lengths of row sections divided by \(u\) is at most a constant times the area \(O(HD)\) plus \(O(\sqrt{RH}/u)\). On either side of zero in tangential coordinate the section-length function in the normal variable has boundedly many intervals of monotonicity and maximum \(O(\sqrt{RH})\). Summing by dyadic \(u\le Q_0\), the bound divided by \(RH\) is \(O_C(L^{-A-2})\) on taking \(C_2\) sufficiently large depending on \(C,A\). As the switches partition the annulus, this also bounds the first moment of the discarded orbit fraction, which is enough for fixed higher moments by \(|x^s-y^s|\le s|x-y|\) on \([0,1]\).
 
-For the remaining event take a nonnegative smooth majorant \(f(x)\) given by the sum over primitive \(q\) of smooth bump functions equal to one for \(Q_0\le|q|\le Q,\ |q\cdot\nu_x|\le W\), supported where the ranges have been doubled, using half weight for the two signs. These bumps may be taken even in the projection and radial in \(q\), so \(f\) is unit-invariant. No two nonparallel primitive vectors contribute at a common angle since the determinant would be \(O(QW)<\Delta\). Thus \(f\le1\), \(\operatorname{Lip} f\le R^3\), and
+For the remaining event take a nonnegative smooth majorant \(f(x)\) given by the sum over primitive \(q\) of smooth bump functions equal to one for \(Q_0\le|q|\le Q,\ |q\cdot\nu_x|\le W\), supported where the ranges have been doubled, using half weight for the two signs. These bumps may be taken even in the projection and radial in \(q\), so \(f\) is unit-invariant. No two nonparallel primitive vectors contribute at a common angle since the determinant would be \(O(QW)<\Delta\). Thus \(0\le f(x)\le F_b(a_t k_{-x}B)\) for the fixed enlargement chosen in §2, and
 \(\int f\ll QW\) by summing \(O(W/|q|)\).
 
-To evaluate the left side of (1) with this majorant, fix the \(k\) distinct primes of exact exponent one, their ideal orientations and the \(s\) masks. For each mask \(i\) put \(g_i=\prod_{j:m_{ij}=1}\exp(i\alpha_j)\). Open the \(s\) copies of \(f\). Write \(Q'\) for the product of the \(k\) primes and set \(w_i=Q'g_i^{-1}q_i\in O\). The angular tests are smooth conditions on \(\nu_{\arg z}\cdot w_i/Q'\) at scale \(W\) and on \(|w_i|/Q'\) between \(Q_0/2\) and \(2Q\). They are exactly of the type in \hyperref[ch:shifts]{Several shifts}, (1)--(2), with \(B\) there a fixed multiple of \(Q\), allowing powers of \(L\) in the derivatives. The primitivity test on \(q_i\) is permitted there, and the content of \(w_1\) is at most \((Q')^2\) by multiplying by the conjugate of \(Q'g_1^{-1}\). Its length is at least \(Q_0/2\).
+To evaluate the left side of (1) with this majorant, fix the \(k\) distinct primes of exact exponent one, their ideal orientations and the \(s\) masks. For each mask \(i\) put \(g_i=\prod_{j:m_{ij}=1}\exp(i\alpha_j)\). Open the \(s\) copies of \(f\). Write \(Q'\) for the product of the \(k\) primes and set \(w_i=Q'g_i^{-1}q_i\in O\). The angular tests are smooth conditions on \(\nu_{\arg z}\cdot w_i/Q'\) at scale \(W\) and on \(|w_i|/Q'\) between \(Q_0/2\) and \(2Q\). They are exactly of the type in \hyperref[ch:shifts]{Several shifts}, (1)--(2), with \(B\) there a fixed multiple of \(Q\) and radial scale \(H'=\max(H,W)\). Both the radial and the normal coordinates now have bounded support. Shrinking the radial cutoff to \(H\) and the normal test to \(W\) costs only powers of \(L\) in each fixed derivative, permitted there. The primitivity test on \(q_i\) is permitted there, and the content of \(w_1\) is at most \((Q')^2\) by multiplying by the conjugate of \(Q'g_1^{-1}\). Its length is at least \(Q_0/2\).
 
 Require the fixed ideal states modulo the squares of the selected primes. For all other primes impose no further simple split factor by the upper Bonferroni sum through an even \(J=C_3\ell+O(1)\). At every fixed choice of states, the absolute error in the independent model for this last test is at most
 \[
@@ -1901,7 +1918,7 @@ Require the fixed ideal states modulo the squares of the selected primes. For al
 \]
 The costs of summing the prescribed states in this error, including both orientations, are at most \((\sum u_p)^k/k!\le L^{O(1)}\). Choose \(C_3\) so the total error is \(O(L^{-A-2})\). The congruence modulus uses the selected and Bonferroni primes squared and, if needed, fixed powers of \(Q'\) for testing the \(w_i\). It is at most \(M^{O_s((C_1+C_3)\xi)}\). The total number of terms including residue classes is at most \(M^{O_s((C_1+C_3)\xi)+o(1)}\) by enumeration of the prime products. Take \(\xi\) sufficiently small for the several-shift formula and a power saving in the sum of its remainders. The continuous term factors into the uniform residue model and the Haar average of the masked product, times a radial factor \(O(RH)\). The tests on the \(q_i\) have been summed back to \(f\) in this expression.
 
-In the independent model, conditional on \(K_{\rm mod}=k\), the selected primes in random order have exactly the law of \(k\) independent draws with weights \(w_p\) conditioned on being distinct, with independent fair signs. The collision probability in the unconditioned draw is \(O(k^2 L^{-C_0})\), since \(\sum w_p\asymp\ell\). For the positive integrand we may drop the conditioning at a multiplicative cost of at most two. Apply (4) with \(A_2>A+2\) and \(b_f\ll b\). This proves (1). \(\square\)
+For each prescribed list the average over the independent uniform masks is bounded by (4), since \(B h_{\sigma}=k_{-\sigma} B\). The total probability of the lists and orientations in the residue model is exactly \(\mathbb P(K_{\rm mod}=k)\). This proves (1). \(\square\)
 
 \clearpage\def\partnamehere{Differences and directions in short arcs}\addtocontents{toc}{\protect\partentry{Differences and directions in short arcs}}
 
@@ -2501,7 +2518,7 @@ Finally restrict \(n_{F_0}\) by
 \]
 The complementary weighted sum is \(o(D)\) by inserting that complementary indicator in \(U_F\) (use the Newton expansion for the capped target times the indicator, with the positive error added, and the original upper polynomial for \(F_1\)). Its mean is \(o(1)\) by the tilted tail as in §4, and (6) applies unchanged. Use §3'\(s\) factorial estimate with \(.0005\ell\) for both \(n_{S'}\) and \(n_{F_1}\). Cauchy--Schwarz and the one-point second moment justify the same discard with the weights. The remaining vectors are typical by the two bounds on \(r\), the definition of \(K\) and absence of repeated primes in \(F_0\). This proves (1). \(\square\)
 
-\chunit{bands}{AB}{Auxiliary rotations}{Auxiliary rotations on the circle}
+\chunit{bands}{AB}{Auxiliary rotations}{Auxiliary rotations and a partition of angular frequencies}
 
 Use angular probability measure, writing \(R_\theta f(x)=f(x+\theta)\). Work modulo the six units of \(O\). Fix \(Y=L^s,\ s>0\), and split the rational primes \(p\equiv1\bmod3\) up to \(Y\) into the blocks
 \((Y^{2^{-i-1}},Y^{2^{-i}}]\), \(i\ge0\). Choose a prime element \(\pi_p\) of norm \(p\), and set \(e^{i\theta_p}=\pi_p/\overline{\pi_p}\).
@@ -2563,9 +2580,130 @@ by Mertens' theorem. Pick \(p\) with probabilities \(1/(pW)\) on this range, usi
 
 Condition on the first such \(B\)-tuple. Before conditioning the second tuple to have distinct primes, each of its draws has probability \(O_B(Y^{-\alpha})\) of hitting the first tuple. On the distinctness event every other prime in the second tuple survives in \(N\gamma\), since prime factors above distinct rational primes cannot cancel. Hence \((N\gamma)^{-1}\) on this event is bounded by the product of \(B\) factors, each 1 for a hit and \(Y^{-\alpha}\) otherwise. Its expectation is \(O_B(Y^{-\alpha B})\) and conditioning costs at most two. Cauchy--Schwarz gives (3). The number of prime divisors of \(N\gamma\) is always at most \(2B\).
 
+\subsection*{4. Large primes at the last scales}
+
+For the large-prime part we need only Coleman'\(s\) zero-free region. We give the uniformity in the angular frequency explicitly. For every \(A>0\),
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\sum_{\substack{X<p\le Z\\p\equiv1\bmod3}}
+            (\log p)\cos(j\theta_p)\ll_A X L^{-A}
+ \quad\left(\exp(L^{3/4})\le X<Z\le 2X\le 2R,\
+                       0<|j|\le R^{10},\ 6\mid j\right).
+}\tag{4}
+\]
+Indeed use the character \(\chi((z))=(z/|z|)^{2j}\) on ideals of \(O\). It is well defined since every ideal is principal and the units act trivially. Its finite conductor is one and its infinite parameter in the angular character group has size comparable to \(|j|\). In particular it has infinite order, as is seen at \(2+\sqrt{-3}\) by taking its ratio with the conjugate. Its completed function has gamma shift \(|j|\) and no pole.
+
+By \(M\). \(D\). Coleman, \href{https://www.cambridge.org/core/journals/mathematika/article/abs/zerofree-region-for-the-hecke-lfunctions/4A24AC9D868CD349DFD293392E3F2758}{A zero-free region for the Hecke L-functions}, Theorem 2, also stated in \href{https://arxiv.org/pdf/2008.09677\#page=10}{Khale, O'Kuhn, Panidapu, Sun and Zhang, Theorem 2.5}, all nontrivial zeros \(\rho\) with \(|\Im\rho|\le R^{20}\) satisfy
+\[
+\mformula{\linewidth}{
+\Re\rho\le 1-c L^{-2/3}\ell^{-1/3}.
+}
+\]
+The exceptional real character case is excluded by the nonzero angular parameter. The bounded range of parameters follows also by compactness and nonvanishing on the line one. For the latter apply \(3+4\cos w+\cos(2w)\ge0\) to the Euler products for \(\zeta_K(\sigma),L(\sigma+it,\chi),L(\sigma+2it,\chi^2)\), where \(K\) here is the quadratic field, and let \(\sigma\downarrow1\). The product of their absolute values to powers \(3,4,1\) is at least one, and the last function has no pole.
+
+For clarity, smooth the interval with transitions of length \(X/P\), \(P=L^{A+4}\), at cost \(O((X/P+1)\log X)\) using the at most two prime ideals above each prime, and use this trivial estimate alone for intervals shorter than \(2X/P\). The Mellin transform of the weight in the strip \(-1/2\le\sigma\le2\) is
+\[
+\mformula{\linewidth}{
+\ll X^\sigma(1+|t|)^{-1}(1+|t|/P)^{-2}
+}
+\]
+by integration by parts. Apply Mellin inversion against the negative logarithmic derivative and shift to \(-1/2\). The standard zero count in a unit height interval is \(O(\log(3+|j|+|t|))\), by the partial fraction expansion at \(2+it\) and Stirling'\(s\) estimate for the completed function. The same expansion permits horizontal contours escaping to infinity at distance at least a reciprocal squared logarithm from the zeros. There are no trivial zeros in the strip. The functional equation on the new line costs \(O_A(X^{-1/2}L^2)\). The zero terms up to height \(R^{20}\) cost
+\[
+\mformula{\linewidth}{
+\ll_A X L^2\exp(-c L^{1/12}\ell^{-1/3}),
+}
+\]
+and the higher terms cost \(O_A(XR^{-10})\) by the transform bound. Prime ideal powers of exponent at least two and inert primes cost \(O(\sqrt X\log^2 X)\). The two conjugate terms at a split prime give twice the cosine in (4). This proves the estimate. In particular throughout the stated range, on full blocks \((X,X^2]\) with \(X^2\le R\), partial summation gives
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\sum_{\substack{X<p\le X^2\\p\equiv1\bmod 3}}
+                        (1-\cos(j\theta_p))/p
+                                   =\tfrac12\log 2+o(1).
+}\tag{5}
+\]
+Here and below only split primes are used in rotation blocks.
+
+\subsection*{5. Nested projections in the continuous model}
+
+We describe how to reach the range of (5) starting from much smaller primes. Let
+\[
+\mformula{\linewidth}{
+L^b\le Y_1\le\exp(L^{.90}),\qquad
+            Y_{i+1}=Y_i^2 ,
+}
+\]
+where \(b>0\) is fixed and can be taken large. Stop at the first \(m\) with \(Y_m\ge\exp(L^{.93})\). Thus \(m=O(\ell)\) and \(Y_m\le\exp(2L^{.93})\). Extend the same sequence backwards through \(Y_{1-J}\), where \(J\) is a fixed positive integer to be specified. Put \(\alpha=2^{-J}\).
+
+Take independent blocks \((Y_{h-1},Y_h]\) with at most one selected prime per block as at the start of this chapter. Suppose the selection probabilities satisfy \(c_p\asymp1/p\) uniformly with given absolute constants. Let \(T_i\) be the convolution making all choices through \(Y_i\), starting just above \(Y_{1-J}\), with fair orientations. Write \(\lambda_i(j)\) for its multiplier and
+\[
+\mformula{\linewidth}{
+D_i(j)=\sum_{Y_{1-J}<p\le Y_i}\frac{1-\cos(j\theta_p)}p,\qquad
+ D'_i(j)=\sum_{Y_i^\alpha<p\le Y_i}\frac{1-\cos(j\theta_p)}p .
+}
+\]
+As in (1), \(0\le\lambda_i(j)\le \exp(-c D_i(j))\), with \(c>0\) independent of all block endpoints. Also
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\sup_{6\mid j,\ 0<|j|\le R^{10}}\lambda_m(j)=o(1),
+}\tag{6}
+\]
+since the number of full blocks in (5) above \(\exp(L^{.90})\) and below \(Y_m\) tends to infinity. The support of \(T_i\) consists of \(O(Y_i^2)\) rotations with denominator norms at most \(Y_i^2\). Indeed the product of the upper endpoints is at most \(Y_i^2\), and the numerator in lowest terms is a lattice vector in the indicated disc.
+
+\subsection*{6. A partition with control of the mixed terms}
+
+Fix \(0<\tau<1/4\). There are real even multipliers \(b_i(j)\) with \(b_i\ge0,\ \sum_{i=1}^m b_i=1\), satisfying
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\sum_{i,l=1}^m b_i(j)b_l(j)\lambda_{\max(i,l)}(j)
+                             \le 2\tau
+       \quad(6\mid j,\ 0<|j|\le R^{10}).
+}\tag{7}
+\]
+For \(i\ge2\), applying \(b_i\) to a bounded function \(f\) gives a function of the form \(\mathcal A_{i-1}g_i\). The operators \(\mathcal A_{i-1}\) are symmetric averages over rotations of denominator norm \(Y_i^{O_\tau(1)}\), each a product at a bounded number of primes, with
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\mathbb E_{\sigma,\sigma'} q(\sigma-\sigma')^{-1/2}
+                             \ll_\tau Y_i^{-2000},
+}\tag{8}
+\]
+where \(q\) is as in \hyperref[ch:hecke]{Angular avoidance} and the samples are independent. With \(f_i=b_i f\) in multiplier notation, we have
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\|f_i\|_2\le\|f\|_2,\qquad
+  \|g_i\|_2\ll_\tau\|f\|_2,\qquad
+  \|f_i\|_\infty+\|g_i\|_\infty\ll_\tau L^{K_0}\|f\|_\infty.
+}\tag{9}
+\]
+The estimates on \(g_i\) are required only for \(i\ge2\). The fixed exponent \(K_0\) and the choices of all these operator parameters are independent of \(b\) and \(Y_1\).
+
+Choose \(C>1\) with \(e^{-cC}<\tau\) and \(J\) large enough that \(W_i=\sum_{Y_i^\alpha<p\le Y_i}1/p>10C\) uniformly, by Mertens' theorem. At stage \(i<m\) use the operator of §§2--3 on this last range with probabilities \(1/(pW_i)\), taking \(B\) distinct draws with fair signs, \(\alpha B>8000\). Denote it by \(\mathcal A_i\), with multiplier \(a_i(j)\). Section 3 gives (8) at index \(i+1\). Whenever \(D_i(j)\le C\), we have \(a_i(j)\ge c_1=(9/10)^B/2>0\) for sufficiently large \(R\). Moreover
+\[
+\mformula{\linewidth}{
+1-a_i(j)^2\le 4 B D'_i(j)/W_i.
+}
+\]
+Indeed conditional on the primes the multiplier is the product of their cosines. One minus this product is at most the sum of one minus the individual cosines, and conditioning on distinctness costs at most two.
+
+For a sufficiently large fixed integer \(d_0\) set
+\[
+\mformula{\linewidth}{
+r_i=1-(1-a_i^2)^{d_0}\quad(i<m),\qquad r_m=0,\qquad
+ b_i=(1-r_i)\prod_{l<i}r_l .
+}
+\]
+These are nonnegative and the sum of the \(b_i\) telescopes to one. Over \(i<m\) with \(D_i\le C\), the sum of the \(D'_i\) is at most \(JC\), by monotonicity of \(D_i\) and the overlap of the last \(J\) blocks. Thus the sum of the \(b_i\) over these indices is at most
+\[
+\mformula{\linewidth}{
+(1-c_1^2)^{d_0-1}\,4BJC/\min W_i\le\tau
+}
+\]
+on choosing \(d_0\) large. Every pair in (7) either has both indices in this initial range or has multiplier at most \(\tau\) by (6) and the exponential bound. This proves (7).
+
+For \(i\ge2\) take one factor \(a_{i-1}\) out of \(r_{i-1}\) by polynomial division. The remaining polynomial is bounded on \([-1,1]\) by a constant depending only on the choices just made. Parseval gives both \(L^2\) bounds. Each polynomial in a probability average has operator norm on bounded functions at most the sum of the absolute coefficients. Multiplying at most \(O(\ell)\) such fixed bounds gives (9). The initial multiplier \(b_1=1-r_1\) alone has bounded operator norm on bounded functions, independently of \(R\). This proves all the assertions. \(\square\)
+
 \chunit{angles}{RA}{Relative angles on regular windows}{Relative angular estimate on regular windows}
 
-Use \hyperref[ch:regular]{Regular windows} (RW), \hyperref[ch:bands]{Auxiliary rotations} (AB) and \hyperref[ch:windows]{Four windows} (FW). The prime estimate used here is \hyperref[ch:hecke]{Angular avoidance}, (2), for primes in fixed sufficiently high intervals \(L^b<p\le L^{2b}\), with \(w_p\) replaced by \(1/p\), as given by the dyadic estimate there.
+Use \hyperref[ch:regular]{Regular windows} (RW), \hyperref[ch:bands]{Auxiliary rotations} (AB), \hyperref[ch:windows]{Four windows} (FW), \hyperref[ch:sampling]{Sampling} (AS) and \hyperref[ch:hecke]{Angular avoidance} (HA).
 
 Let \(H,T,D,R_0,C,u,A\) be as in RW, and \(I\) a shell \(||z|-R_0|\le H\). Let \(U\) be a union of cells of an angular mesh of lengths comparable to \(T/R\), all regular at exponent \(u\). Put \(a=|U|\) in angular probability and
 \(p_m(U)=\#\{z:Nz=m,\arg z\in U\}/r(m)\).
@@ -2587,224 +2725,432 @@ Here \(m\in I\) means \(|\sqrt m-R_0|\le H\). The outer constant is independent 
 
 In particular on eligible cells with \(a=o(1)\) and \(a\ge L^{-A+1}\), any set of typical labels for which \(p_m(U)\gg1\) has weight \(o(RH a)\). Conversely, if cells covering an angular fraction \(a\) each contain the differences of two sets of \(\gg D\) sites as in (RW.1), in the same annulus, the total weight of the labels present in those cells is \(\gg_\varepsilon RH a/\varepsilon\) for \(a\le\varepsilon\), up to the exceptional error. More precisely it is at least \(c RH a^2/(a^2+\varepsilon a+O_\varepsilon(L^{-A}))\) when the exceptional cells of RW have fraction \(o(a)\), with \(c\) independent of \(\varepsilon\). This follows by Cauchy--Schwarz applied to \(\sqrt L\sum p_m(U)\), which is \(\gg RH a\) by (RW.1). Allow fixed changes of the two mesh sizes or bounded overlap in this observation.
 
-\subsection*{1. Two projections}
-
-We use a smooth nonnegative radial majorant of the shell and divide the weighted lattice sum by the ordinary integral of that majorant in units of \(\Delta\), of size \(\asymp RH\). Denote the resulting unweighted discrete measure by \(\mu\). Use the norm weight \(\mathcal W\) of RW with the geometric exponent decreased to \(u/10\), and put \(\nu=\mathcal W\mu\). All fixed inverse-power tolerances in RW may be chosen stronger than \(L^{-A}\), for example \(L^{-10A-100}\). The mean \(c_{\mathcal W}\asymp1\) is then fixed independently of the subsequent angular approximation tolerances.
-
-Majorize or minorize \(1_U\) by a smooth function taking values in \([0,1]\), supported on fixed enlargements of the mesh cells, and average this function over the six units to obtain \(f\). Arrange \(|\int f-a|\le\tau a\) for a small fixed tolerance \(\tau\) by using transition widths a sufficiently small fixed multiple of \(T/R\) at cell boundaries. We have \(\int f=O(a),\ \|f\|_2^2\ll a\), and each derivative of order \(j\) is \(O_j((R/T)^j)\). The support is regular at \(9u/10\). For the orthogonal projection \(P\) onto functions of the norm in \(L^2(\nu)\), using the majorant, the left side of (1) divided by \(RH\) is bounded by a constant times
-\(\|P f\|_{L^2(\nu)}^2+O(L^{-A})\) by RW, using its exceptional vector estimate with an extra power for the weight \(\sqrt L\). We will use two other orthogonal projections \(P_i\) which average prime orientations at fixed norms. Both satisfy \(PP_i=P\).
-
-The first projection \(P_1\) uses the small blocks in RW (2) up to \(Y=L^s\), with \(s>0\) to be taken sufficiently small. The model convolution \(T_1\) is exactly that in AB for these blocks. Indeed the \(\mathcal W\)-tilted law there is the simple-factor tilt, and the largest prime in each block is selected if present with exponent one. In particular the multiplier \(\lambda_1(j)\) belongs to \([0,1]\) and satisfies (AB.1).
-
-The second projection \(P_2\) uses only a fixed number \(J\) of blocks
-\[
-\mformula{\linewidth}{
-L^{2^i b}<p\le L^{2^{i+1} b},\qquad 0\le i<J ,
-}
-\]
-with \(b>B_0\) sufficiently large, where \(B_0\) is from RW. For simplicity select a prime in a block only when there is exactly one prime with \(p\parallel N(z)\) there. The choices depend only on the norm. The number of possible rotations is at most \(L^{B_2}\) for a fixed \(B_2\) depending on \(b,J\). Let \(T_2\) be the convolution with probabilities \(m_\rho/c_{\mathcal W}\), \(m_\rho=\mathbb E\mathcal W a_\rho\), where \(a_\rho\) is now the second projection'\(s\) transition probability.
-
-The normalized tilted model on these blocks differs in total variation by \(o(1)\) from independent local factors tilted by \(2^{-1_{p\mid N}}\). This follows by removing the Newton error and the cap of RW §3, of model first-moment errors \(o(1)\) after normalization. For the cap use the \(2^{-n_{F_0}}\)-tilted tail of fixed relative size. In the latter product law the probabilities of a simple factor are \(1/p+O(1/p^2)\). In any one block the probability of exactly one success is bounded below by an absolute positive constant, and conditional on this the prime has weights proportional to \(1/p+O(1/p^2)\). Each sign is fair. Therefore by the angular prime estimate the nonzero multipliers of \(T_2\) at \(|j|\le R^{10},6\mid j\), have absolute value at most
+We prove at the same time a version for larger volumes. Put \(T=\sqrt{RH},\ D=HT\), allow \(R_0\asymp R\), and assume
 \[
 \mformula{\dimexpr\linewidth-4.5em\relax}{
-(1-c)^J+o(1)
+L^{C_*}\le D\le\exp(L^{.90}),
 }\tag{2}
 \]
-for an absolute \(c>0\). This uses the probability \(1/2\) of keeping the old orientation at the chosen prime.
+where \(C_*\) is sufficiently large depending on the desired tolerance and fixed geometric constants. In this range the sum in (1a) may include \textbf{all} represented \(m\), and \(U\) may include irregular directions. The error \(O_\varepsilon(L^{-A})\) inside parentheses is replaced by \(O_\varepsilon(D^{-3/4})\). We call these the narrow and the wider cases respectively, using (2) for the latter. The saving \(3/4>2/3\) will allow summation over scales.
 
-Using this threshold \(\tau>0\), take \(J\) large enough for (2) to be \(<\tau\). Use a fixed polynomial \(F\) from AB §1 satisfying \(0\le F\le1,\ F(1)=1\), with errors \(<\tau\) below \(\tau/2\) and above \(\tau\) in the two approximations to 0 and 1. Put
-\[
-\mformula{\linewidth}{
-f_2=F(T_1)f,\qquad f_1=f-f_2.
-}
-\]
-These functions are combinations of translates of \(f\) with bounded total coefficients, bounds allowed to depend on \(\tau\). They satisfy
+The main difficulty is the number of rotations. At the large primes where (AB.4) applies, even one block can give far more rotations than there are sites per window. We use a nested sequence of projections. In each mixed term it suffices to average one argument, at a scale supplied by the immediately preceding block. The estimate on the continuous circle is (AB.7).
+
+\subsection*{1. The measures and the projections}
+
+Use a fixed smooth radial majorant \(\varphi\) of the shell, supported in a fixed enlargement, and put \(\mu=M_0^{-1}\sum_{z\in O}\varphi(z)\delta_z\), \(M_0=\Delta^{-1}\int\varphi\asymp RH\), as in AS. Put \(\nu=W\mu\), where the nonnegative weight \(W\) depends only on the norm. Its residue-model mean is denoted by \(c_W\). Model expectations use independent uniform residues at prime powers.
+
+\par\noindent\makebox[1.45em][l]{\color{accent}\textbullet}In the narrow case take \(W=\mathcal W\) of (RW.5) with the regularity exponent decreased to \(u/10\). Use exceptional powers larger than \(10A+100\) in the initial choices of RW. The positive constant \(c_W\asymp1\) may depend on those choices. The same holds for upper bounds on it, which we fix before the angular tolerance.
+
+\par\noindent\makebox[1.45em][l]{\color{accent}\textbullet}In (2) let \(Z_*=R^{1/\ell^5}\), \(F_1=(Z_*,R^\gamma]\) with fixed sufficiently small \(\gamma>0\), and put
 \[
 \mformula{\dimexpr\linewidth-4.5em\relax}{
-\begin{aligned}
- \langle f_1,T_1 f_1\rangle&\ll \tau a,\\
- \langle f_2,T_2 f_2\rangle&\le (\textstyle\int f)^2+O(\tau a)+O_\tau(R^{-2}).
- \end{aligned}
+W=\sqrt L\, 2^{-n_{\le Z_*}}\,U_1 .
 }\tag{3}
 \]
-Use the multipliers separately, noting \(\int f_2=\int f\), and use the derivative bound for the Fourier tail. All norms and integrals in (3) are continuous. The supports of both functions are regular at \(u/2\) on taking \(s\) sufficiently small. In fact any translate used has unit complex multiplier with denominator norm at most \(L^{O_F(s)}\). Multiplying a short tangent vector at the new angle by the inverse rotation and its rational denominator produces a nonzero lattice vector in the original frame at a loss of at most that factor. The same holds on a fixed mesh enlargement for large \(R\).
+Here and throughout only split primes are counted, \(n_{\le Z_*}\) counts distinct prime divisors of the norm in this range, and \(U_1\) is the \textbf{unnormalized} upper polynomial of \hyperref[ch:local]{Local differences} (LD), §2.1, on \(F_1\), at fixed absolute block accuracy. Thus \(W\ge\sqrt L/r(Nz)\), and \(c_W\asymp1\) with bounds depending only on the fixed \(\gamma\) and block accuracy. In particular these are independent of \(C_*\). For \(1\le l\le 8\) the model and annular moments of \(W\) are \(O(L^{l/2+o(1)})\), by dropping the first prime factor and using the block moment bound on \(F_1\) and the one-point estimate of AS. We choose \(\gamma\) small enough for these estimates and the fixed level requirements of §6. In both cases \(\nu(1)=c_W+O_N(L^{-N})\) for every fixed \(N\) by the polynomial approximation in §3.
 
-We claim that for each \(i\)
+Fix a small angular tolerance \(\tau\). Apply AB §§5--6 with \(Y_1=L^b\) in the narrow case and \(Y_1=D^{1/1000}\) in (2). The constant \(b\) or the lower bound \(C_*\) can be taken sufficiently large that \(Y_{1-J}\ge L^{B_0+2}\) with \(B_0\) as in RW, or with \(B_0\) an arbitrarily large fixed constant in (2). All selected primes are below \(Z_*\). At each norm select a prime in a block only if exactly one prime in that block divides the norm to exponent one. For each \(i=1,\ldots,m\), let \(P_i\) resample independently the orientations at the selected primes in all blocks through \(Y_i\), uniformly over the two possibilities. The choice of a prime depends only on the norm. Choose the same generators as in AB. These averages are orthogonal projections on \(L^2(\nu)\), since on each orbit of the switches the weight and radial factor are constant. If \(P\) is the projection onto functions of the norm, then
 \[
 \mformula{\dimexpr\linewidth-4.5em\relax}{
-\left|\|P_i f_i\|_{L^2(\nu)}^2
-            -c_{\mathcal W}\langle f_i,T_i f_i\rangle\right|
-              \le \tau a+O_\tau(L^{-A}).
+PP_i=P,\qquad P_iP_j=P_{\max(i,j)}.
 }\tag{4}
 \]
-Indeed (4), (3) and \(PP_i=P\), by the triangle inequality and then squaring, give
+The identity follows from averaging independent binary coordinates, also when some blocks act trivially. We use (4) on a product with an additional real angular variable, keeping that variable fixed.
+
+For \(P_i\) let \(a_\rho(z)\) be the probability of rotation by \(\rho\) from \(z\). The dependence on \(i\) will be implicit. Set
 \[
 \mformula{\linewidth}{
-\|P f\|_{L^2(\nu)}^2\le c_{\mathcal W}\left(\int f\right)^2
-                     +O(\sqrt\tau\,a)+O_\tau(L^{-A}).
+m_\rho=\mathbb E W a_\rho,\qquad
+     T_i^{\,0}=\sum_\rho (m_\rho/c_W)\,R_\rho .
 }
 \]
-Here one can use \(2xy\le\sqrt\tau\,x^2+\tau^{-1/2}y^2\) with the first term \(x=\|P_2 f_2\|\). The total mass of \(\nu\) is \(c_{\mathcal W}+o(1)\) by \hyperref[ch:sampling]{Sampling} and RW §3. Also
-\(\int f\,d\nu=c_{\mathcal W}\int f+O(\tau a)+O_\tau(L^{-A})\), where the first integral uses \(f(\arg z)\). This follows by the small-projection smoothing below with second factor identically one, or by its unmarked version. Consequently \(\|P f-a\|_{L^2(\nu)}^2\ll\sqrt\tau\,a+O_\tau(L^{-A})\). On each norm class the actual fraction lies between the two projected functions. Multiplying by its multiplicity and the majorizing weight, and paying for any exceptional vectors by their count times \(\sqrt L\), proves (1a) on taking \(\tau\) sufficiently small, hence also (1).
+Under the independent model tilted by \(2^{-1_{p\mid N(z)}}\) at the block primes, the simple factors have probabilities \(1/p+O(1/p^2)\) and fair signs. The probability of selection of \(p\) is comparable to \(1/p\), by independence and the bounded reciprocal sum in a block. These choices give exactly the convolution \(T_i\) of AB. In (2) we have \(T_i^{\,0}=T_i\). In the narrow case their probability lists differ in total variation by \(O(L^{-c})\) for a fixed \(c>0\), uniformly in \(i\). Indeed the normalized tilted measure on \(F_0\) in RW differs from the uncapped tilt by this amount. The Newton error has arbitrary inverse-power size. Under the uncapped tilt the mean of \(n_{F_0}\) is \((.5+o(1))\ell\), and exceeding the cap requires \(n_{F_0}\le(.34/\log2+o(1))\ell\). The latter constant is strictly smaller than \(1/2\), so the independent exponential moment bound gives the asserted power. Projection to any sublist preserves the bound.
 
-\subsection*{2. Smoothing and the small projection}
-
-Use a smooth even angular probability kernel \(K\) supported on \(|x|\le b_* T/R\) with \(b_*>0\) sufficiently small and fixed. Set
+Use an even nonnegative angular kernel \(K\) of integral one and width \(b_* T/R\), with a fixed smooth profile, \(b_*>0\) sufficiently small and fixed. Give \((z,t)\) the measure \(d\nu(z)K(t)\,dt\), using angular probability throughout. Write \(\mathcal E f(z,t)=f(\arg z+t)\). For a statistic \(H\) on the annulus put
 \[
 \mformula{\linewidth}{
-d_\rho(x)= \int K(x-\arg z)
-                   (\mathcal W(z)a_\rho(z)-m_\rho)\,d\mu(z).
+D_H(x)=\int K(x-\arg z) H(z)\,d\mu(z)
+             =D^{-1}\sum_z k_x(z) H(z).
 }
 \]
-Here \(a_\rho,m_\rho\) refer to the projection in question. For regular \(x\) at \(u/5\), the same integral with weight one equals \(1+o(1)\) uniformly by reduced basis quadrature. The integral with \(\mathcal W\) is \(O(1)\) outside a regular set of measure \(O(L^{-10A-100})\) by RW (2) without marks. The linear bounds under angular integration remain valid with \(O(L^{-A-2})\) error when the bad set is included. Indeed the second moment integrated on the regular arcs is \(O(L)\) by the unweighted density bound, Cauchy--Schwarz and the one-point second moment of \(\mathcal W\). Constants here can be made independent of \(b_*\) in the leading upper bound by normalizing the kernel, with the threshold for \(R\) depending on \(b_*\).
-
-Insert the common angular smoothing in \(\langle f_i,P_i f_i\rangle_\nu\). The product error is \(O_F(b_*)\) supported on a set of first-coordinate measure \(O_F(a)\), since at least the original or the perturbed first factor is nonzero. This set is regular at \(u/3\). The density estimates show that the contribution is at most \(O_F(b_* a)+O_\tau(L^{-A-2})\). The difference in (4), apart from this and an \(o(a)\) term for the unweighted density, is now
+In the subscript \(H\) here is a function. The kernels \(k_x\) include the radial majorant, are \(O_{b_*}(1)\) and have fixed scaled smoothness. We have
 \[
 \mformula{\dimexpr\linewidth-4.5em\relax}{
-\int f_i(x)\sum_\rho d_\rho(x) f_i(x+\rho)\,dx .
+\langle\mathcal E f,P_i\mathcal E g\rangle
+        =\int f(x)\sum_\rho D_{W a_\rho}(x)\,g(x+\rho)\,dx.
 }\tag{5}
 \]
-For the small projection (RW.2) with a sufficiently small tolerance bounds (5) as required. The choice of \(s\) is made after \(F,b_*\) and the tolerance here. These choices are independent of the long auxiliary rotations used next.
+All functions used in this proof can be taken real. In particular the row and column sums of this positive kernel are \(D_W\), by self-adjointness.
 
-\subsection*{3. Auxiliary averaging for the second projection}
+\subsection*{2. Preparing the angular functions}
 
-Use a smooth gate \(G\) as in (FW.1) equal to one on the support of \(f_2\), zero outside regularity at \(u/5\), for instance with shortest-length cutoff \(L^{u/4}/D\). Insert \(G(x)G(x+\rho)\) into (5). For any fixed \(A_3\) there is a probability average \(\mathcal A\) of rotations \(\sigma\) with denominators at most a fixed power of \(L\), for which
+In the narrow case take smooth upper and lower approximations of \(1_U\), with transitions confined to a sufficiently small fixed multiple of \(T/R\) around each endpoint, and average over the six units. Use either resulting function \(f\) in what follows. We have \(0\le f\le1,\ |\int f-a|\le\tau a,\ \|f\|_2^2\ll a\), and the support is regular at \(9u/10\) because the scaled shears on fixed mesh enlargements are bounded. The derivative is \(O_\tau(R/T)\). Use the smooth gate \(G\) of (FW.1) with cutoff \(L^{u/4}/D\). It equals one on this support and vanishes outside regularity at \(u/5\). By (RW.2) without marks,
 \[
 \mformula{\dimexpr\linewidth-4.5em\relax}{
-\mathbb E_{\sigma,\sigma'} Q(\sigma-\sigma')^{-1/2}\ll L^{-A_3}.
+\|\mathcal E(G h)\|^2
+        \ll \|h\|_2^2+O_\tau(L^{-3A-10})\|h\|_\infty^2.
 }\tag{6}
 \]
-Here the quotient rotation is \(\gamma/\bar\gamma\) in lowest terms, \(Q=N\gamma\). Also, for any fixed \(\delta>0\) we can write
+The constant on the main term is fixed independently of the angular tolerances. Indeed \(D_W\) is bounded on the gated region outside the exceptional set of RW. There its integral on the exceptional set is bounded by Cauchy--Schwarz, since \(\int G^2 D_W^2\ll_{b_*}L\) by the unweighted regular site bound and the one-point second moment. Here we use the arbitrarily small fixed unmarked tolerance provided by RW. Constants in the error may depend on the fixed profile.
+
+For an initial projection \(P_*\) use the small blocks and marks in (RW.2) through \(Y=L^s\), with \(s>0\) sufficiently small. Write \(T_*\) for the corresponding model transition with probabilities \(\mathbb E(W a_\rho)/c_W\). This is the first convolution of AB by the exact simple-factor tilt on the small primes. Let
+\[
+\mformula{\linewidth}{
+f_+=F(T_*)f,\qquad f_-=f-f_+ ,
+}
+\]
+with the polynomial cutoff (AB.2). Both functions are uniformly bounded for fixed \(\tau\), have squared \(L^2\) norm \(O(a)\) and are supported on a union of translates regular at \(u/2\). To check regularity, pull a short tangent vector back by the inverse rotation and multiply by its rational denominator. This produces a nonzero lattice vector in the old frame at a cost of at most \(L^{2ds}\), with \(d\) the fixed degree in (AB.2). Choose \(s\) small enough. These supports need not have measure \(O(a)\). Instead their \(L^1\) norms are \(O_\tau(a)\) by the total coefficient bound.
+
+The multiplier bound gives \(\langle f_-,T_* f_-\rangle\ll\tau a\). Apply (5) with \(P_*\) and (RW.2) to obtain
 \[
 \mformula{\dimexpr\linewidth-4.5em\relax}{
-f_2=\mathcal A g+e,\qquad
-              \|e\|_2\le\delta\sqrt a,\quad
-              \|g\|_2\ll\sqrt a,\quad \|g\|_\infty+\|e\|_\infty\ll1.
+\|P\mathcal E f_-\|^2
+       \le \|P_*\mathcal E f_-\|^2
+       \ll \tau a+O_\tau(L^{-2A-5}).
 }\tag{7}
 \]
-We explain a detail about the small multiplier tail in (7). Choose another cutoff \(0<\tau'<\tau/2\) so that \(F(x)\ll_F x\) gives \(\sup_{x\le\tau'}F(x)\le c\delta\). Here \(F(0)=0\). For \(\lambda_1(j)\ge\tau'\), the auxiliary rotations of AB §§2--3 at \(Y=L^s\) have multiplier bounded below by a fixed positive constant and satisfy (6), using sufficiently many primes dependent on \(A_3,s,\tau'\). Use their polynomial inverse to a sufficiently small fixed tolerance. Equivalently take \(e=(I-\mathcal A^2)^m f_2,\ g=\sum_{r<m}\mathcal A(I-\mathcal A^2)^r f_2\). This gives (7) on the two frequency ranges, with constants permitted to depend on these fixed choices.
+Indeed the sum of absolute errors of the marked densities can be taken smaller than any fixed multiple of \(\tau\), paying \(\|f_-\|_1\|f_-\|_\infty\), and on the exceptional region use the same estimate as for (6). In (RW.2) take the scaled polar profile of \(k_x\), whose normalized integral is one. The profile can also be replaced by its limiting profile with a power-saving error in \(R\) on regular windows, by the polar change of variables. First fix the polynomial, \(b_*\) and the marked tolerance, then take \(s\) small enough. Thus none of these choices depend on the initial large block \(Y_1\).
 
-The term with \(e(x+\rho)\) in (5) after the gate insertion is \(O(\delta a)+O_\delta(L^{-A-1})\). Indeed use Cauchy--Schwarz with the positive majorant obtained by replacing the difference in \(d_\rho\) by a sum. Its row and column sums on the gated region are bounded by the two density estimates of §2, with the indicated exceptional errors. For column sums this uses reversibility of the rotation projection, the norm dependence of \(\mathcal W\) and the common angular kernel. Choose \(\delta\) sufficiently small before the long auxiliary construction. In particular, no empirical norm of an ungated inverse polynomial on a short tangent is required.
-
-After Cauchy--Schwarz in \(x\) and Jensen in \(\sigma\), the squared contribution with \(\mathcal A g\), divided by \(\|f_2\|_2^2\) if nonzero, is at most
+There is a symmetric auxiliary average \(\mathcal A_0\) with
+\(\mathbb E q(\sigma-\sigma')^{-1/2}\ll Y_1^{-2000}\) and
 \[
 \mformula{\dimexpr\linewidth-4.5em\relax}{
-\sum_{\rho,\rho'} \int g(y+\rho)g(y+\rho')\,
-       \mathbb E_\sigma
-         [G(x)^2 G(x+\rho)G(x+\rho') d_\rho(x)d_{\rho'}(x)]\,dy ,
-                  \qquad x=y-\sigma.
+f^\circ=\mathcal A_0 g_1^\circ,\qquad
+       \|f_+-f^\circ\|_2\le\tau\sqrt a,\qquad
+       f^\circ=F^\circ f
 }\tag{8}
 \]
-We prove an \(o(a)+O(L^{-2A-4})\) bound here whenever \(a\ge L^{-A-1}\). The argument actually gives this additive precision for all \(a\). All constants multiplying terms which tend to zero may depend on the auxiliary choices.
+where \(F^\circ\) is an even multiplier between zero and one, equal to one at zero. Also \(\|g_1^\circ\|_2\ll_\tau\sqrt a\) and \(\|g_1^\circ\|_\infty+\|f^\circ\|_\infty\ll_\tau1\), allowing constants depending on \(b,s\). Indeed take \(t_0>0\) so that \(F(t)\) is sufficiently small on \([0,t_0]\), and apply (AB.3) with \(A=2000b\) and \(t=t_0\). Its multiplier is bounded below by a fixed positive number on \(\{\lambda_*\ge t_0\}\), where \(\lambda_*\) is the multiplier of \(T_*\). Set
+\[
+\mformula{\linewidth}{
+f^\circ=(I-(I-\mathcal A_0^2)^l)f_+
+}
+\]
+with \(l\) sufficiently large and fixed. The polynomial is divisible by \(\mathcal A_0\) and has the required approximation on both ranges by Parseval. By (6) we can therefore replace \(\mathcal E f_+\) by \(\mathcal E(G f^\circ)\) at squared cost \(O(\tau^2a)+O_\tau(L^{-2A-5})\).
 
-\subsection*{4. Equal points and the model covariance}
+In (2) we instead take \(f\) to be \(1_U-a\) averaged over the units. Put \(f^\circ=f\), and use (FW.1) with cutoff \(\rho_0=D^{-.99}\). We have \(\|f\|_2^2\le a\). We pay for inserting \(G\) below. In particular in this case there is no \(P_*\) or \(\mathcal A_0\).
 
-Put \(H_\rho(z)=\mathcal W(z)a_\rho(z)-m_\rho\), with \(C_{\rho\rho'}(h)=\mathbb E H_\rho(z)H_{\rho'}(z+h)\). The expectation here is over the \emph{same} residue base at the two sites. Write \(k_x(z)\) for the smooth kernel in \(d_\rho(x)\), including the radial weight, so the sum is \(D^{-1}\sum_z k_x(z) H_\rho(z)\), \(k_x\ll_{b_*}1\). For the equal-point terms of (8), take absolute values and use
+In both cases put \(f_i=b_i f^\circ\) in multiplier notation using AB §6. Thus \(f^\circ=\sum_i f_i\). For \(i\ge2\) write \(f_i=\mathcal A_{i-1}g_i\) as there. In the narrow case also \(f_1=\mathcal A_0g_1\), with \(g_1=b_1g_1^\circ\). In particular
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\|f_i\|_2+\|g_i\|_2\ll_\tau\sqrt a,\qquad
+ \|f_i\|_\infty+\|g_i\|_\infty\ll_\tau L^{K_0}.
+}\tag{9}
+\]
+We omit \(g_1\) from this assertion in (2). In (2) the sharper \(\|f_1\|_\infty\ll_\tau1\) holds. Choose \(b\), or \(C_*\) in (2), sufficiently large after \(K_0\) is fixed. The extra filter (8) in the narrow case is applied only once and changes constants but no exponent in (9).
+
+For reference put
+\[
+\mformula{\linewidth}{
+\mathfrak e_j=
+ \begin{cases}
+    \ell^{-j} a+ L^{-A-j} &\text{in the narrow case},\\
+    \ell^{-j} a+ D^{-3/4}\ell^{-j} &\text{in (2)}.
+ \end{cases}
+}
+\]
+Fixed stronger powers will be used when taking square roots. We shall prove for \(i\le j\)
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\langle\mathcal E(G f_i),P_j\mathcal E(G f_j)\rangle
+              = c_W\langle f_i,T_j f_j\rangle
+                      +O_\tau(\mathfrak e_4).
+}\tag{10}
+\]
+Errors with constants depending on fixed parameters are harmless since \(m=O(\ell)\). We give the estimates for (10) before combining the projections.
+
+\subsection*{3. Simultaneous polynomial approximation}
+
+Fix the projection index \(j\) in (10) and use its marks \(a_\rho\). We give the error bounds in a form independent of the number of marks. There are real congruence polynomials \(U_\rho\) with
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\sum_\rho |W a_\rho-U_\rho|\le E,\qquad
+       \mathbb E E^l+\int E^l\,d\mu=O_N(L^{-N})
+       \quad(1\le l\le 4)
+}\tag{11}
+\]
+for every fixed \(N\), with \(E\) a nonnegative congruence polynomial. Their levels are \(R^{C\gamma+o(1)}\) with \(C\) fixed by the \(F_1\) blocks. No approximation of \(U_1\) on \(F_1\) is needed. In (11) the subscript of \(U_\rho\) always denotes a rotation.
+
+Indeed on primes through \(Z_*\), record the two split valuations truncated at two, with a prime called active if it divides the norm. Let \(n\) count all active primes in that range, \(l_0=\lceil\ell^2\rceil\). In the narrow case first replace the upper polynomial for the cap by the exact cap, with the error envelope of LD §2.2. The remaining vector of weights, apart from the common \(F_1\) polynomial, has sum of absolute values \(\le L^{C}\). Apply subset inversion on the active lists through order \(l_0\), as in RW §3. The sum of absolute coefficients over the output coordinates of a prescribed sublist of size \(l\) is at most \(L^C2^l\) by the triangle inequality applied to its subsets. Thus the \textbf{sum} of the absolute errors has a common envelope
+\[
+\mformula{\linewidth}{
+O(L^C)\,3^{l_0+1}\binom n{l_0+1} U_1 ,
+}
+\]
+where the unnormalized \(U_1\) of (3) can be used in both cases, absorbing fixed logarithmic factors. This also covers the cap error, using \(n_{F_0}\le n\). Its fixed model moments are smaller than any inverse power, since \(\mathbb E A^n\le L^{O_A(1)}\) for fixed \(A\ge1\) and we may insert \(2^{n-l_0}\) on the exceptional range. The level contributed by all these tests is \(Z_*^{O(\ell^2)}=R^{o(1)}\). Products of bounded order have the coefficient bounds of LD, and AS gives (11). This proves also the mass assertion in §1 by summing the polynomials and their errors.
+
+Write \(m'_\rho=\mathbb E U_\rho,\ H_\rho=U_\rho-m'_\rho,\ d_\rho=D_{H_\rho}\). The smoothed expression (5) with \(G f_i,G f_j\) can be written
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+c_W\langle G f_i,T_j^{\,0}(G f_j)\rangle
+      +\int G(x) f_i(x)\sum_\rho d_\rho(x)G(x+\rho)f_j(x+\rho)\,dx
+      +O_\tau(\mathfrak e_4).
+}\tag{12}
+\]
+On the support of \(G\) we have \(D_1=1+O(L^{-c})\) by reduced-basis quadrature, using \(D^{-.01}\) for the error in (2) and constants depending on \(b_*\). Here \(D_1\) denotes the angular density for the constant weight one. The resulting error is \(O_\tau(L^{-c}a)\) by (9), since \(\sum |m'_\rho|=O(1)\). The mean-list error and replacement of \(T_j^{\,0}\) by \(T_j\) cost \(O_\tau(L^{-c}a)\) too, by §1 and (11). The empirical error in the narrow case is \(O_N(L^{-N})\) by (9) and (11), taking \(N\) larger before using (9). In (2) its absolute value is at most
+\[
+\mformula{\linewidth}{
+\|f_j\|_\infty\int |f_i(x)|D_E(x)\,dx .
+}
+\]
+Here \(\|f_i\|_1\le O_\tau(L^{K_0}a)\) by the same coefficient bound as for (AB.9) and the construction from \(1_U-a\). Apply (AS.2) and (11). For any fixed \(N\) after allowing for (9), the bound is
+\[
+\mformula{\linewidth}{
+O_N(L^{-N})(a+\sqrt{a/D})+O(R^{-\kappa})
+}
+\]
+with \(\kappa>0\). On the exceptional set of AS we used the pointwise \(R^{o(1)}\) bound for the envelope on nonzero vectors in the shell, as in LD §2. This proves (12), including for \(a\) much smaller than every power of \(L^{-1}\).
+
+In the main term of (12) the gates may be removed at cost \(O_\tau(\mathfrak e_4)\). In (2) their exceptional angular measure is \(O(D^{-.98})\) by (FW.4), so (9) gives the assertion on taking \(C_*\) sufficiently large. In the narrow case \(1-G\) is dominated by the majorant \(f_b\) of HA §2 with parameters \(Q\ll L^{u/4}/H,\ W'\ll L^{u/4}/T\) and \(Q W'\ll L^{u/2}/D\). Apply (HA.6) to each \(f_l=\mathcal A_{l-1}g_l\), including (8) for the first. This gives
+\[
+\mformula{\linewidth}{
+\|(1-G) f_l\|_2^2
+          \ll_\tau L^{u/2} a/D+
+             (Y_l^{-600}+R^{-c})L^{2K_0}.
+}
+\]
+Taking \(b\) large and \(u<.001\), Cauchy--Schwarz gives the desired assertion. The exponent \(b\) here is the one defining \(Y_1=L^b\), unrelated to the product of the two tangent parameters in HA.
+
+For \(i=j=1\) in (2) the centered integral in (12) is
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\ll_\tau Y_1^2\big(\sqrt{a L^{C}/D}+R^{-\kappa}\big)
+                  \ll_\tau\mathfrak e_4.
+}\tag{13}
+\]
+Indeed each \(H_\rho\) has second moment \(O(L^{C})\) with an absolute exponent by (3) and (11). Apply (AS.2) to each term, using the bounded supremum of \(f_1\), \(Y_1=D^{1/1000}\) and Young'\(s\) inequality. The saving in \(R\) follows since \(D=R^{o(1)}\).
+
+For all other pairs write \(f_j=\mathcal A_{j-1}g_j\). Apply Cauchy--Schwarz to the factor \(f_i\) in (12), then Jensen to the average over \(\sigma\) in \(\mathcal A_{j-1}\). With \(y=x+\sigma\), the square of the centered integral is at most \(\|f_i\|_2^2\) times
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\sum_{\rho,\rho'}\int g_j(y+\rho)g_j(y+\rho')
+     \mathbb E_\sigma\left[
+       G(x)^2G(x+\rho)G(x+\rho')d_\rho(x)d_{\rho'}(x)
+                      \right]\,dy,\qquad x=y-\sigma .
+}\tag{14}
+\]
+We bound (14) by \(O_\tau(\ell^{-12}a)+O_\tau(L^{-2A-20})\) in the narrow case, and \(O_\tau(\ell^{-12}a)+O_\tau(D^{-.80})\) in (2). These bounds suffice by (9) and Young'\(s\) inequality.
+
+\subsection*{4. Equal sites in (14)}
+
+Insert \(d_\rho=D^{-1}\sum_z k_x(z)H_\rho(z)\). In (2) the terms with the same site in both factors cost in absolute value at most
+\[
+\mformula{\linewidth}{
+O_\tau\!\left(D^{-1} L^{2K_0}
+                              \left(1+\int(W+E)^2\,d\mu\right)\right)
+                                   \ll_\tau D^{-.80},
+}
+\]
+using (9), (11), \(k_x^2\ll_{b_*} k_x\) and the integrated kernel. The exponent \(C_*\) is chosen large after \(K_0\).
+
+For the narrow case we give a bound that does not require the constants in the definition of \(W\) to depend on \(K_0\). For every fixed \(N\),
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\begin{aligned}
+ \int W^2 1_{W>L^{.161}}\,d\mu &\ll_N L^{-N},\\
+ \int G\,D_W\,1_{D_W>L^{.002}}\,dx &\ll_N L^{-N}.                
+ \end{aligned}
+}\tag{15}
+\]
+Indeed at a cost smaller than any fixed inverse power in the annular count, one can replace the upper cap polynomial by the cap on its ordinary range \(n_{F_0}\le\lceil\ell^2\rceil\), and restrict to \(n_{F_1}\le .001\ell\). The second restriction follows by the small-subproduct argument in RW §3. Explicitly if \(r>.001\ell\) large primes divide the norm, the product of the first \(\lfloor\lambda r\rfloor\) is at most \(R^{3\lambda}\) for fixed sufficiently small \(\lambda>0\). The factorial bound for the sum over subsets of size \(\lfloor .001\lambda\ell\rfloor\) up to this level is \((O(\log\ell))^{\lfloor .001\lambda\ell\rfloor}/\lfloor .001\lambda\ell\rfloor!\), with a power-saving remainder by AS. The analogous estimate for \(F_0\) follows from (11)'\(s\) envelope or the factorial bound there. Exceptional sites cost an arbitrary inverse power even with weight \(W^2\), by the fourth moment. At the remaining sites \(\sqrt L/c_{F_0}=L^{o(1)}\) and \(U_1\le(3/2)^{.001\ell}\), giving the first bound.
+
+For the second bound choose another fixed \(B'>B_0\) and take \(F'=(L^{B'},Z_*]\) among split primes. On the same remaining sites
+\[
+\mformula{\linewidth}{
+W\le L^{.001}V',\qquad
+          V'=\min(c_{F'}2^{-n_{F'}},L^{.16}),
+}
+\]
+since \(c_{F_0}/c_{F'}\) is bounded for fixed \(B'\). On the support of \(G\) the density \(D_{V'}\) is bounded outside a set of measure \(O_N(L^{-N})\) by (RW.4) and (RW.6) applied to this cap alone. Specifically choose the moment order \(k\) with \(.01 k>N+10\), using \(D\ge L^{.17}\). Then choose \(B'\) large enough to absorb the collision error in (RW.6). The subset expansion for this estimate, even to the new moment order, has level \(R^{o(1)}\), because it uses only primes through \(Z_*\). Thus no change to \(\gamma\), \(W\) or \(c_W\) is needed. The discarded sites contribute a density of arbitrarily small integral by the first-moment bound on those sites. Markov and Cauchy--Schwarz with \(\int G^2 D_W^2\ll_{b_*} L\) now give (15), starting with larger exceptional powers.
+
+In the same-site term of (14) replace \(U_\rho,m'_\rho\) by \(W a_\rho,m_\rho\), at arbitrary inverse-power cost in total by (11), Cauchy--Schwarz and (9). For fixed \(x,\sigma\) put \(v_\rho=G(x+\rho)|g_j(x+\rho+\sigma)|\). Then
+\[
+\mformula{\linewidth}{
+\left(\sum_\rho |W a_\rho-m_\rho|v_\rho\right)^2
+        \ll W^2\sum_\rho a_\rho v_\rho^2+
+                                      c_W\sum_\rho m_\rho v_\rho^2 .
+}
+\]
+By (15) we may use \(W^2\le L^{.161}W\) up to acceptable error. Replace \(k_x^2\) by \(O_{b_*}(k_x)\). Integrating and using the column sum in (5) gives the first term bounded, apart from arbitrarily small exceptional errors, by
+\[
+\mformula{\linewidth}{
+O_{b_*}(L^{.161}/D)\int G(x)^2 D_W(x)|g_j(x+\sigma)|^2\,dx
+                  \ll_\tau L^{.163}a/D + O_N(L^{-N}).
+}
+\]
+Here the remaining gate at the destination allows the second bound of (15). The second term costs \(O_\tau(a/D)\) by the regular unweighted density. This proves the required estimate for the equal sites since \(.163<.17\).
+
+\subsection*{5. Model covariance at unequal sites}
+
+For \(h\in O\setminus\{0\}\) put
+\[
+\mformula{\linewidth}{
+C_{\rho\rho'}(h)=\mathbb E H_\rho(z) H_{\rho'}(z+h),\qquad
+ B_{\rho\rho'}(x)=D^{-2}\sum_{z,h\ne0} k_x(z)k_x(z+h)C_{\rho\rho'}(h).
+}
+\]
+The expectation uses the same residue base at both sites. Only \(h\) is required to be nonzero. We prove
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\sum_\rho\sup_{G(x)>0}\sum_{\rho'}|B_{\rho\rho'}(x)|
+                                      \ll_\tau\ell^{-15}.
+}\tag{16}
+\]
+The matrix is symmetric by interchanging the sites. In (14) the inequality \(2|v w|\le |v|^2+|w|^2\), followed by translation in the integral of \(|g_j|^2\), then bounds this part by \(O_\tau(\ell^{-15}a)\). The supremum in (16) is inside the first sum.
+
+Here we can compute the covariance with the exact probability marks, the exact cap in the narrow case, and the same \(F_1\) polynomial. To justify this uniformly in the number of marks, record the two valuation states at all split primes through \(R^\gamma\). Write \(n^*(z)\) for the total number active. The sums of the absolute values of the exact and approximating weights, over all marks at \(z\), are bounded by \(L^C C^{n^*(z)}\) for a fixed \(C>1\). The sum of the absolute errors has the extra factor \(1_{n^*(z)>\ell^2}\). This follows from the expansion in §3, using the coefficient bound also for the \(F_1\) polynomial. Given all states at \(z\), for any fixed \(A_1>1\),
+\[
+\mformula{\linewidth}{
+\mathbb E[A_1^{n^*(z+h)}\mid{\rm states}(z)]
+                    \le L^{O_{A_1}(1)} A_1^{n^*(z)}
+}
+\]
+uniformly in \(h\), since at an inactive prime the conditional probability of activity at the second site is \(O(1/p)\), and at an active one it is at most one. The primes remain independent. Insert \(2^{n^*-\ell^2}\) on the error event. When the error is at the second site first condition on the first, when it is at the first site keep its own indicator. In either case the row sum of absolute covariance errors is dominated by an expectation involving only the absolute first-site entry times \(L^C C^{n^*(z)}2^{-\ell^2}\), with a possibly larger \(C\). These bounds sum to an arbitrary inverse power over the first index, independently of \(h\). The subtracted means obey the same estimate. The number of weighted pairs divided by \(D^2\) is bounded on the gate. This proves the replacement even with the placement of the supremum in (16).
+
+Normalize the small-prime factor \(W_S\) to mean one. In the narrow case this is \(2^{-n'_S}/\mathbb E2^{-n'_S}\) from (RW.5). In (2) take \(2^{-n_{\le L^{B_0}}}\) divided by its mean. In both cases \(W_S\ll\ell^{C}\). The complementary factor \(W_F\), including the remaining scalar, and the marks are independent of this factor in the model. Write \(\widetilde m_\rho=\mathbb E W_F a_\rho\) for the means after the replacement. The covariance splits into
+\[
+\mformula{\linewidth}{
+\widetilde m_\rho\widetilde m_{\rho'}
+             (\mathbb E W_S(z)W_S(z+h)-1)
+}
+\]
+and \(\mathbb E W_S(z)W_S(z+h)\) times the covariance of \(W_F a_\rho,W_F a_{\rho'}\).
+
+For the first term, including \(h=0\) gives exactly the model variance of \(D^{-1}\sum_v k_x(v) W_S(z+v)\), before multiplying by the two means. Adding the diagonal costs \(O(\ell^{C}/D)\). This variance is \(O_N(\ell^{-N})\) for every fixed \(N\), uniformly for \(G(x)>0\). To see the rate, use the small-prime quadrature of RW §5 through \(Y=\exp(\sqrt\ell)\). In its logarithmic blocks use truncation orders \(2(j+\lceil\log\ell\rceil)\), with \(j\) the block index. The factorial tails are \(O_N(\ell^{-N})\) even after any fixed power of \(\ell\). The counting error in that proof is
+\[
+\mformula{\linewidth}{
+\ll L^{-u'}Y^{O(1+\log\ell)}=L^{-u'+o(1)}
+}
+\]
+with fixed \(u'>0\) since both reduced side lengths are \(\gg L^{u'}\). This is uniform in the translate of the residues. The proof is identical for ordinary divisibility in place of simple factors, using the two split lines. For the remaining primes in \(W_S\) the martingale estimate of RW §5 gives a conditional second moment of the error
+\[
+\mformula{\linewidth}{
+\ll \ell^{C}(Y^{-1}+L^{-u'}).
+}
+\]
+Indeed the normalized factors and their partial products are bounded by a fixed power of \(\ell\), and the sum of the bounds on the conditional variances uses \(\sum_{Y<p\le L^{B_0}}(1/p+L^{-u'})/p\). This proves the variance estimate and gives (16) for this term.
+
+For the complementary factor first separate the \(F_1\) upper polynomial, normalized to mean one. Its joint expectation at distinct sites differs from one by an arbitrary inverse power of \(L\). Indeed the total variation error in coupling the two lists of divisibilities to independent lists is \(O(L/Z_*)\), by summing \(O(1/p^2)\) away from \(p\mid N(h)\) and \(O(1/p)\) at those primes. Here \(0<|h|\ll T,\ \log N(h)=O(L)\). Cauchy--Schwarz and the model fourth moment apply. This scalar error is harmless in (16) since the remaining two factors are bounded by a fixed power of \(L\) and the first row is weighted by a nonnegative first mark, summable to one.
+
+It remains to treat a nonnegative factor \(V\) at \(L^{B_0}<p\le Z_*\) and its probability marks. Up to bounded constants \(V\) is the cap of RW in the narrow case and \(c_{F_0}2^{-n_{F_0}}\) in (2). In both cases \(V\ll L\), \(\mathbb E V\ll1\). Given the valuation list \(\xi\) at the first site over these primes, ignore lists with more than \(\ell^2\) active primes at arbitrary inverse-power cost, as above. For the others,
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\sum_{\rho'}\big|\mathbb E[(Va_{\rho'})(z+h)\mid\xi]
+                       -\mathbb E Va_{\rho'}\big|
+  \ll L^{-2}+1_{\exists\,p\ {\rm active\ in}\ \xi:\ p\mid N(h)}.
+}\tag{17}
+\]
+At inactive primes the variation of the second list from the unrestricted law is \(O(1/p^2)\) if \(p\nmid N(h)\) and \(O(1/p)\) otherwise. This follows by deleting the two zero lines at the first site. At an active prime not dividing \(N(h)\), a zero coordinate becomes nonzero and the remaining coordinates are either fixed to be nonzero after translation or uniform subject to their original nonvanishing. Thus variation at that prime is \(O(1/p)\). In the absence of a collision the total variation is \(O((L+\ell^2)L^{-B_0})\) before multiplying by the bound on \(V\), which proves (17) in this case. In case of a collision the conditional first moment is still bounded. Majorize \(V\) by \(c_{F_0}2^{-n_{F_0}}\), drop the at most \(\ell^2\) active factors, and use the same small variation estimate at the inactive primes in the independent product.
+
+For a fixed active prime the fraction of pairs with \(p\mid N(h)\), with the window weights divided by \(D^2\), is \(O(1/p+L^{-u'})\) by the residue-line bound in RW §5. Integrate (17) against \(V(z)a_\rho(z)\) in the model, taking the weighted window sum in \(h\). For each \(\rho\) the resulting row sum is bounded, uniformly on the gate, by
+\[
+\mformula{\linewidth}{
+O(L^{-c'})\mathbb E(V a_\rho)
+}
+\]
+for fixed \(c'>0\), apart from the already bounded errors. The extra factor \(\mathbb E W_S(z)W_S(z+h)\ll\ell^{C}\) has been absorbed by decreasing \(c'\). Summation proves (16).
+
+\subsection*{6. The residual after subtracting the covariance}
+
+For fixed \(\rho,\rho'\) write
 \[
 \mformula{\linewidth}{
 \begin{aligned}
- &\left(\sum_\rho |H_\rho(z)|G(x+\rho)|g(x+\rho+\sigma)|\right)^2\\
- &\quad\ll \mathcal W(z)^2\sum_\rho a_\rho(z)G(x+\rho)^2|g(x+\rho+\sigma)|^2\\
- &\qquad +c_{\mathcal W}\sum_\rho m_\rho G(x+\rho)^2|g(x+\rho+\sigma)|^2 .
+ J(x)={}&G(x)^2G(x+\rho)G(x+\rho') D^{-2}\\
+        &{}\times\sum_{z,h\ne0} k_x(z)k_x(z+h)
+       \big(H_\rho(z)H_{\rho'}(z+h)-C_{\rho\rho'}(h)\big).
  \end{aligned}
 }
 \]
-The part where \(\mathcal W>L^{.163}\) costs \(O(L^{-2A-5})\), raising the one-point moment order in RW once at the outset if necessary, since its \(m\)-th moment is \(O(L^{.16(m-1)+o(1)})\). To see the normalization, \(D^{-2}\int \sum_z k_x(z)^2\mathcal W(z)^2 1_{\mathcal W>L^{.163}}\,dx\) is bounded by \(O_{b_*}(D^{-1})\) times this truncated second moment on the shell. On the remaining part replace \(\mathcal W^2\) by \(L^{.163}\mathcal W\), and \(k_x^2\) by \(O_{b_*}(k_x)\). After changing the angular variable and rotating the point by \(\rho\), reversibility and the gate at the destination give the estimates of §2. It follows that the equal-point terms cost
-\[
-\mformula{\linewidth}{
-O_{b_*}(L^{.163}\|g\|_2^2/D)+O(L^{-2A-4}).
-}
-\]
-This is \(o(a)+O(L^{-2A-4})\). The high moments here require only fixed products of the same polynomials, and their level may be fixed before all angular inverses.
-
-For the unequal-point terms first consider the matrix obtained by replacing each \(H_\rho(z)H_{\rho'}(z+h)\) by \(C_{\rho\rho'}(h)\)
-\[
-\mformula{\linewidth}{
-B_{\rho\rho'}(x)=D^{-2}\sum_{z,h\ne0} k_x(z)k_x(z+h) C_{\rho\rho'}(h).
-}
-\]
-Here and below only \(h\) is required nonzero. We prove the bound
+We claim
 \[
 \mformula{\dimexpr\linewidth-4.5em\relax}{
-\sum_\rho\sup_{G(x)>0}\sum_{\rho'}
-                    |B_{\rho\rho'}(x)|=o(1).
-}\tag{9}
+\left\|\mathbb E_\sigma J(\cdot-\sigma)\right\|_2^2
+                  \ll_\tau L^{C_4}Y_j^{-2000}+R^{-c}.
+}\tag{18}
 \]
-The matrix is symmetric after interchanging the two points, so (9), applied with \(2|uv|\le |u|^2+|v|^2\), suffices for the desired \(o(a)\) bound from this part. The supremum inside the sum is important at small \(a\).
+Here \(C_4\) and \(c>0\) can be fixed independently of the block endpoints, the number of blocks and the number of prime factors of an auxiliary rotation. Constants multiplying the estimate may depend on fixed filter choices.
 
-Normalize the small factor \(W_S=2^{-n'_S}/\mathbb E 2^{-n'_S}\) to mean one and write \(\mathcal W=W_S W_F\). The latter factor also includes the remaining constant. The small-prime and far-prime factors are independent in the model, and the marks of \(P_2\) depend only on the far ones. Thus \(C_{\rho\rho'}\) is the sum of
-\[
-\mformula{\linewidth}{
-m_\rho m_{\rho'}(\mathbb E W_S(z)W_S(z+h)-1)
-}
-\]
-and \(\mathbb E W_S(z)W_S(z+h)\) times the covariance of \(W_F a_\rho,W_F a_{\rho'}\). For the first term, including \(h=0\) gives exactly the model variance of the normalized \(k_x\)-window sum of \(W_S\), times \(m_\rho m_{\rho'}\). It is \(o(1)\) before that factor, uniformly on \(G>0\). Indeed apply the small-prime quadrature and intermediate martingale estimate of RW §5 in the model with arbitrary fixed tolerance, using any cutoff exponent sufficiently small relative to \(u\), and then let the tolerance tend to zero. The zero displacement costs \(O(L^{o(1)}/D)\). This proves (9) for that term.
-
-The factor \(\mathbb E W_S(z)W_S(z+h)\) is bounded by \(L^{o(1)}\). We give details to obtain a fixed power saving for the remaining covariance. Up to errors of arbitrarily high inverse-power size in total matrix norm for each \(h\), the \(F_0\) factor can be taken exactly equal to the cap \(\min(c_{F_0}2^{-n_{F_0}},L^{.16})\). This follows by Cauchy--Schwarz from the Newton error. The normalized \(F_1\) factor has bounded mean and all fixed moments \(L^{o(1)}\). At distinct points its joint expectation differs from the product by \(O(L^{-B'})\) for any fixed \(B'\), by the coupling in RW §4 with lower endpoint \(R^{1/\ell^5}\). It can be replaced here by its mean, since the marks use only \(F_0\). For errors needed after the sum of suprema choose \(B'>2B_2+10\). These truncation estimates hold for the existing polynomials without increasing any level.
-
-Call the normalized capped factor \(V\), omitting bounded constants. Condition on the list \(\xi\) of states at the first point for the \(F_0\) primes, recording divisibility by either prime ideal and the information modulo its square needed to decide simplicity. We can omit lists with more than \(\ell^2\) active primes at negligible cost even after any fixed power of \(L\), by the factorial moment and the cap. For the remaining lists,
-\[
-\mformula{\dimexpr\linewidth-4.5em\relax}{
-\sum_{\rho'}\left|\mathbb E\big[(Va_{\rho'})(z+h)\mid \xi\big]
-                           -\mathbb E Va_{\rho'}\right|
-    \ll L^{-2}+
-             1_{\exists\,p\ {\rm active\ in}\ \xi:\ p\mid N(h)}.
-}\tag{10}
-\]
-To verify this, at inactive primes the variation of the second state law from its unrestricted law is \(O(1/p^2)\) if \(p\nmid N(h)\) and \(O(1/p)\) otherwise, by inclusion--exclusion with the deleted lines. At active primes not dividing \(N(h)\) it is \(O(1/p)\). A constrained zero coordinate becomes nonzero and the remaining coordinates are uniform subject to their local nonvanishing constraints. Hence in the absence of a collision the total variation is \(O((L+\ell^2)L^{-B_0})\), since \(\log N(h)=O(L)\) for \(h\ne0\). Multiply by the cap and use that the marks form a probability vector. In case of a collision the conditional first moment of \(V\) is still \(O(1)\). Bound it by \(c_{F_0}2^{-n_{F_0}}\), drop the at most \(\ell^2\) active factors, and use independence and the same small variation estimate at inactive primes.
-
-For any one of the active primes the fraction of window pairs for which \(p\mid N(h)\), measured with \(D^{-2}k_x(z)k_x(z+h)\), is \(O(1/p+L^{-u/5})\) by the residue-line estimate of RW §5. Integrate (10) against \(V(z)a_\rho(z)\), taking this window average. The result, even after multiplying by \(L^{o(1)}\) from the small primes, is bounded by \(O(L^{-c_u})\mathbb E(V a_\rho)\) for fixed \(c_u>0\). It is uniform on \(G>0\). Summing over \(\rho\) proves (9).
-
-\subsection*{5. Subtracting the covariance}
-
-For the remaining unequal-point term fix \(\rho,\rho'\) and put
-\[
-\mformula{\linewidth}{
-J(x)=G(x)^2G(x+\rho)G(x+\rho') D^{-2}
-  \sum_{z,h\ne0} k_x(z)k_x(z+h)
-     \big(H_\rho(z)H_{\rho'}(z+h)-C_{\rho\rho'}(h)\big).
-}
-\]
-We can choose the auxiliary average so that, for any prescribed \(B'>0\),
-\[
-\mformula{\dimexpr\linewidth-4.5em\relax}{
-\left\|\mathbb E_\sigma J(\cdot-\sigma)\right\|_2
-                          \ll L^{-B'} .
-}\tag{11}
-\]
-We record the details of applicability, especially the destination gates and the order of choices.
-
-The capped factor is already polynomialized, and the mark is a bounded function of the \(F_0\) states. Joint subset inversion to \(\lceil\ell^2\rceil\) gives the simultaneous marked approximations with arbitrary inverse-power errors in fixed moments as in RW §3. One may invert the exact cap times the mark here, dropping the original cap approximation error first. The number of occurrences in a term is fixed. On a gated window there are \(O(D)\) lattice points. By \(H\)ölder and the one-point estimate, these replacements in \(J\) give arbitrary inverse-power error in \(L^2\). All coefficients of a given ideal condition before centering have bound \(L^{C'} C'^{\,\omega(N\mathfrak a)}\) after collection, with constants independent of the auxiliary order, by the subset coefficients and the local expansions into a bounded number of ideal tests at each prime. The centered term at fixed \(h\) is now a sum of coefficients times
+For each \(h\) expand the two polynomials and center each term in the common residue model. The result is a sum of coefficients times
 \[
 \mformula{\linewidth}{
 1_{z\in r(h)+\mathfrak a}-(N\mathfrak a)^{-1}.
 }
 \]
-Indeed \(z\in\mathfrak a_1,\ z+h\in\mathfrak a_2\) have either empty intersection or a single class modulo \(\mathfrak a_1\cap\mathfrak a_2\), and centering subtracts exactly its density. All coefficient functions and residues use only congruences on \(h\) with modulus dividing the product of the original moduli. For clarity, at a prime in the active list, testing the specified split orientation and exponent one uses a fixed linear combination of divisibilities by products of the two split ideals, each to exponent at most two. Every term requires at least one divisibility at that prime. There are only constantly many assignments to the two factors per prime. The intersection of the two ideals retains the union of their prime supports. Thus for each fixed \(\mathfrak a\) the coefficient bound above applies to the \textbf{sum} of the suprema over \(h\), enlarging the absolute exponential base if necessary. The constants from separately centering \(H_\rho\) are bounded. These observations avoid a loss from counting all possible classes separately in the residual estimate.
+In fact intersections of the two ideal conditions on \(z,z+h\) are empty or a single coset modulo the intersection of the ideals. Coefficients and residues depend on \(h\) modulo the product of the original moduli. At a given split prime each active state is a fixed linear combination of divisibilities by the two split ideals with exponents at most two. Each term in this combination requires at least one divisibility. The subset coefficients per prime support are bounded by \(L^C C^{\omega(n)}\) for the support product \(n\), by §3 and the block formula. A prime in either site condition occurs in the intersection ideal, and there are only boundedly many assignments per prime. Thus for each \(\mathfrak a\) the sum of the suprema of absolute coefficients over \(h\), one supremum per original pair of terms, is bounded by \(L^C C^{\omega(N\mathfrak a)}\). This argument counts a residue varying with \(h\) only once. Scalar mean terms cause no loss.
 
-Square the norm in (11) and use two independent shifts. FW (5)--(7) apply with the product of gates indicated in \(J\). To check this extension, in FW §2 expand each additional gate by (FW.1). An additional shortest vector test at \(x+\rho\) is one extra displacement rotated by \(e^{-i\rho}\) in the several-shift formula. The rational denominator is at most \(L^{B_2}\) and may be cleared in the common denominator. The primitivity test on the unrotated displacement is permitted by that formula. For the second window there is also the quotient rotation as in FW. This adds at most a fixed number of variables to the proof, independent of the number of prime factors in a shift. The gate at the original angle is retained, so the initial short-anchor and content estimates of FW are unchanged. The zero-frequency term has the very same product of gates, bounded by one, and the residual lattice estimate of FW uses no derivatives of those extra factors.
+Expand the square in (18) with two independent auxiliary rotations. The relative angle has multiplier \(\gamma_1/\bar\gamma_1\) in lowest terms, \(Q=N\gamma_1\). Apply (FW.5)--(FW.7) to the two pairs, using the extra gates in \(J\). To verify the extension, expand each additional gate by (FW.1). Its shortest-vector term at \(x+\rho\) is a displacement rotated by \(e^{-i\rho}\) in \hyperref[ch:shifts]{Several shifts}. The rational denominator is bounded by \(Y_j^2=R^{o(1)}\) and can be cleared in the common denominator. The primitivity test on the original vector is permitted by that formula. For the second window use also the relative rotation as in FW. The new displacements have bounded scaled support and cutoff derivatives \(R^{o(1)}\) at each fixed order. The number of displacements added is bounded absolutely, independently of the number of primes in a rotation. The original gate is retained, so the anchor and content estimates of FW still apply. Before expansion all additional factors are bounded by one for the short-displacement exclusions of FW. In its main term recombine the same gates, so that no derivatives of them enter (FW.7). Both the extra denominators and the window sizes after removing \(M^{\pm1}\) are \(R^{o(1)}\). All power-saving conditions on the fixed polynomial level \(R^{C\gamma+o(1)}\) may therefore be imposed before the filters.
 
-The independent planar main terms cancel after centering. With the notation of (6) the bound for the remaining terms is
-\[
-\mformula{\linewidth}{
-O(L^{C_4} Q^{-1/2})+O(R^{-\eta'})
-}
-\]
-for some fixed \(C_4,\eta'>0\). Indeed the residual coefficient for two ideals is bounded, up to a constant, by
+The independent planar main terms in FW §3 cancel by the subtraction of the means. With ideals \(\mathfrak a,\mathfrak b\) in the two pairs the remaining bound, before multiplying by their coefficients, is a power-saving error plus a constant times
 \[
 \mformula{\linewidth}{
 \frac{d'}{N\mathfrak a\,N\mathfrak b}
-            \left(\frac{1}{D Q}+\frac1{\sqrt{D Q d'}}\right),
-       \qquad d'=N(\gamma\mathfrak b+\bar\gamma\mathfrak a).
+        \left(\frac{1}{D Q}+\frac1{\sqrt{D Q d'}}\right),
+                \qquad d'=N(\gamma_1\mathfrak b+\bar\gamma_1\mathfrak a).
 }
 \]
-This comes from (FW.7) after division by \(D^4\), since \(1+D+1/\rho_0\ll D\) for our gate threshold \(\rho_0=L^{u/4}/D\). A constant term in a centered indicator retains the inverse norm of the dropped ideal. Replacing that ideal by \(O\) in the gcd only decreases \(d'\). At primes off \(Q\) the first fraction gives at least one inverse prime for each prime in the union of the two supports, while at primes dividing \(Q\) it is at most one. The number of these latter primes is bounded by twice the fixed auxiliary order. Summing over the former primes costs at most a product of \(1+C/p\) for absolute \(C\), hence only \(L^{O(1)}\). The power-saving errors after summation use that the number of ideals of bounded norm \(X\) is \(O(X)\), and can absorb a fixed power of the chosen level. Thus \(C_4\) can be fixed independently of that order. Its dependence on fixed normalization powers does not require any precision depending on the auxiliary shift. All levels used for the several-shift errors can be fixed sufficiently small before choosing \(s\) and the long rotations, since the extra denominators are always bounded by fixed powers of \(L\) and the number of displacements is fixed. In particular \(\gamma\) in RW'\(s\) prime ranges may be taken this small from the start. Equation (6) with \(A_3>2B'+C_4+1\) proves (11).
+This uses \(1+D+1/\rho_0\ll D\) for either gate threshold \(\rho_0\) and divides (FW.7) by \(D^4\). A dropped ideal in a constant term retains its inverse norm and can only decrease \(d'\). For primes off \(Q\) the first fraction gains at least one inverse prime at every prime of the union of the two supports. At primes of \(Q\) the fraction is at most one locally, by coprimality of \(\gamma_1,\bar\gamma_1\). There are boundedly many such primes for each fixed auxiliary construction, so they cost a constant. Summing at the other primes costs a product of \(1+C/p\), hence at most \(L^{C_4}\) after increasing \(C_4\). Absolute exponents suffice since local ideal exponents and local assignment counts are bounded. The summed power-saving errors still save a fixed power by taking \(\gamma\) sufficiently small, using \(O(X)\) ideals of norm \(\le X\). Finally average \(Q^{-1/2}\) by (AB.8) or by (8) for \(j=1\) in the narrow case. This proves (18).
 
-Finally choose \(B'>2A+2B_2+10\). Summing (11) with the bounded factors \(g\) over the pairs of rotations gives \(O(L^{-2A-4})\) in (8). Together with §4 this proves (4), and hence (1). \(\square\)
+There are \(O(Y_j^4)\) pairs of marks by AB §5. Cauchy--Schwarz in \(y\), (9) and (18) bound the residual in (14) by
+\[
+\mformula{\linewidth}{
+O_\tau(L^{2K_0+C_4}Y_j^{-996}+R^{-c/3}).
+}
+\]
+The bound \(O(Y_j^4)\) applies also to the polynomial lists, since every sublist chooses at most one prime per block. For \(Y_1=L^b\) take \(b\) large enough that this is \(O_\tau(L^{-2A-20})\). In (2) the first index requiring (18) is \(j=2\), at \(Y_j\ge D^{2/1000}\). Thus \(Y_j^{-996}\le D^{-1.992}\). Taking \(C_*\) sufficiently large proves the bound. Together §§4--6 prove (14)'\(s\) required estimates, hence (10).
+
+\subsection*{7. Combining the projections}
+
+The choice of the larger index in (10) is what permits simultaneous use of all the estimates. By (4) and contraction of \(P\),
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+\begin{aligned}
+   \|P\mathcal E(G f^\circ)\|^2
+       &\le\left\|\sum_{i=1}^m P_i\mathcal E(G f_i)\right\|^2\\
+       &=c_W\sum_{i,j}\langle f_i,T_{\max(i,j)} f_j\rangle
+                         +O_\tau(\ell^2\mathfrak e_4)\\
+       &\le c_W\left|\int f^\circ\right|^2+O(\tau a)
+                         +O_\tau(\ell^2\mathfrak e_4+R^{-5}).
+ \end{aligned}
+}\tag{19}
+\]
+Indeed the spectral weight at frequency zero is one, at nonzero unit-invariant frequencies through \(R^{10}\) it is at most \(2\tau\) by (AB.7), and elsewhere it is at most one. The square sum on the remaining tail is \(O_\tau(R^{-5})\). For \(f\) in either case this follows from total variation \(O_\tau(R/T)\), and the extra multiplier in (8) has modulus at most one.
+
+In the narrow case \(\int f^\circ=\int f\). Adding back the errors in (7) and (8), using \(2xy\le \sqrt\tau x^2+\tau^{-1/2}y^2\), gives
+\[
+\mformula{\linewidth}{
+\|P\mathcal E f\|^2
+     \le c_W\left|\int f\right|^2+O(\sqrt\tau\,a)+O_\tau(L^{-A}).
+}
+\]
+We can replace \(\mathcal E f\) by the unshifted \(f(\arg z)\) inside the projection. Indeed the difference is \(O_\tau(b_*)\), supported in a fixed mesh enlargement of the original regular support of measure \(O(a)\). Its \(\nu\) mass there is \(O(a)+O_\tau(L^{-2A-5})\), by integrating \(D_W\) over a slightly larger enlargement and using (RW.2). Choose \(b_*\) small enough in terms of \(\tau\) that both the squared norm and absolute integral of the change are \(O(\tau a)+O_\tau(L^{-2A-5})\). Further,
+\[
+\mformula{\linewidth}{
+\int f(\arg z)\,d\nu(z)=c_W\int f+O(\tau a)+O_\tau(L^{-A})
+}
+\]
+by (RW.2) with no marks, with tolerance chosen sufficiently small in §2. Therefore
+\[
+\mformula{\linewidth}{
+\|P(f(\arg z))-a\|_{L^2(\nu)}^2
+                         \ll\sqrt\tau\,a+O_\tau(L^{-A}).
+}
+\]
+Here we used \(|\int f-a|\le\tau a\) and \(\nu(1)=c_W+O_N(L^{-N})\). The projected upper and lower approximations bracket the actual fraction \(p_m(U)\). For a typical label the weight of the class in the shell is at least \(\sqrt L/M_0\) by RW apart from its exceptional vectors. Pay for these by their number times \(\sqrt L/M_0\), using the stronger initial exceptional exponent. This proves (1a) by choosing \(\tau\) sufficiently small. Taking squares of the sum of the centered expression and a gives (1) by the short-interval upper bound (3) of \hyperref[ch:cuts]{Disc cuts}.
+
+In (2), \(\int f^\circ=0\). The loss in squared norm from removing \(G\) is at most the \(\nu\) mass on the exceptional angular set enlarged by \(b_* T/R\). Its unweighted angular fraction and its unweighted annular mass are \(O(D^{-.98})\) by the short tangent count of \hyperref[ch:shell]{Shell estimates}, §1. The eighth moment of (3) and \(H\)ölder give \(O(L^C D^{-.98\cdot7/8})\), which is \(O(D^{-.80})\). To remove the common smoothing, a change of the indicator can occur only in the unit translates of the endpoint strips, of total measure \(O(b_* a)\). Bound their \(\nu\) mass by integrating \(D_W\) over the doubled strips. By (AS.2), (11) and the one-point estimates, it is at most
+\[
+\mformula{\linewidth}{
+O(b_*a)+O_{b_*}(\sqrt{aL^{C}/D}+R^{-\kappa}).
+}
+\]
+For this use a positive upper polynomial \(\sum U_\rho+E\) from (11). Its model mean is bounded independently of \(b_*\). Young'\(s\) inequality permits an arbitrarily small coefficient of a and error \(O_{b_*,\tau}(D^{-3/4})\). Thus (19) bounds the squared norm of the unshifted projection by \(O(\tau a)+O_\tau(D^{-3/4})\) on choosing \(b_*\) sufficiently small. Apply (3)'\(s\) pointwise majorization to conclude.
+
+To summarize the order of the choices, in (2) fix the block accuracy and the small level first, then the tolerance and the filters of AB, then \(C_*\). These choices use no narrow-window constants. In the narrow case any given fixed logarithmic range is allowed. Choose the RW weight with the stated initial accuracy before \(\tau\), then the filters of AB, the degree of the small-prime cutoff, \(b_*\) and \(s\). Once \(K_0\) is fixed choose \(b\) large and finally the average and polynomial in (8). Their constants outside powers of \(L\) are fixed. In (15) the estimate for an arbitrary auxiliary accuracy uses only a new truncated statistic, leaving \(W\) unchanged. The errors with \(\ell^{-4}a\) in (10) are \(o(a)\) after all \(O(\ell^2)\) terms, and all additive errors have the asserted strengths. \(\square\)
 
 \chunit{marks}{MD}{Exceptional directions}{Arithmetic of the exceptional directions}
 
-Use \(M=R^{1/3}, L=\log R,\ell=\log L,\ H(c)=L^c/M\). At any dyadic thickness \(d=H(c)\) put \(T_d=\sqrt{Rd},\ \delta_d=T_d/R,\ V_d=dT_d\). Angular probability and distance may be taken modulo antipodes. All interval enlargements by fixed factors are harmless. The angular restriction argument for whole orbits uses the Hecke input in \hyperref[ch:hecke]{Angular avoidance}. The remaining sieve estimates in this note are unconditional.
+Use \(M=R^{1/3}, L=\log R,\ell=\log L,\ H(c)=L^c/M\). At any dyadic thickness \(d=H(c)\) put \(T_d=\sqrt{Rd},\ \delta_d=T_d/R,\ V_d=dT_d\). Angular probability and distance may be taken modulo antipodes. All interval enlargements by fixed factors are harmless. The angular restriction argument for whole orbits uses the congruence-cover estimate of \hyperref[ch:hecke]{Angular avoidance}.
 
 \subsection*{1. Definitions and consequences}
 
@@ -3035,57 +3381,52 @@ For repeated primes use the statistic \(Z\) of Local differences, §5, with empt
 
 \subsection*{3. The variance for large windows}
 
-We first show (1) above \(H=M^{-1}L^{C_*}\) with \(C_*\) a sufficiently large fixed constant depending on \(\eta\). Fix \(\epsilon\) small as in §2 and \hyperref[ch:sampling]{Sampling}, decreasing it to absorb the power savings there. For one interval use a smooth radial majorant and the measure \(\mu\) of Sampling, with radial center \(R_0\asymp R\) and radial thickness \(O(H)\). Abbreviate \(V=V_H\), \(U=U_I,\ a=|U|\). Let \(f\) be \(1_U-a\) averaged over the six units. Take \(J\) fixed blocks of split primes
-\[
-\mformula{\linewidth}{
-L^{2^i b}<p\le L^{2^{i+1}b},\qquad 0\le i<J.
-}
-\]
-Write \(\mathcal B\) for their union. For these primes use the weight \(2^{-n_{\mathcal B}}\), where \(n\) counts distinct divisors of the norm, and let \(P_2\) average the orientation at the unique simple prime in each block with exactly one such prime. Other blocks make no move. Write \(a_\rho(z)\) for the transition probabilities, including the possible identity transition. Take the norm weight
-\[
-\mformula{\linewidth}{
-W(z)=\sqrt L\,2^{-n_{\mathcal B}(z)} U_{\rm out}(z),
-}
-\]
-where \(U_{\rm out}\) is the \textbf{unnormalized} upper polynomial of Local differences, §2.1, on all split primes up to \(R^\gamma\) outside \(\mathcal B\), with a fixed absolute block accuracy. Deleting primes within its blocks only reduces their reciprocal sums. The weight majorizes \(\sqrt L/r(Nz)\). The constant \(c_W=\mathbb E W\) in the uniform residue model is bounded above by an absolute constant times \(\gamma^{-1/2}\), independently of \(b,J\), by (2) of Local differences and Mertens' theorem. Fix \(\gamma\) sufficiently small for the level bounds below, before \(b,J\). The first two moments are bounded by fixed powers of \(L\).
-
-The projection onto functions of the norm in \(L^2(W\mu)\) is dominated in squared norm by \(P_2\), since the latter is an orthogonal projection preserving every norm class. As in \hyperref[ch:angles]{Relative angles}, (2), the independent convolution \(T_2\) with probabilities \(\mathbb E(W a_\rho)/c_W\) has nonzero multipliers at \(6\mid j, |j|\le R^{10}\) bounded by \((1-c)^J+o(1)\). Here the model is exactly a product on the selected blocks. This uses \hyperref[ch:hecke]{Angular avoidance}, (2), with \(b\) a sufficiently large fixed constant. Choose \(J\) so that the continuous quadratic form \(c_W\langle f,T_2 f\rangle\) is at most an arbitrarily small fixed multiple of a plus \(O(R^{-6})\). Indeed \(\int f=0,\ \|f\|_2^2\le a\), and for the tail the unaveraged function is an indicator minus a constant with \(O(1/\delta_H)\) jumps, so \(|\widehat f(j)|\ll 1/(\delta_H |j|)\).
-
-It remains to compare this continuous expression with
+First take \(H\ge M^{-1}L^{C_*}\), with \(C_*\) a sufficiently large fixed constant depending on \(\eta\). Abbreviate \(V=V_H\). For \(V\le\exp(L^{.90})\) use the wider range (RA.2) of \hyperref[ch:angles]{Relative angles}. For each interval use its radial center \(R_0\asymp R\), covering it by a fixed enlargement of the shell of thickness \(H\). The additive errors in (1) sum to
 \[
 \mformula{\dimexpr\linewidth-4.5em\relax}{
-\langle f,P_2 f\rangle_{W\mu}
-        =\int W(z) f(\arg z)\sum_\rho a_\rho(z)
-                                      f(\arg z+\rho)\,d\mu(z).
+\ll_\eta \sum_{c\ge C_*} RH V^{-3/4}
+                            \ll_\eta M^2 L^{-C_*/8},
 }\tag{4}
 \]
-For clarity all the \(Wa_\rho\), including \(W\) by summation, admit simultaneous congruence polynomial approximations of level \(\le R^{C\gamma+o(1)}\), where \(C\) is absolute. Use the signed-state subset expansion of \hyperref[ch:regular]{Regular windows}, §3, on \(\mathcal B\), including nonsimple divisibility states, to order \(\lceil\ell^2\rceil\). Its contribution to the level is \(R^{o(1)}\) since \(b,J\) are fixed. The approximation has a positive polynomial error envelope of model mean and second moment \(O_N(L^{-N})\) for every fixed \(N\). Indeed a common bound for the error of each block function is \(2\cdot 3^{j_0+1}\binom{n_{\mathcal B}}{j_0+1}\), \(j_0=\lceil\ell^2\rceil\), by the binomial bound of Local differences, §2.2. The mean number of active primes is bounded in terms of \(J\), so the count has a factorial tail, and multiplication by \(\sqrt L U_{\rm out}\) still gives the stated bounds by independence. The number of rotations is \(\le L^{C(b,J)}\). In using the envelopes we keep their \textbf{mean times the angular measure}. A bare additive \(L^{-N}\) would not suffice in the entire range.
+since \(RH=M^2 V^{2/3}\). Choose \(C_*\) large enough to have the stronger saving claimed in this chapter as well as the lower threshold in (RA.2).
 
-For \(H\le M^{-1}R^\epsilon\), smooth the angle by the same kernel for both arguments in (4), of width \(b' \delta_H\) with \(b'>0\) small and fixed. By (2) of Sampling, for each approximating polynomial \(Q\) or envelope, integrating its smoothed angular density against a test of \(L^2\) norm \(O(\sqrt a)\) bounded by a constant gives the uniform-residue main term plus
+For \(V>\exp(L^{.90})\) take a fixed sufficiently small \(\epsilon>0\) as in §2 and \hyperref[ch:sampling]{Sampling} (AS). Use the same smooth radial majorant and normalized \(\mu\) as in RA. Write \(f=1_U-a\) averaged over the units, \(U=U_I,\ a=|U|\). Use \(J\) fixed consecutive split-prime blocks
 \[
 \mformula{\linewidth}{
-O_{b'}\left(\sqrt{a L^{C_3}/V}+R^{-\kappa}\right).
+(Y^{2^{-i-1}},Y^{2^{-i}}],\qquad
+        0\le i<J,\qquad Y=\exp(L^{.80}).
 }
 \]
-Indeed the profiles have effective area \(b' V\) and we use Cauchy--Schwarz on the good centers. On the others use the second bound there and the \(R^{o(1)}\) pointwise bound from the divisor estimate. The level \(\gamma\) can be fixed for this calculation independent of \(b,J\). For the product \(f(x) f(x+\rho)\), the absolute integral is at most a and the squared norm is at most a. Thus envelope means after summing are \(o(a)\). Summing the other errors costs only a change of \(C_3\), allowed to depend on \(b,J\), and a decrease of the absolute power saving. The smoothing error itself costs
+Write \(\mathcal B\) for their union. In each block resample the orientation of the unique simple factor when there is exactly one, otherwise retaining all orientations. Let \(P_2\) be the resulting projection with transition probabilities \(a_\rho\) and use
 \[
 \mformula{\linewidth}{
-O(c_W b'a)+O_{b'}\left(\sqrt{a L^{C_3}/V}
-                                              +R^{-\kappa}\right).
+W=\sqrt L\,2^{-n_{\mathcal B}} U_{\rm out},
 }
 \]
-In fact a change requires an argument within \(b'\delta_H\) of an endpoint of the unit translates. For the second argument use invariance of \(W\mu\) under the transition. The unshifted point mass of the endpoint strips is bounded by integrating the smoothed density of \(W\) over the doubled strips, of measure \(O(b'a)\). This proves the claim including possible points precisely on an endpoint. The power saving \(\kappa\) can be fixed before \(b,J,b'\).
+where \(n_{\mathcal B}\) counts distinct split factors of the norm in the union, and \(U_{\rm out}\) is the unnormalized upper polynomial of \hyperref[ch:local]{Local differences}, §2.1, on the other split primes through \(R^\gamma\), at fixed absolute block accuracy. The weight majorizes \(\sqrt L/r\), and \(c_W=\mathbb E W\ll\gamma^{-1/2}\) uniformly in \(J\), by the uniform block error and Mertens' theorem. Its first two moments are bounded by fixed powers of \(L\). Fix \(\gamma\) small for AS and the residue comparison below before choosing \(J\).
 
-For \(H>M^{-1}R^\epsilon\) no smoothing is needed. On each of the regular arcs of §1 use the reduced-cell comparison of §2 for each residue class. Scaled shell cells have bounded perimeter, as \(T_H^2=RH\), and each has only a bounded number of subdivisions by endpoints of \(U\) and a fixed rotation of \(U\), also after averaging by units. The radial majorant has bounded scaled derivative. The relative counting error in units of \(V_H\) per original cell after summation over all polynomials is \(O(R^{-q/2})\), by taking \(\gamma\) sufficiently small compared with \(q\). The upper bound for the envelopes is obtained in the same way. Their means contribute \(o(a)\) as before. To keep the factor a in the error, on cells meeting the support of any first indicator use the full cell estimate. Their proportion is \(O(a)\). Everywhere else the first factor has magnitude a. Finally the irregular cells, including their unweighted continuous contributions, have total cost \(O(V^{-1+2\xi} R^{o(1)})\) by §1, using the pointwise divisor bound for the polynomial weights. Thus there is no summation loss from errors in low density regions.
+The independent convolution \(T_2\) has probabilities \(\mathbb E(W a_\rho)/c_W\), exactly the independent simple-selection rule in RA §1. Each selected block gives a multiplier in \([0,1-c]\) at \(0<|j|\le R^{10},6\mid j\), by \hyperref[ch:bands]{Auxiliary rotations}, (5), with absolute \(c>0\), since all lower endpoints exceed \(\exp(L^{3/4})\) eventually. Choose \(J\) so large that \(c_W\langle f,T_2 f\rangle\) is at most an arbitrarily small multiple of a plus \(O(R^{-6})\). Indeed \(f\) has mean zero, squared norm at most a, and Fourier tail bounded by \(|\widehat f(j)|\ll 1/(\delta_H |j|)\).
 
-Taking \(b'\) sufficiently small, and applying Young'\(s\) inequality with an arbitrarily small fixed coefficient to the square-root error, proves the comparison with the required tolerance. The errors after multiplication by \(RH\) and summation are \(o(M^2 L^{-.11})\). For the smaller \(H\) range this follows from \(\epsilon<\kappa\) and
+Projection onto functions of the norm is dominated in squared norm by projection with \(P_2\). We compare
 \[
 \mformula{\linewidth}{
-\sum_{c\ge C_*} RH\,L^{C_3}/V_H
-                      \ll M^2 L^{C_3-C_*/2},
+\int f(x)\sum_\rho W(z)a_\rho(z) f(x+\rho)\,d\mu(z),
+                     \qquad x=\arg z ,
 }
 \]
-choosing \(C_*>2C_3+20\) last. For larger \(H\) use \(V\ge R^{1.5\epsilon}\) in the geometric sum of the irregular costs. This proves (1) for the large windows. The parameter \(\gamma\) here is independent of the \(\gamma\) used in Local differences.
+with the continuous quadratic form. Apply the subset expansion of RA §3 just on \(\mathcal B\), where the level contribution is \(Y^{O(\ell^2)}=R^{o(1)}\). The common nonnegative polynomial envelope for the sum of errors has model mean and second moment \(O_N(L^{-N})\) for all fixed \(N\) by the factorial tail and independence of \(U_{\rm out}\). The envelope is used \textbf{once} after taking absolute values in the sum. There are \(O(Y^2)\) rotations.
+
+For \(H\le M^{-1} R^\epsilon\) use common angular smoothing of width \(b'\delta_H\) as in (RA.5), with small fixed \(b'>0\). For an approximating polynomial or the envelope, (AS.2) gives error \(O_{b'}(\sqrt{aL^{C}/V}+R^{-\kappa})\) against each product of two angular factors as above, since their \(L^2\) norms are \(O(\sqrt a)\). For the envelope use \(|f|\) alone. Its mean contribution is \(o(a)\) since \(\|f\|_1\le2a\). The smoothing change costs
+\[
+\mformula{\linewidth}{
+O(c_W b'a)+O_{b'}(\sqrt{aL^C/V}+R^{-\kappa})
+}
+\]
+by the endpoint-strip argument of RA §7, using reversibility for the second angular factor. Summing the comparison errors for the signed polynomials loses \(O(Y^2)\), which is \(V^{o(1)}\) and \(R^{o(1)}\). By Young'\(s\) inequality, after choosing \(b'\) small this gives as small a coefficient of a as desired, with additive bound \(O_\eta(V^{-3/4}+R^{-\kappa/2})\). Use (4) and \(\epsilon<\kappa/2\) for the summation.
+
+For \(H>M^{-1}R^\epsilon\) no smoothing is needed. On each of the regular arcs of §1 use the reduced-cell comparison of §2 for each residue class. Scaled shell cells have bounded perimeter, as \(T_H^2=RH\), and each has only a bounded number of subdivisions by endpoints of \(U\) and a fixed rotation of \(U\), also after averaging by units. The radial majorant has bounded scaled derivative. The relative counting error in units of \(V_H\) per original cell after summation over all polynomials, including the \(O(Y^2)\) rotations is \(O(R^{-q/2})\), by taking \(\gamma\) sufficiently small compared with \(q\). The upper bound for the envelopes is obtained in the same way. Their means contribute \(o(a)\) as before. To keep the factor a in the error, on cells meeting the support of any first indicator use the full cell estimate. Their proportion is \(O(a)\). Everywhere else the first factor has magnitude a. Finally the irregular cells, including their continuous contributions, have total cost \(O(V^{-1+2\xi} R^{o(1)})\) by §1, using the pointwise divisor bound for the polynomial weights. Thus there is no summation loss from errors in low density regions.
+
+In this last range \(V\ge R^{1.5\epsilon}\), so the sum of the irregular errors times \(RH=M^2 V^{2/3}\) is \(o(M^2 L^{-.11})\). This proves (1) for the large windows. The level parameter here is independent of those in RA and Local differences.
 
 \subsection*{4. Variance at bounded logarithmic scales}
 
@@ -4167,9 +4508,9 @@ At least a fixed positive proportion of the surviving candidate labels can there
 
 By (MC.13) and §2 neither \(T\) nor \(g\) contributes a positive fraction of \(B\). Passing to a subsequence, either \(M\) or \(Z\) supplies such a fraction, or \(Y\) does. Apply LR, including its enlarged-parameter alternative in §5. With an extra inner label budget \(k=o(B)\) it gives a gain \(\gg B\) and satisfies the requirements of SC. Apply SC and then §3, at total cardinality cost \(o(B)\). This leaves more than \(n\) sites with at most the original number of labels, contradicting the strict jump. Thus (1) holds. \(\square\)
 
-\chunit{swap}{FS}{The final change of one site}{The final change of one site}
+\chunit{swap}{FS}{Parallel replacements}{Parallel replacements and the number of similarity classes}
 
-Use the notation of \hyperref[ch:exchange]{Label exchange}, LE, and its preceding notes. In this argument \textbf{no preliminary point or label changes} are made. Suppose \(P\) is a unique minimizer up to similarity at a strict jump. Put
+Use the notation of \hyperref[ch:exchange]{Label exchange}, LE, and its preceding notes. In this argument \textbf{no preliminary point or label changes} are made. At a strict jump fix any attained optimal set of distances. Take \(P\) to minimize \(E(P)=\sum_{\{p,q\}\subset P}|p-q|^2\) among \(n\)-point realizations of this distance set, as in the introduction. Put
 \[
 \mformula{\linewidth}{
 h_*=H(.1875),\quad \lambda_*=L^{.0004},
@@ -4219,11 +4560,36 @@ We can also require that every inner missing vector of depth \(d'\ge a_5 H\) wit
 
 \subsection*{3. Exact inward steps with no deletions}
 
-Use the sector between \(x_-\) and \(x_+\) and its opposite, independently for each remaining \(v\). For a site in the annulus of SC §4 require that its transverse coordinates put it on the prescribed sides of these two cuts near the respective poles and that it satisfy the two untrimmed caps. No other cuts are required. The sectors used here have disjoint physical regions, even across different scales. Indeed all their bounding cuts are separated by at least a constant times the larger of their two \(w_v\)'\(s\). Their center estimates (MC.4) give the same strict ordering of the transverse coordinates as in SC §4 on any common near-pole neighborhood. A site in the assigned annular region lies within a radial-angle error \(o(1)\) from the corresponding axis, so this ordering suffices.
+Use the sector between \(x_-\) and \(x_+\) and its opposite, independently for each remaining \(v\). For a site in the annulus of SC §4 require that its transverse coordinates put it on the prescribed sides of these two cuts near the respective poles and that it satisfy the two untrimmed caps. No other cuts are required. The bounding cuts are separated by \(2w_v\). Their center estimates (MC.4) give the same strict ordering of the transverse coordinates as in SC §4 on any common near-pole neighborhood. A site in the assigned annular region lies within a radial-angle error \(o(1)\) from the corresponding axis, so this ordering suffices.
 
-We claim that, except in at most eleven of these sector pairs, the following holds. For every step satisfying (SC.7) at thickness \(\epsilon_0 H\) and width \(w_v\), both inversion lists \(X_\pm\) of SC §4 are empty in the original \(P\), using just the two physical sides and caps as admissibility. The proof of (SC.8)--(SC.9) applies without change. The bounding cut normals are within \(w_v\) of the axis, the transverse coordinates of a sector site at the two cuts are \(O(Rw_v)\), and \(\epsilon_0 H\le Rw_v^2\). In particular the only potential blockers are on the opposite side in these same sectors and have vacant admissible inward neighbors. The interior below the annulus is full. Both changes of SC §4 therefore respect the original labels, so the two list sizes must be equal by the jump. Nonempty lists provide a different minimizing configuration, with the change confined to this sector pair.
+We claim that the following holds in each of these sector pairs. For every step satisfying (SC.7) at thickness \(\epsilon_0 H\) and width \(w_v\), both inversion lists \(X_\pm\) of SC §4 are empty in the original \(P\), using just the two physical sides and caps as admissibility. The proof of (SC.8)--(SC.9) applies without change. The bounding cut normals are within \(w_v\) of the axis, the transverse coordinates of a sector site at the two cuts are \(O(Rw_v)\), and \(\epsilon_0 H\le Rw_v^2\). In particular the only potential blockers are on the opposite side in these same sectors and have vacant admissible inward neighbors. The interior below the annulus is full. Both changes of SC §4 therefore respect the original labels. The two list sizes must be equal by the jump, since otherwise one of the changes increases cardinality.
 
-For completeness each change involves \(o(R)\) sites. The sector on each side is in a translated rectangle of transverse size \(O(Rw_v)\) and normal size \(O(R^{.51})\) by the annulus and the center bounds. Indeed the transverse offset of the center is \(O(T_{\rm top})=O(R^{.75})\), contributing only \(O(R^{.5})\) to the radial correction. Its number of lattice sites is \(O((1+Rw_v)(1+R^{.51}))=o(R)\). Thus its centroid differs from the original one by \(o(1)\). All configurations contain the full interior, have minimum separation one, and lie in the physical lattice. A similarity is an isometry with one of the twelve lattice symmetries as linear part. After translation to the lattice O, for each such linear part at most one lattice translation gives a centroid within \(o(1)\) of the old one, and the identity part gives only the unchanged set. Changes supported on distinct sector pairs are different. Hence at most eleven pairs can have any nonempty inversion list, as claimed. The same bound applies to vacancies in the physical lattice with a unique blocker. A blocker of an absent site \(z\) is an occupied site \(y\) for which the squared length of \(z-y\) is missing from \(P\). With exactly one such \(y\), replacing \(y\) by \(z\) gives a different minimizer, and distinct \(z\) give distinct sets. The displacement of the centroid is \((z-y)/n=O(1/R)\) for these boundary changes. The argument with the twelve linear parts therefore permits at most eleven such \(z\).
+Write \(u\) for the step and \(d=\epsilon_0H\). Suppose the two lists each have \(k>0\) members. The positive change replaces the negative list by \(X_+-u\), and the negative change replaces the positive list by \(X_-+u\). Denote the new sets by \(P_+,P_-\). They have exactly the distances of \(P\), since they have \(n\) points and their distance sets are contained in that of \(P\).
+
+For every \(p\in X_+\) and \(q\in X_-\) we have
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+(p-q)\cdot u>|u|^2 .
+}\tag{2}
+\]
+Indeed take the common frame at the positive cut \(x_-\). The normal component of \(p-q\) is \((2+o(1))R\), and its transverse component is \(O(Rw_v)\), since the two transverse coordinates are measured from the same center. The normal component of \(u\) is at least \(\eta d/2\) and its transverse component is at most \(2\eta'd/w_v\) in absolute value, by (SC.7) and the change of frame there. Take \(\eta'\) sufficiently small relative to \(\eta\) and the fixed aperture constants. The left side is at least \(\eta Rd/2\) for large \(R\), whereas
+\[
+\mformula{\linewidth}{
+|u|^2\ll d^2+d^2/w_v^2=o(Rd)
+}
+\]
+since \(Rw_v^2=H L^{.0016}\).
+
+For any set A of \(n\) points write \(J_c(A)=\sum_{a\in A}|a-c|^2\). Expansion about its centroid gives \(E(A)=n\min_c J_c(A)\). Fix \(c\) to be the centroid of \(P\). By minimality both \(J_c(P_+)\) and \(J_c(P_-)\) are at least \(J_c(P)\). But pairing the two lists by any bijection, their combined change is the sum over matched \((p,q)\) of
+\[
+\mformula{\linewidth}{
+\begin{aligned}
+   &|p-u-c|^2+|q+u-c|^2-|p-c|^2-|q-c|^2\\
+   &\hspace{35mm} = 2|u|^2-2(p-q)\cdot u<0 ,
+ \end{aligned}
+}
+\]
+a contradiction. Hence both lists are empty.
 
 \subsection*{4. Excluding the remaining exterior contacts}
 
@@ -4239,14 +4605,42 @@ Its frame is regular because failure at the axis \(x\) or within \(O(w_v)\) give
 
 For every remaining violation the typical exterior weight is thus \(\gg V_H L^{-.0008}\). These differences lie in disjoint directional sectors for different \(v\), up to a harmless fixed enlargement within the separation scale. Even if the same labels occur in several sectors, their vector weights sum to at most the label weights. The total exterior weight available is \(O(B_*)\) by (LE.1). It follows that the \(v\) with any such violation have total weight \(O(L^{.0008}B_*)+o(S)=o(S)\).
 
-\subsection*{5. Contradiction}
+\subsection*{5. Parallel replacements}
 
-There remains a critical missing \(v\) satisfying (LE.4) for \(P\) itself, with the flat chain and the exclusion of other missing vectors in §2. Apply (LE.3)--(LE.5) with all original points retained, no extra labels, and no costs. There are \(\gg_K V_H\to\infty\) distinct corresponding lattice pairs, and for each at least one endpoint \(z\) is vacant. Every blocker of \(z\) is a near-diametral point by the full inner disc, so its difference has depth at least \(cH\) and angular deviation \(O_c(\delta_{\rm depth})\) by (LE.5). Its only possible forbidden difference is the prescribed signed \(v\) by §2. For each chosen endpoint the sign is fixed by the opposing pole, so there is at most one blocker. There must be at least one by the jump. This yields more than eleven distinct vacant sites with only one blocker, contradicting §3.
+There remains a critical missing \(v\) satisfying (LE.4) for \(P\) itself, with the flat chain and the exclusion of other missing vectors in §2. Apply (LE.3)--(LE.5) with all original points retained, no extra labels, and no costs. There are \(\gg_K V_H\to\infty\) distinct corresponding lattice pairs, and for each at least one endpoint \(z\) is vacant. Each site belongs to at most two pairs of a fixed signed difference, leaving \(\gg_K V_H\) distinct vacancies. A blocker of \(z\) is an occupied point \(y\) with \(|z-y|\) outside the distance set of \(P\). Every blocker of \(z\) is a near-diametral point by the full inner disc, so its difference has depth at least \(cH\) and angular deviation \(O_c(\delta_{\rm depth})\) by (LE.5). Its only possible forbidden difference is the prescribed signed \(v\) by §2. For each chosen endpoint the sign is fixed by the opposing pole, so there is at most one blocker. There must be at least one by the jump.
 
-This rules out uniqueness up to similarity at all sufficiently large strict jumps. \(\square\)
+At least half the distinct vacancies therefore have one common displacement \(w\in\{v,-v\}\). Write them as \(z_i=y_i+w,\ 1\le i\le r\), with \(r\gg_K V_H\). Their blockers \(y_i\) are distinct as well.
 
-\textbf{Corollary.} The number of similarity classes of planar \(n\)-point minimizers tends to infinity.
+For any \(I\subseteq\{1,\ldots,r\}\) replace the \(y_i\) with \(i\in I\) by the corresponding \(z_i\), obtaining \(P_I\). The only blocker of each addition has been removed. Between additions the distances are unchanged because \(z_i-z_j=y_i-y_j\). Thus each \(P_I\) is an \(n\)-point minimizer with exactly the same distance set as \(P\). In particular similar members of this family have the same positive diameter, so they are congruent and have equal \(E\).
 
-Indeed, at a strict jump suppose that this number remains bounded by a fixed integer \(J\) on a sequence tending to infinity. The only uses of uniqueness in the proof are the two counts in §3. All the changes considered there preserve minimum separation one, contain the full interior and have centroids within \(o(1)\) of the original centroid uniformly. In each similarity class fix one of the resulting sets as a reference. The same argument with the twelve lattice symmetries permits at most twelve of the sets in that class. Counting the original set too, we can therefore replace eleven by \(12J-1\) in both counts. Discarding this bounded number of sectors still leaves weight \(\gg S\), and the number of vacancies for the final vector still tends to infinity. This gives the same contradiction. The plateau count in the introduction completes the proof. \(\square\)
+The mixed difference of the distance sums has a particularly simple form here. Compare the squared-distance argument in \href{https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos91.erdos_91.R3.H2.R1.H1.lean}{Left to Solve, the rare-distance reduction}. Put \(e_i=E(P_{\{i\}})-E(P)\). From
+\[
+\mformula{\linewidth}{
+E(A)=n\sum_{a\in A}|a|^2-\left|\sum_{a\in A}a\right|^2
+}
+\]
+we obtain
+\[
+\mformula{\dimexpr\linewidth-4.5em\relax}{
+E(P_I)=E(P)+\sum_{i\in I} e_i-|I|(|I|-1)|w|^2 .
+}\tag{3}
+\]
+Indeed the first sum in the preceding identity changes additively and the vector sum changes by \(|I|w\). Order the indices so that \(e_1\ge\cdots\ge e_r\). Along the successive initial segments of sizes \(0,\ldots,r\) the differences of consecutive energies are
+\[
+\mformula{\linewidth}{
+e_i-2(i-1)|w|^2 .
+}
+\]
+They are strictly decreasing since \(w\ne0\). No three values can be equal, since for three such indices the two consecutive secant slopes would both be zero. This gives at least \(\lceil(r+1)/2\rceil\) similarity classes, proving Theorem 2. \(\square\)
+
+\textbf{Corollary.} For each fixed \(\epsilon>0\) and all sufficiently large \(n\), the number of similarity classes of \(n\)-point minimizers with one and the same distance set is at least
+\[
+\mformula{\linewidth}{
+(\log n)^{1/2-2^{-5/3}\log 2-\epsilon}.
+}
+\]
+At a strict jump the assertion holds for every attained optimal distance set.
+
+Indeed \(V_H=L^{3c_*/2+o(1)}\) and \(3c_*/2=1/2-2^{-5/3}\log 2\), while \(\log R\sim(\log n)/2\). On a plateau the deletions in the introduction yield \(\gg\sqrt{\log n}\) classes all with the same distance set.
 
 \end{document}
